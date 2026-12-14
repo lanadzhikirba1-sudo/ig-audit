@@ -1,0 +1,10 @@
+.venv
+.env
+data
+__pycache__
+*.pyc
+tests
+ui/app.html
+ui/mock.html
+ui/report.html
+ui/report_goar.html

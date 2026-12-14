@@ -1,0 +1,1080 @@
+<title>Проверка страницы к продаже</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: одна колонка; закреплённые переключатель предложений и фильтр,
+   карточка показателей с матрицей 25 проверок, затем блоки-аккордеоны. */
+:root{
+  --paper:#f4f5f6; --surface:#fff; --raised:#fafbfb;
+  --ink:#14181c; --body:#2d343a; --muted:#6b757e; --faint:#98a1a9;
+  --line:#dfe3e6; --line-soft:#eceef0;
+  --full:#1f6b52; --part:#9a6b14; --none:#a63f2c;
+  --unchecked:#8b949c; --na:#aab2b9;
+  --full-bg:#e4efe9; --part-bg:#f6eedd; --none-bg:#f6e4e0;
+  --f-head:"Archivo",system-ui,sans-serif;
+  --f-read:"Source Serif 4",Georgia,serif;
+  --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --paper:#0e1114; --surface:#171b1f; --raised:#1d2227;
+  --ink:#eef1f3; --body:#c6cdd3; --muted:#8e989f; --faint:#6e777e;
+  --line:#2a3036; --line-soft:#22282d;
+  --full:#5db88f; --part:#d4a13f; --none:#e08268;
+  --unchecked:#7c858c; --na:#5e666d;
+  --full-bg:#152a21; --part-bg:#2a2314; --none-bg:#2b1a16;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --paper:#0e1114; --surface:#171b1f; --raised:#1d2227;
+  --ink:#eef1f3; --body:#c6cdd3; --muted:#8e989f; --faint:#6e777e;
+  --line:#2a3036; --line-soft:#22282d;
+  --full:#5db88f; --part:#d4a13f; --none:#e08268;
+  --unchecked:#7c858c; --na:#5e666d;
+  --full-bg:#152a21; --part-bg:#2a2314; --none-bg:#2b1a16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+  font:16px/1.5 var(--f-head);-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding-block:0 64px;padding-left:16px;padding-right:16px}
+
+/* ── шапка ── */
+header{padding-block:22px 14px}
+.acct{display:flex;align-items:center;gap:11px}
+.acct .av{width:40px;height:40px;border-radius:50%;flex:0 0 40px;
+  background:linear-gradient(145deg,var(--line),var(--line-soft));
+  display:grid;place-items:center;font:600 15px/1 var(--f-num);color:var(--muted)}
+.acct h1{margin:0;font:700 19px/1.15 var(--f-head);color:var(--ink);
+  letter-spacing:-.01em}
+.acct .sub{font:400 12.5px/1.35 var(--f-num);color:var(--faint);margin-top:2px}
+
+/* ── переключатель предложений ── */
+/* ── карточка показателей ── */
+.gtitle{font:600 11.5px/1.3 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--faint);margin:18px 0 8px}
+.insight{border-color:var(--none);border-left-width:3px}
+.insight .k{font:600 10.5px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--none)}
+.insight p{margin:9px 0 0;font:400 14.5px/1.5 var(--f-read);color:var(--body)}
+.insight p.sub{font-size:13.5px;color:var(--muted)}
+.offer{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px;margin-bottom:8px}
+.offer h3{margin:0;font:600 16px/1.3 var(--f-head);color:var(--ink)}
+.offer .note{margin:7px 0 0;font:400 13.5px/1.45 var(--f-read);color:var(--muted)}
+.offer .kv{padding:9px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;gap:10px;align-items:baseline}
+.offer .kv:last-child{border-bottom:0;padding-bottom:0}
+.offer .kv:first-of-type{margin-top:4px}
+.offer .kv b{flex:0 0 96px;font:500 10.5px/1.35 var(--f-num);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--faint);font-weight:500}
+.offer .kv span{min-width:0;font:400 14px/1.45 var(--f-read);color:var(--body)}
+@media(max-width:420px){.offer .kv{flex-direction:column;gap:3px}
+  .offer .kv b{flex:none}}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin-top:14px}
+.score .pct{font:700 44px/1 var(--f-head);color:var(--ink);letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+.score .pct small{font:500 14px/1 var(--f-num);color:var(--muted);
+  margin-left:7px;letter-spacing:0}
+.score .cap{font:400 13px/1.4 var(--f-num);color:var(--muted);margin-top:7px}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:15px;
+  background:var(--line-soft);gap:2px}
+.bar i{display:block}
+.bar i.f{background:var(--full)}.bar i.p{background:var(--part)}
+.bar i.n{background:var(--none)}
+.bar i.u{background:repeating-linear-gradient(90deg,var(--unchecked) 0 2px,transparent 2px 4px)}
+.bar i.a{background:var(--na);opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:11px}
+.legend span{font:500 11.5px/1.3 var(--f-num);color:var(--muted);
+  display:flex;align-items:center;gap:5px}
+.legend b{width:9px;height:9px;border-radius:2px;flex:0 0 9px}
+.two{display:flex;gap:12px;margin-top:16px;padding-top:15px;
+  border-top:1px solid var(--line-soft)}
+.two div{flex:1 1 0;min-width:0}
+.two .v{font:600 20px/1.1 var(--f-head);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.two .l{font:400 11.5px/1.35 var(--f-num);color:var(--muted);margin-top:4px}
+.diag{font:400 14.5px/1.5 var(--f-read);color:var(--body);margin-top:15px;
+  padding-top:14px;border-top:1px solid var(--line-soft)}
+
+/* ── матрица 25 проверок ── */
+details.sect{border-top:1px solid var(--line);margin:0}
+details.sect:first-of-type{border-top:0}
+details.sect > summary{display:flex;align-items:baseline;gap:10px;
+  padding:17px 0;cursor:pointer;list-style:none;flex-wrap:wrap}
+details.sect > summary::-webkit-details-marker{display:none}
+details.sect > summary .st{flex:1 1 auto;min-width:0;
+  font:600 15.5px/1.3 var(--f-head);color:var(--ink)}
+details.sect > summary .meta{flex:0 0 auto;font:500 12px/1.3 var(--f-num);
+  color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+details.sect > summary .meta.warn{color:var(--none)}
+details.sect > summary::after{content:"";flex:0 0 auto;width:7px;height:7px;
+  margin-left:2px;border-right:1.6px solid var(--faint);
+  border-bottom:1.6px solid var(--faint);transform:rotate(45deg) translateY(-2px);
+  transition:transform .18s}
+details.sect[open] > summary::after{transform:rotate(-135deg) translateY(-1px)}
+details.sect > summary:focus-visible{outline:2px solid var(--full);
+  outline-offset:-2px;border-radius:8px}
+details.sect .body-pad{padding-bottom:16px}
+@media (prefers-reduced-motion:reduce){details.sect > summary::after{transition:none}}
+h2{font:600 11.5px/1.3 var(--f-num);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--faint);margin:30px 0 10px}
+.matrix{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:4px 14px}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--line-soft)}
+.mrow:last-child{border-bottom:0}
+.mrow .nm{flex:1 1 auto;min-width:0;font:500 13px/1.3 var(--f-head);
+  color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cells{display:flex;gap:4px;flex:0 0 auto}
+.cell{width:27px;height:27px;border-radius:7px;border:0;cursor:pointer;padding:0;
+  font:600 10px/1 var(--f-num);display:grid;place-items:center;
+  font-variant-numeric:tabular-nums}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cell.passed{background:var(--full);color:#fff}
+.cell.partial{background:var(--part);color:#fff}
+.cell.failed{background:var(--none);color:#fff}
+/* Непроверенное — только контур: цвет означает вынесенную оценку. */
+.cell.insufficient_data{background:transparent;color:var(--unchecked);
+  box-shadow:inset 0 0 0 1.5px var(--unchecked)}
+.cell.not_applicable{background:transparent;color:var(--na);
+  box-shadow:inset 0 0 0 1.5px var(--na);border-style:dashed}
+
+/* ── фильтр ── */
+.chips{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);font:500 12.5px/1 var(--f-head);padding:8px 12px;
+  border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);
+  border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--full);outline-offset:2px}
+
+/* ── списки и карточки ── */
+.card{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px 17px}
+.start{list-style:none;margin:0;padding:0}
+.start li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.start li:first-child{padding-top:3px}
+.start li:last-child{border-bottom:0;padding-bottom:3px}
+.start .tag{flex:0 0 auto;font:600 10px/1 var(--f-num);padding:5px 6px;
+  border-radius:6px;margin-top:1px;font-variant-numeric:tabular-nums}
+.start .tag.failed{background:var(--none-bg);color:var(--none)}
+.start .tag.partial{background:var(--part-bg);color:var(--part)}
+.start .tx{min-width:0}
+.start .tx b{display:block;font:600 14.5px/1.35 var(--f-head);color:var(--ink)}
+.start .tx span{display:block;font:400 13.5px/1.45 var(--f-read);
+  color:var(--muted);margin-top:3px}
+
+/* ── блоки ── */
+details.blk{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.blk[hidden]{display:none!important}
+summary{display:flex;align-items:center;gap:10px;padding:14px 16px;
+  cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 11px/1 var(--f-num);color:var(--faint);flex:0 0 auto;
+  width:15px;font-variant-numeric:tabular-nums}
+summary .t{flex:1 1 auto;min-width:0;font:600 14.5px/1.3 var(--f-head);
+  color:var(--ink)}
+summary .sc{font:500 12px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+summary .cv{flex:0 0 auto;width:16px;height:16px;color:var(--faint);
+  transition:transform .18s}
+details[open] summary .cv{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--full);outline-offset:-2px}
+.body{padding:0 16px 4px}
+
+.gap-row{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.gap-row:last-child{border-bottom:0}
+.gap-hd{display:flex;gap:9px;align-items:baseline}
+.gap-row .ttl{flex:1 1 auto;min-width:0;font:600 15px/1.35 var(--f-head);
+  color:var(--ink)}
+.gap-row .who{margin:5px 0 0 28px;font:500 11.5px/1.4 var(--f-num);
+  color:var(--faint)}
+.gap-row p{margin:6px 0 0 28px;font:400 14px/1.5 var(--f-read);color:var(--body)}
+.gap-row p.why{color:var(--muted)}
+.gap-row .more{margin:9px 0 0 28px}
+.cparts{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.cpart{flex:1 1 150px;min-width:0;border:1px solid var(--line-soft);
+  border-radius:9px;padding:9px 11px;background:var(--raised)}
+.cpart b{display:block;font:600 12px/1.3 var(--f-head);color:var(--ink)}
+.cpart i{display:block;font:600 14px/1.2 var(--f-num);font-style:normal;
+  margin-top:4px;font-variant-numeric:tabular-nums}
+.cpart span{display:block;font:400 11.5px/1.4 var(--f-read);color:var(--muted);
+  margin-top:4px}
+.cpart.full{border-color:var(--full);background:var(--full-bg)}
+.cpart.full i{color:var(--full)}
+.cpart.some i{color:var(--part)}
+.cpart.none i{color:var(--none)}
+.clist{list-style:none;margin:14px 0 0;padding:0}
+.clist li{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.clist li:last-child{border-bottom:0;padding-bottom:0}
+.chd{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.whose{font:500 10px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.05em;border-radius:4px;padding:3px 5px}
+.whose.cl{color:var(--full);background:var(--full-bg)}
+.whose.au{color:var(--part);background:var(--part-bg)}
+.cbody{display:block;font:400 13.5px/1.5 var(--f-read);color:var(--body);
+  margin-top:5px}
+.cbody .tags b{color:var(--none)}
+.cbody .tags b.on{color:var(--full);background:var(--full-bg)}
+.tgroup{margin-top:16px;padding-top:13px;border-top:1px solid var(--line-soft)}
+.tgroup blockquote{margin:8px 0 0;padding-left:11px;
+  border-left:2px solid var(--line);font:400 13px/1.45 var(--f-read);
+  color:var(--muted);font-style:italic}
+.gap-row .cnt{flex:0 0 auto;font:500 11px/1 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.cases{list-style:none;margin:7px 0 0 28px;padding:0}
+.cases li{padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.cases li:last-child{border-bottom:0;padding-bottom:0}
+.cases b{display:block;font:600 12.5px/1.35 var(--f-num);color:var(--ink)}
+.cases span{display:block;font:400 13.5px/1.45 var(--f-read);color:var(--body);
+  margin-top:3px}
+.cases em{display:block;font:400 13px/1.45 var(--f-read);color:var(--muted);
+  font-style:normal;margin-top:3px}
+.crit{padding:13px 0;border-top:1px solid var(--line-soft)}
+.crit[hidden]{display:none!important}
+.crit.flash{animation:flash 1.5s ease-out}
+@keyframes flash{0%,22%{background:var(--part-bg)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){
+  .crit.flash{animation:none;box-shadow:inset 3px 0 0 var(--part)}
+  details[open] summary .cv{transition:none}
+}
+.crit .top{display:flex;gap:9px;align-items:baseline}
+.crit .mk{flex:0 0 auto;width:19px;height:19px;border-radius:5px;
+  display:grid;place-items:center;font:600 10px/1 var(--f-num);margin-top:1px}
+.mk.passed{background:var(--full);color:#fff}
+.mk.partial{background:var(--part);color:#fff}
+.mk.failed{background:var(--none);color:#fff}
+.mk.insufficient_data{box-shadow:inset 0 0 0 1.5px var(--unchecked);color:var(--unchecked)}
+.mk.not_applicable{box-shadow:inset 0 0 0 1.5px var(--na);color:var(--na)}
+.crit .ttl{flex:1 1 auto;min-width:0;font:600 14.5px/1.35 var(--f-head);
+  color:var(--ink)}
+.crit .id{flex:0 0 auto;font:400 11px/1 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.crit p{margin:6px 0 0 28px;font:400 14px/1.5 var(--f-read);color:var(--body)}
+.crit p.rsn{color:var(--muted)}
+.crit p.why{color:var(--body);opacity:.9}
+.crit .meas{margin:7px 0 0 28px;display:flex;flex-direction:column;gap:5px}
+.crit .meas div{font:500 12px/1.3 var(--f-num);color:var(--muted);
+  display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.crit .meas .trk{flex:0 0 46px;height:5px;border-radius:3px;
+  background:var(--line-soft);overflow:hidden}
+.crit .meas .trk i{display:block;height:100%;background:var(--muted)}
+.crit blockquote{margin:9px 0 0 28px;padding:1px 0 1px 11px;
+  border-left:2px solid var(--line);font:400 13.5px/1.45 var(--f-read);
+  color:var(--muted);font-style:italic}
+.inf{display:inline;white-space:nowrap}
+.i{border:0;background:var(--line-soft);color:var(--muted);cursor:pointer;
+  width:16px;height:16px;border-radius:50%;padding:0;margin-left:5px;
+  font:600 10px/16px var(--f-num);vertical-align:middle;flex:0 0 auto}
+.i:hover{background:var(--line);color:var(--ink)}
+.i:focus-visible{outline:2px solid var(--full);outline-offset:1px}
+.i[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.tip{display:block;width:100%;white-space:normal;margin-top:8px;
+  padding:10px 12px;background:var(--raised);border:1px solid var(--line-soft);
+  border-radius:9px;font:400 13px/1.5 var(--f-read);color:var(--body)}
+.tip[hidden]{display:none}
+.intro{font:400 14px/1.5 var(--f-read);color:var(--muted);margin:0 0 8px}
+.intro.mut{font:500 12px/1.4 var(--f-num);color:var(--faint)}
+.intro.em{color:var(--body);margin-bottom:12px}
+.qlist{list-style:none;margin:9px 0 0 28px;padding:0}
+.qlist li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.qlist li:last-child{border-bottom:0}
+.qs{flex:0 0 auto;font:500 10px/1 var(--f-num);padding:4px 6px;border-radius:5px;
+  margin-top:2px;white-space:nowrap}
+.qs.none{background:var(--none-bg);color:var(--none)}
+.qs.partial{background:var(--part-bg);color:var(--part)}
+.qs.full{background:var(--full-bg);color:var(--full)}
+.qt{min-width:0;font:400 13.5px/1.45 var(--f-read);color:var(--body)}
+.qt em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);
+  margin-top:3px}
+.crit .srcs{margin:8px 0 0 28px;display:flex;gap:4px;flex-wrap:wrap}
+.crit .srcs b{font:500 10px/1 var(--f-num);color:var(--faint);
+  border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+
+.none{font:400 14px/1.5 var(--f-read);color:var(--muted);text-align:center;
+  padding:26px 10px}
+
+/* ── паспорт и границы ── */
+.pp{list-style:none;margin:0;padding:0}
+.pp li{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.pp li:first-child{padding-top:2px}
+.pp li:last-child{border-bottom:0;padding-bottom:2px}
+.pp .hd{display:flex;align-items:baseline;gap:9px}
+.pp .hd b{flex:1 1 auto;min-width:0;font:600 13.5px/1.3 var(--f-head);color:var(--ink)}
+.pp .st{font:500 11px/1 var(--f-num);padding:4px 6px;border-radius:5px;
+  flex:0 0 auto;background:var(--line-soft);color:var(--muted)}
+.pp .st.got{background:var(--full-bg);color:var(--full)}
+.pp .st.part{background:var(--part-bg);color:var(--part)}
+.pp .num{font:400 12px/1.4 var(--f-num);color:var(--faint);margin-top:4px;
+  font-variant-numeric:tabular-nums}
+.pp .num em{font-style:normal;color:var(--muted)}
+
+.lines .ln{padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.lines .ln:last-child{border-bottom:0}
+.lines .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lines .hd b{font:600 13.5px/1.3 var(--f-head);color:var(--ink)}
+.lines .hd span{font:500 12px/1 var(--f-num);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.lines .ds{font:400 13px/1.45 var(--f-read);color:var(--muted);margin-top:3px}
+.lines .trk{height:5px;border-radius:3px;background:var(--line-soft);
+  margin-top:7px;overflow:hidden}
+.lines .trk i{display:block;height:100%;background:var(--ink);opacity:.72}
+
+.kv{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.kv:first-child{padding-top:2px}
+.kv:last-child{border-bottom:0;padding-bottom:2px}
+.kv .k{font:500 11px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint);display:flex;gap:7px;
+  align-items:baseline;flex-wrap:wrap}
+.guess{text-transform:none;letter-spacing:0;font:500 10px/1.3 var(--f-num);
+  color:var(--part);background:var(--part-bg);border-radius:4px;padding:3px 5px}
+.kv .v{font:400 15px/1.45 var(--f-read);color:var(--ink);margin-top:5px}
+.kv .q{font:400 13px/1.4 var(--f-read);color:var(--muted);font-style:italic;
+  margin-top:5px;padding-left:10px;border-left:2px solid var(--line)}
+
+.bounds{margin:0;padding-left:19px}
+.bounds li{font:400 13.5px/1.5 var(--f-read);color:var(--muted);margin-bottom:7px}
+.bounds li:last-child{margin-bottom:0}
+.bounds b{color:var(--body);font-weight:600}
+
+/* эталон по тапу */
+.crit .more{margin:9px 0 0 28px}
+.crit .more summary{padding:0;font:500 12px/1 var(--f-num);color:var(--faint);
+  display:flex;align-items:center;gap:5px;text-transform:uppercase;
+  letter-spacing:.06em}
+.crit .more summary:hover{color:var(--muted)}
+.crit .more summary::after{content:"+";font:600 13px/1 var(--f-num)}
+.crit .more[open] summary::after{content:"–"}
+.crit .more .inner{padding:10px 12px;margin-top:8px;border-radius:9px;
+  background:var(--raised);border:1px solid var(--line-soft)}
+.crit .more .lb{font:600 10px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--faint);margin-bottom:4px}
+.crit .more p{margin:0;font:400 13.5px/1.5 var(--f-read);color:var(--body)}
+.crit .more .sep{height:1px;background:var(--line-soft);margin:11px 0}
+
+/* прогревы */
+.warm{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.warm .sm{font:400 14px/1.5 var(--f-read);color:var(--body);margin:0 0 4px}
+.warm .sm.warn{color:var(--none);margin-top:9px}
+.wrow{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0;padding-bottom:1px}
+.wrow .dot{flex:0 0 auto;width:19px;height:19px;border-radius:50%;margin-top:2px;
+  display:grid;place-items:center;font:600 10px/1 var(--f-num)}
+.wrow .dot.on{background:var(--full);color:#fff}
+.wrow .dot.off{box-shadow:inset 0 0 0 1.5px var(--none);color:var(--none)}
+.wrow .tx{min-width:0;flex:1 1 auto}
+.wrow .hd{display:flex;justify-content:space-between;gap:9px;align-items:baseline}
+.wrow .hd b{font:600 14px/1.3 var(--f-head);color:var(--ink)}
+.wrow .hd span{font:500 12px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.wrow .qq{font:400 12.5px/1.4 var(--f-num);color:var(--faint);margin-top:2px}
+.wrow .where{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pl{flex:1 1 140px;min-width:0;border:1px solid var(--line-soft);
+  border-radius:8px;padding:7px 9px;background:var(--raised)}
+.pl b{display:block;font:600 9.5px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint)}
+.pl i{display:block;font:500 12px/1.4 var(--f-num);font-style:normal;
+  color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.pl.yes{border-color:var(--full);background:var(--full-bg)}
+.pl.yes b,.pl.yes i{color:var(--full)}
+.pl.yes.dim{border-color:var(--line-soft);background:var(--raised)}
+.pl.yes.dim b{color:var(--faint)}.pl.yes.dim i{color:var(--muted)}
+.pl.no b{color:var(--faint)}.pl.no i{color:var(--none)}
+.wrow .dot.half{box-shadow:inset 0 0 0 1.5px var(--part);color:var(--part)}
+.pinned{margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft);
+  font:400 12.5px/1.5 var(--f-read);color:var(--faint)}
+.wrow .gap{display:block;font:400 13.5px/1.45 var(--f-read);color:var(--none);
+  margin-top:5px}
+.wrow blockquote{margin:7px 0 0;padding-left:10px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f-read);color:var(--muted);font-style:italic}
+
+/* таблица статистики */
+.tw{overflow-x:auto;margin-inline:-17px;padding-inline:17px}
+table{border-collapse:collapse;width:100%;min-width:330px}
+th,td{text-align:right;padding:7px 5px;font:500 12.5px/1.3 var(--f-num);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:118px;
+  font-family:var(--f-head)}
+thead th{font:600 10px/1.3 var(--f-num);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--faint);border-bottom:1px solid var(--line);
+  padding-bottom:6px}
+tbody tr{border-bottom:1px solid var(--line-soft)}
+tbody tr:last-child{border-bottom:0}
+tbody td{color:var(--muted)}
+tbody td:first-child{color:var(--ink);font-weight:600}
+.kind{font:500 9.5px/1 var(--f-num);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--faint);display:block;margin-top:2px;font-weight:400}
+.note{font:400 12.5px/1.45 var(--f-read);color:var(--faint);margin:11px 0 0}
+
+/* линии */
+.lrow{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.lrow:last-child{border-bottom:0;padding-bottom:1px}
+.lrow .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lrow .hd b{font:600 14px/1.3 var(--f-head);color:var(--ink);min-width:0}
+.lrow .hd span{font:600 12.5px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.lrow .ds{font:400 13px/1.45 var(--f-read);color:var(--muted);margin-top:3px}
+.lrow .trk{height:5px;border-radius:3px;background:var(--line-soft);
+  margin-top:8px;overflow:hidden}
+.lrow .trk i{display:block;height:100%;background:var(--ink);opacity:.7}
+.lrow .mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px}
+.lrow .mt .inf{display:contents}
+.lrow .mt span{font:500 11.5px/1.3 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.lrow .mt span.warnlink{color:var(--none)}
+.posts{margin-top:10px}
+.posts > summary{font:500 12px/1 var(--f-num);color:var(--faint);
+  text-transform:uppercase;letter-spacing:.06em;cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.posts > summary::-webkit-details-marker{display:none}
+.posts > summary::after{content:"+";font:600 13px/1 var(--f-num)}
+.posts[open] > summary::after{content:"–"}
+.posts > summary:hover{color:var(--muted)}
+.plist{list-style:none;margin:10px 0 0;padding:0}
+.plist li{display:flex;gap:11px;padding:9px 0;
+  border-bottom:1px solid var(--line-soft)}
+/* Дата и вовлечённость столбиком: так числа выстраиваются в колонку
+   и разброс внутри линии виден без сравнения по одному. */
+.pm{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.pe{font:600 11.5px/1.3 var(--f-num);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.plist li:last-child{border-bottom:0;padding-bottom:0}
+.pd{flex:0 0 auto;font:500 11px/1.5 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+a.pd{text-decoration:none;display:inline-flex;align-items:baseline;gap:3px}
+a.pd:hover{color:var(--ink)}
+a.pd:focus-visible{outline:2px solid var(--full);outline-offset:2px;
+  border-radius:3px}
+a.pd .go{font-size:9px;opacity:.6}
+a.pd:hover .go{opacity:1}
+.pt{min-width:0;font:400 13.5px/1.5 var(--f-read);color:var(--body)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tags b{font:500 10px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.05em;color:var(--muted);background:var(--line-soft);
+  border-radius:4px;padding:3px 5px}
+.tags b.on{color:var(--full);background:var(--full-bg)}
+.lrow .mt span em{font-style:normal;color:var(--muted)}
+
+/* ручной анализ */
+.manual{border-style:dashed}
+.manual .k{font:600 10.5px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--faint)}
+.manual p{margin:8px 0 0;font:400 14px/1.5 var(--f-read);color:var(--body)}
+.manual .mlist{list-style:none;margin:12px 0 0;padding:0}
+.manual .mlist li{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.manual .mlist li:last-child{border-bottom:0;padding-bottom:1px}
+.manual .mlist b{display:block;font:600 14.5px/1.3 var(--f-head);color:var(--ink)}
+.manual .mlist span{display:block;font:400 13.5px/1.45 var(--f-read);
+  color:var(--body);margin-top:4px}
+.manual .mlist em{display:block;font:400 13px/1.45 var(--f-read);
+  color:var(--muted);font-style:normal;margin-top:5px;padding-left:10px;
+  border-left:2px solid var(--line)}
+
+footer{margin-top:34px;padding-top:15px;border-top:1px solid var(--line);
+  font:400 11.5px/1.5 var(--f-num);color:var(--faint)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="acct">
+      <div class="av" id="av"></div>
+      <div style="min-width:0">
+        <h1 id="h"></h1>
+        <div class="sub" id="sub"></div>
+      </div>
+    </div>
+  </header>
+
+  <details class="sect" id="s-ctx">
+    <summary><span class="st">Как мы поняли блог</span><span class="meta"></span></summary>
+    <div class="card" id="ctx"></div>
+  </details>
+
+  <details class="sect" id="s-prods">
+    <summary><span class="st">Что продаётся</span><span class="meta"></span></summary>
+    <div id="prods"></div>
+  </details>
+
+  <details class="sect" id="s-gaps">
+    <summary><span class="st">Что стоит доработать</span><span class="meta"></span></summary>
+    <div id="gaps"></div>
+  </details>
+
+  <details class="sect" id="s-cases">
+    <summary><span class="st">Кейсы и доказательства<span class="inf"><button
+      class="i" type="button" data-tip="cases" aria-label="Что это значит">i</button
+      ><span class="tip" hidden></span></span></span><span class="meta"></span></summary>
+    <div class="card" id="cases"></div>
+  </details>
+
+  <details class="sect" id="s-lines">
+    <summary><span class="st">Линии блога<span class="inf"><button class="i"
+      type="button" data-tip="lines" aria-label="Что это значит">i</button
+      ><span class="tip" hidden></span></span></span><span class="meta"></span></summary>
+    <div class="card" id="lines"></div>
+  </details>
+
+  <details class="sect" id="s-warm">
+    <summary><span class="st">Прогревы<span class="inf"><button class="i"
+      type="button" data-tip="warm" aria-label="Что это значит">i</button
+      ><span class="tip" hidden></span></span></span><span class="meta"></span></summary>
+    <div id="warm"></div>
+  </details>
+
+  <details class="sect" id="s-manual">
+    <summary><span class="st">Разбираем отдельно, по запросу</span><span class="meta"></span></summary>
+    <div class="card manual" id="manual"></div>
+  </details>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const D = /*__DATA__*/;
+
+const ST = {
+  passed:{ru:"выполнено",mk:"2"}, partial:{ru:"частично",mk:"1"},
+  failed:{ru:"не выполнено",mk:"0"}, insufficient_data:{ru:"не проверено",mk:"?"},
+  not_applicable:{ru:"неприменимо",mk:"–"}
+};
+const AV = {fetched:["получено","got"],partial:["получено частично","part"],
+  confirmed_absent:["подтверждённо отсутствует",""],unavailable:["недоступно",""],
+  unrecognized:["не распознано",""],out_of_scope:["вне объёма проверки",""]};
+const SRC = {P:"шапка профиля",C:"публикации",H:"актуальные",S:"Stories",
+  M:"комментарии",R:"переходы в Instagram"};
+/* Приоритет разбора: шапка — первый экран, без неё не работает ничего дальше;
+   продажная ясность — последний шаг покупателя. */
+const PRIO = {3:0,10:1,1:2,2:3,6:4,5:5,7:6,8:7,4:8};
+
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = v => v==null ? "Не рассчитано"
+  : (Math.round(v*10)/10).toString().replace(".",",")+"%";
+/* Пояснения живут в кнопке «i», а не абзацем над блоком: описание методики
+   нужно один раз, а место занимает всегда. Раскрывается по нажатию —
+   на телефоне наведения нет. */
+const TIPS = {
+  lines: "Линия блога — повторяющаяся тема, к которой автор возвращается "
+       + "раз за разом. Линии показывают, о чём блог на самом деле, а не "
+       + "о чём он заявлен, и какие темы зовут читателя к действию.",
+  warm: "Прогрев — материалы, которые отвечают на вопросы покупателя "
+      + "до того, как он их задаст. Каждый тип закрывает свой вопрос, "
+      + "и пропущенный тип оставляет сомнение, с которым человек приходит "
+      + "к предложению.",
+  er: "Вовлечённость = (реакции + комментарии) ÷ число подписчиков × 100%. "
+    + "Показан диапазон от самого слабого материала к самому сильному. "
+    + "Сохранения и пересылки Instagram через сбор не отдаёт, в расчёт "
+    + "они не входят. Сравнивать материалы между собой мешают разные даты, "
+    + "возраст публикации и продвижение — вывода о том, что работает лучше, "
+    + "из разброса не следует.",
+  cases: "Кейс отвечает на вопрос «а другим это помогло?». Важно не только "
+       + "есть ли история, но и раскрыты ли в ней исходная задача, действия "
+       + "и проверяемый итог: кейс без точки А впечатляет, но читатель "
+       + "не понимает, относится ли он к нему. Собственный результат автора "
+       + "показывает опыт, но не доказывает, что он помогает другим.",
+  linked: "Материал разбирает задачу покупателя, объясняет предложение "
+        + "или показывает его применение. Простое упоминание продукта "
+        + "связью не считается.",
+  cta: "Призыв к действию: написать, подписаться, перейти, оставить "
+     + "комментарий — любой, не только продающий.",
+  lm: "Лид-магнит — что-то бесплатное за действие: промпт, гайд, разбор, "
+    + "доступ, эфир по кодовому слову.",
+};
+
+const inf = key => TIPS[key]
+  ? `<span class="inf"><button class="i" type="button" data-tip="${key}"
+       aria-label="Что это значит">i</button><span class="tip" hidden>${
+       esc(TIPS[key])}</span></span>`
+  : "";
+
+const er = v => v==null ? "—" : (Math.round(v*100)/100).toString().replace(".",",")+"%";
+const plural = (n,a,b,c) => n%10===1&&n%100!==11 ? a
+  : (n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14) ? b : c);
+const nfmt = n => n==null ? "неизвестно" : n.toLocaleString("ru-RU");
+
+let filter = "all";
+
+function scoreCard(o){
+  const t = o.tot, N = 25;
+  const seg = (n,c) => n ? `<i class="${c}" style="flex:${n} 0 0"></i>` : "";
+  const leg = [["f","выполнено",t.full_count],["p","частично",t.partial_count],
+    ["n","не выполнено",t.failed_count],["u","не проверено",t.unknown_count],
+    ["a","неприменимо",t.not_applicable_count]]
+    .filter(x=>x[2]>0)
+    .map(([c,ru,n])=>`<span><b class="bar-${c}" style="background:${
+      c==="f"?"var(--full)":c==="p"?"var(--part)":c==="n"?"var(--none)":
+      c==="u"?"var(--unchecked)":"var(--na)"};${
+      c==="u"?"opacity:.55":c==="a"?"opacity:.45":""}"></b>${ru} ${n}</span>`).join("");
+  return `<div class="score">
+    <div class="pct">${esc(pct(t.score_percent))}<small>${t.earned_points} из ${t.available_points}</small></div>
+    <div class="cap">доступных баллов по проверенным пунктам</div>
+    <div class="bar">${seg(t.full_count,"f")}${seg(t.partial_count,"p")}${seg(t.failed_count,"n")}${seg(t.unknown_count,"u")}${seg(t.not_applicable_count,"a")}</div>
+    <div class="legend">${leg}</div>
+    <div class="two">
+      <div><div class="v">${esc(pct(t.fully_met_percent))}</div>
+        <div class="l">полностью выполнено<br>${t.full_count} из ${t.evaluated_count}</div></div>
+      <div><div class="v">${esc(pct(t.coverage_percent))}</div>
+        <div class="l">покрытие проверки<br>${t.evaluated_count} из ${t.evaluated_count+t.unknown_count} ${plural(t.evaluated_count+t.unknown_count,"пункта","пунктов","пунктов")}</div></div>
+    </div>
+    <div class="diag">${esc(t.diagnosis)}</div>
+  </div>`;
+}
+
+/* Пункты вне автоматического разбора в списке проверок не показываются:
+   клиенту незачем читать строки о том, чего разбор не делает. Они собраны
+   в предложение дополнительного разбора внизу. */
+const shown = o => (o.crit||[]).filter(c=>!c.manual);
+
+function matrix(o){
+  const by = {};
+  shown(o).forEach(c=>{(by[c.b]=by[c.b]||[]).push(c);});
+  const rows = Object.keys(D.blocks).map(Number).sort((a,b)=>a-b).map(b=>{
+    const cs = (by[b]||[]).sort((x,y)=>x.id.localeCompare(y.id,"ru",{numeric:true}));
+    return `<div class="mrow"><span class="nm">${b}. ${esc(D.blocks[b])}</span>
+      <span class="cells">${cs.map(c=>`<button class="cell ${c.s}" data-go="${esc(c.id)}"
+        title="${esc(c.id)} · ${ST[c.s].ru}" aria-label="${esc(c.id)} ${esc(c.t)}: ${ST[c.s].ru}"
+        >${ST[c.s].mk}</button>`).join("")}</span></div>`;
+  }).join("");
+  return `<h2>Все ${shown(o).length} проверок</h2><div class="matrix">${rows}</div>`;
+}
+
+function critHTML(c){
+  const meas = (c.m||[]).map(m=>{
+    const w = m.b ? Math.round(m.a/m.b*100) : 0;
+    return `<div><span class="trk"><i style="width:${w}%"></i></span>
+      <span>${esc(m.n)}: ${m.a} из ${m.b}${m.u?`, недоступно ${m.u}`:""}</span></div>`;
+  }).join("");
+  return `<div class="crit" data-id="${esc(c.id)}" data-st="${c.s}">
+    <div class="top"><span class="mk ${c.s}">${ST[c.s].mk}</span>
+      <span class="ttl">${esc(c.t)}</span><span class="id">${esc(c.id)}</span></div>
+    ${c.o?`<p>${esc(c.o)}</p>`:""}
+    ${c.r?`<p class="rsn">${esc(c.r)}</p>`:""}
+    ${c.w?`<p class="why">${esc(c.w)}</p>`:""}
+    ${meas?`<div class="meas">${meas}</div>`:""}
+    ${(c.checks&&c.checks.length)?`<ul class="qlist">${c.checks.map(q=>
+      `<li><span class="qs ${q.cls}">${esc(q.status)}</span>
+        <span class="qt">${esc(q.text)}${
+          q.missing?`<em>не хватает: ${esc(q.missing)}</em>`:""}</span></li>`).join("")}</ul>`:""}
+    ${c.q?`<blockquote>${esc(c.q)}</blockquote>`:""}
+    ${(c.ideal||c.val)?`<details class="more"><summary>Как должно быть</summary>
+      <div class="inner">
+        ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+        ${(c.ideal&&c.val)?`<div class="sep"></div>`:""}
+        ${c.val?`<div class="lb">За что отвечает</div><p>${esc(c.val)}</p>`:""}
+      </div></details>`:""}
+    <div class="srcs">${(c.src||[]).map(s=>`<b>${esc(SRC[s]||s)}</b>`).join("")}</div>
+  </div>`;
+}
+
+function blocks(o, oi){
+  const by = {};
+  shown(o).forEach(c=>{(by[c.b]=by[c.b]||[]).push(c);});
+  const out = Object.keys(D.blocks).map(Number).sort((a,b)=>a-b).map(b=>{
+    const cs = (by[b]||[]).sort((x,y)=>x.id.localeCompare(y.id,"ru",{numeric:true}));
+    if(!cs.length) return "";
+    // Итог блока пересчитывается по показанным пунктам: в блоке 4 из четырёх
+    // критериев автоматически разбирается один, и чужие нули там ни при чём.
+    const bt = cs.reduce((a,c)=>({e:a.e+(c.sc||0),
+      a:a.a+(c.sc!=null?2:0), n:a.n+(c.sc!=null?1:0)}),{e:0,a:0,n:0});
+    const issues = cs.some(c=>c.s==="failed"||c.s==="partial");
+    return `<details class="blk" data-b="${b}"${issues?" open":""}>
+      <summary><span class="n">${b}</span><span class="t">${esc(D.blocks[b])}</span>
+        <span class="sc">${bt.n?`${bt.e}/${bt.a}`:"—"}</span>
+        <svg class="cv" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="body">${cs.map(critHTML).join("")}</div></details>`;
+  }).join("");
+  return `<h2>Результаты по блокам</h2>
+    <div class="chips" role="group" aria-label="Фильтр проверок">
+      <button data-f="all" aria-pressed="true">Все ${shown(o).length}</button>
+      <button data-f="gap" aria-pressed="false">Требует внимания</button>
+      <button data-f="unk" aria-pressed="false">Не проверено</button>
+    </div>
+    <div class="bl" data-oi="${oi}">${out}<div class="none" hidden></div></div>`;
+}
+
+function applyFilter(){
+  const keep = s => filter==="all" ? true
+    : filter==="gap" ? (s==="failed"||s==="partial")
+    : (s==="insufficient_data"||s==="not_applicable");
+  let shown = 0;
+  document.querySelectorAll(".bl details.blk").forEach(d=>{
+    let n = 0;
+    d.querySelectorAll(".crit").forEach(c=>{
+      const ok = keep(c.dataset.st);
+      c.hidden = !ok; if(ok) n++;
+    });
+    d.hidden = n===0; shown += n;
+    if(filter!=="all" && n) d.open = true;
+  });
+  document.querySelectorAll(".bl").forEach(wrap=>{
+    const e = wrap.querySelector(".none");
+    const vis = wrap.querySelectorAll("details.blk:not([hidden])").length;
+    if(e){
+      e.hidden = vis>0;
+      e.textContent = filter==="gap"
+        ? "Ни одной проверки с пробелом — всё проверенное выполнено."
+        : "Непроверенных пунктов нет.";
+    }
+  });
+}
+
+/* Отчёт показывает находки, а не оценку. Баллы и матрица пунктов остаются
+   в машиночитаемом результате: читателю нужен список того, что исправить,
+   а не шкала, по которой его измерили.
+
+   Одинаковые находки по разным предложениям сводятся в одну: пункт «цены
+   нет» у четырёх лид-магнитов — это один пробел, а не четыре. */
+// Свёрнутый заголовок обязан отвечать, стоит ли открывать: иначе
+// раскрывашка просто прячет содержимое, не экономя чтение. Общая для всех
+// разделов, поэтому живёт на верхнем уровне, а не внутри одной отрисовки.
+const setMeta = (id, text, warn) => {
+  const el = document.querySelector(`#${id} .meta`);
+  if(!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("warn", !!warn);
+};
+
+const BLOCK_ORDER = {3:0, 10:1, 1:2, 2:3, 6:4, 5:5, 7:6, 8:7, 4:8};
+
+function renderGaps(){
+  // Группируем по пункту, а не по тексту: «состав не раскрыт» у шести
+  // предложений — один пробел с шестью частными случаями, а не шесть
+  // одинаковых строк подряд.
+  const seen = new Map();
+  for(const o of D.offers){
+    for(const c of o.crit){
+      if(c.manual) continue;
+      if(c.s !== "failed" && c.s !== "partial") continue;
+      if(!seen.has(c.id)) seen.set(c.id, {c, cases: []});
+      const g = seen.get(c.id);
+      if(c.s === "failed") g.c = c;          // худший статус задаёт пометку
+      g.cases.push({offer: o.name, o: c.o, w: c.w});
+    }
+  }
+  const list = [...seen.values()].sort((a,b)=>
+    (a.c.s==="failed"?0:1) - (b.c.s==="failed"?0:1)
+    || (BLOCK_ORDER[a.c.b]??9) - (BLOCK_ORDER[b.c.b]??9)
+    || a.c.id.localeCompare(b.c.id, "ru", {numeric:true}));
+
+  const el = document.getElementById("gaps");
+  if(!list.length){
+    el.innerHTML = `<p class="intro">Пробелов по проверенным пунктам нет.</p>`;
+    setMeta("s-gaps", "пробелов нет");
+    return;
+  }
+  el.innerHTML = list.map(({c, cases})=>{
+    // Все предложения с одним и тем же текстом — общая находка, без подписи:
+    // перечислять их значит повторять то, что относится ко всему блогу.
+    const texts = new Set(cases.map(x=>x.o + "|" + x.w));
+    const common = texts.size === 1 && cases.length === D.offers.length;
+    const body = common
+      ? `${cases[0].o?`<p>${esc(cases[0].o)}</p>`:""}
+         ${cases[0].w?`<p class="why">${esc(cases[0].w)}</p>`:""}`
+      : `<ul class="cases">${cases.map(x=>`<li><b>${esc(x.offer)}</b>${
+           x.o?`<span>${esc(x.o)}</span>`:""}${
+           x.w?`<em>${esc(x.w)}</em>`:""}</li>`).join("")}</ul>`;
+    return `<div class="gap-row">
+      <div class="gap-hd"><span class="mk ${c.s}">${c.s==="failed"?"✗":"~"}</span>
+        <span class="ttl">${esc(c.t)}</span>${
+          common?"":`<span class="cnt">${cases.length} из ${D.offers.length}</span>`}</div>
+      ${body}
+      ${(c.ideal||c.val)?`<details class="more"><summary>Как должно быть</summary>
+        <div class="inner">
+          ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+          ${(c.ideal&&c.val)?`<div class="sep"></div>`:""}
+          ${c.val?`<div class="lb">За что отвечает</div><p>${esc(c.val)}</p>`:""}
+        </div></details>`:""}
+    </div>`;
+  }).join("");
+
+  // Приоритет зависит от цели блога и последствий, а она без брифа
+  // не установлена. Пока цели нет, непройденный пункт не называется
+  // критичным — только пересчитывается.
+  const fails = list.filter(x=>x.c.s==="failed").length;
+  setMeta("s-gaps",
+    fails ? `${list.length} ${plural(list.length,"пункт","пункта","пунктов")}, ${fails} без ответа`
+          : `${list.length} ${plural(list.length,"пункт","пункта","пунктов")}`,
+    false);
+}
+
+function renderStatic(){
+  const p = D.profile;
+  document.getElementById("av").textContent = (p.u||"?")[0].toUpperCase();
+  document.getElementById("h").textContent = "@"+p.u;
+  document.getElementById("sub").textContent =
+    [p.name, nfmt(p.followers)+" подписчиков", nfmt(p.posts)+" публикаций"]
+      .filter(Boolean).join(" · ");
+
+  // Лид-магнит и платный продукт — разные вещи. Один список из них создаёт
+  // впечатление, что блогу есть что продать, хотя найдено только бесплатное.
+  const card = o => {
+    const rows = [["Что это", o.kind], ["Формат", o.format],
+                  ["Польза", o.benefit], ["Цена", o.price],
+                  ["Как получить", o.action]]
+      .filter(([,v]) => v && String(v).trim())
+      .map(([k,v]) => `<div class="kv"><b>${k}</b><span>${esc(v)}</span></div>`).join("");
+    return `<div class="offer"><h3>${esc(o.name)}</h3>
+      ${o.note?`<p class="note">${esc(o.note)}</p>`:""}${rows}</div>`;
+  };
+  const paid = D.offers.filter(o=>o.paid==="paid_product");
+  const free = D.offers.filter(o=>o.paid==="lead_magnet");
+  const other = D.offers.filter(o=>o.paid!=="paid_product"&&o.paid!=="lead_magnet");
+  const group = (title, list, hint) => list.length
+    ? `<div class="gtitle">${title} · ${list.length}</div>`
+      + (hint?`<p class="intro">${hint}</p>`:"") + list.map(card).join("")
+    : "";
+  // Главный вывод не прячется в раскрывашку: ради него отчёт и открывают.
+  // Текст подсказки проставляется из одного места, чтобы он не разъезжался
+  // с описанием в разметке.
+  document.querySelectorAll(".i[data-tip]").forEach(b=>{
+    const box = b.nextElementSibling;
+    if(box && !box.textContent) box.textContent = TIPS[b.dataset.tip] || "";
+  });
+
+  // Вывод живёт внутри своего раздела. Свёрнутым он не теряется: заголовок
+  // помечен красным «платных нет» — см. setMeta ниже.
+  document.getElementById("prods").innerHTML =
+    (paid.length ? "" : `<div class="card insight">
+       <div class="k">Явное платное предложение не найдено в выборке</div>
+       <p>Найдено ${free.length} ${plural(free.length,"бесплатное предложение",
+          "бесплатных предложения","бесплатных предложений")}${other.length
+          ? `, ещё по ${other.length} платность в материалах не обозначена`
+          : ""}.</p>
+       <p class="sub">Неизвестная платность — это не бесплатность. Отсюда
+          не следует, что платного продукта нет: следует, что по блогу
+          нельзя понять, что купить и за что заплатить.</p>
+     </div>`)
+    + group("Платные продукты", paid)
+    + group("Лид-магниты", free,
+            "Отдаются бесплатно за действие и работают на сбор контактов, "
+            + "а не на продажу.")
+    + group("Не определено", other,
+            "Платность в материалах не обозначена.");
+
+  const c = D.ctx;
+  document.getElementById("ctx").innerHTML =
+    [["Кто это",c.author],["Ниша",c.niche],["Кому адресован",c.audience]]
+      .filter(([,f])=>f && f.value)
+      .map(([k,f])=>`<div class="kv"><div class="k">${k}${
+        f.basis!=="stated" ? `<span class="guess">${
+          f.basis==="inferred" ? "предположение по содержанию" : "не определено"
+        }</span>` : ""}</div>
+        <div class="v">${esc(f.value)}</div>
+        ${f.quote?`<div class="q">${esc(f.quote)}</div>`:""}</div>`).join("")
+    + (c.tasks && c.tasks.length ? `<div class="kv"><div class="k">Задачи аудитории</div>
+        <div class="v">${c.tasks.map(esc).join("<br>")}</div></div>` : "");
+
+  document.getElementById("lines").innerHTML = (c.lines||[])
+    .slice().sort((a,b)=>b.p-a.p).map(s=>{
+      const w = Math.max(0,Math.min(100,s.p));
+      return `<div class="ln"><div class="hd"><b>${esc(s.n)}</b><span>${w}%</span></div>
+        <div class="ds">${esc(s.d)}</div>
+        <div class="trk"><i style="width:${w}%"></i></div></div>`;
+    }).join("");
+
+  const warm = D.diag && D.diag.warmups;
+  const wEl = document.getElementById("warm");
+  if(!warm || !warm.available){
+    wEl.innerHTML = `<div class="card"><p class="note" style="margin:0">${
+      esc((warm&&warm.reason)||"Разметка прогревов не выполнялась.")}</p></div>`;
+  } else {
+    wEl.innerHTML = `<div class="warm">
+        <p class="sm">${esc(warm.summary)}</p>
+        ${warm.paid_note?`<p class="sm warn">${esc(warm.paid_note)}</p>`:""}</div>
+      <div class="warm">${warm.types.map(t=>{
+        const perm = t.in_highlights;
+        return `<div class="wrow">
+          <span class="dot ${perm?"on":(t.in_feed?"half":"off")}">${
+            perm?"✓":(t.in_feed?"~":"—")}</span>
+          <span class="tx">
+            <span class="hd"><b>Прогрев ${esc(t.name)}</b></span>
+            <span class="qq">${esc(t.question)}</span>
+            <span class="where">
+              <span class="pl ${perm?"yes":"no"}">
+                <b>Актуальные</b>${perm
+                  ? `<i>${t.folders.map(esc).join(", ")}</i>`
+                  : `<i>не найдено</i>`}</span>
+              <span class="pl ${t.in_feed?"yes dim":"no"}">
+                <b>Лента</b><i>${t.in_feed
+                  ? `${t.in_feed} ${plural(t.in_feed,"материал","материала","материалов")}`
+                  : "не найдено"}</i></span>
+            </span>
+            ${!perm?`<span class="gap">${esc(t.in_feed
+              ? "В актуальных этого нет: новый посетитель ответа не получит — материалы в ленте видят только те, кто листал её тогда."
+              : t.gap)}</span>`:""}
+          </span></div>`;
+      }).join("")}
+      <div class="pinned">${esc(warm.pinned_note)}</div></div>`;
+  }
+
+  const cs = D.diag && D.diag.cases;
+  const cEl = document.getElementById("cases");
+  if(!cs || !cs.available){
+    cEl.innerHTML = `<p class="intro" style="margin:0">${
+      esc((cs && cs.reason) || "Кейсы в этом разборе не размечались.")}</p>`;
+    setMeta("s-cases", "не проверено", true);
+  } else {
+    const parts = cs.client
+      ? `<div class="cparts">${cs.parts_client.map(x=>`
+          <div class="cpart ${x.n===x.total?"full":(x.n?"some":"none")}">
+            <b>${esc(x.name)}</b><i>${x.n} из ${x.total}</i>
+            <span>${esc(x.what)}</span></div>`).join("")}</div>`
+      : "";
+    const rows = cs.rows.length
+      ? `<ul class="clist">${cs.rows.map(r=>`<li>
+          <span class="chd">
+            ${r.url?`<a class="pd" href="${esc(r.url)}" target="_blank"
+               rel="noopener noreferrer">${esc(r.date)}<span class="go">↗</span></a>`
+             :`<span class="pd">${esc(r.date)}</span>`}
+            <span class="whose ${r.is_client?"cl":"au"}">результат ${esc(r.whose)}</span>
+          </span>
+          <span class="cbody">${esc(r.quote)}
+            <span class="tags">${["point_a","path","point_b"].map((k,i)=>
+              `<b class="${r.parts[k]?"on":""}">${
+                ["исходная задача","действия","итог"][i]}${r.parts[k]?"":" — нет"}</b>`
+              ).join("")}${r.vague?'<b>итог не проверяем</b>':""}</span>
+          </span></li>`).join("")}</ul>`
+      : "";
+    const trust = cs.trust.length
+      ? `<div class="tgroup"><div class="gtitle">Другие основания доверия · ${
+          cs.trust.length}</div>${cs.trust.map(t=>
+          `<blockquote>${esc(t.quote)}</blockquote>`).join("")}</div>`
+      : "";
+    cEl.innerHTML = `<p class="intro em">${esc(cs.summary)}</p>${parts}${rows}${trust}`;
+    setMeta("s-cases",
+      cs.client ? `${cs.client} ${plural(cs.client,"кейс","кейса","кейсов")} клиентов`
+                : "кейсов клиентов нет",
+      !cs.client);
+  }
+
+  const ln = D.diag && D.diag.lines;
+  const lEl = document.getElementById("lines");
+  if(!ln || !ln.available){
+    lEl.innerHTML = `<p class="note" style="margin:0">${
+      esc((ln&&ln.reason)||"Привязка материалов к линиям не выполнялась.")}</p>`;
+  } else {
+    const top = Math.max(...ln.rows.map(r=>r.share), 1);
+    const head = `<p class="intro mut">Разобрано ${ln.total} ${
+        plural(ln.total,"материал","материала","материалов")}${
+        ln.period?` ${esc(ln.period)}`:""}${
+        ln.dropped?`, из ${ln.collected} собранных — ${esc(ln.dropped_why)}`:""}.</p>
+      <p class="intro em">${esc(ln.summary)}</p>`;
+    lEl.innerHTML = head + ln.rows.map(r=>{
+      const e = r.er;
+      return `<div class="lrow">
+        <div class="hd"><b>${esc(r.name)}</b><span>${r.share}% · ${r.count} ${
+          plural(r.count,"материал","материала","материалов")}</span></div>
+        ${r.description?`<div class="ds">${esc(r.description)}</div>`:""}
+        <div class="trk"><i style="width:${Math.round(r.share/top*100)}%"></i></div>
+        <div class="mt">
+          <span>призыв к действию <em>${r.cta} из ${r.count}</em>${
+            r.cta_share==null?"":` · ${r.cta_share}%`}${inf("cta")}</span>
+          <span>лид-магнит <em>${r.lead_magnet} из ${r.count}</em>${
+            r.lead_magnet_share==null?"":` · ${r.lead_magnet_share}%`}${inf("lm")}</span>
+          ${e?`<span>вовлечённость <em>${er(e.min)}–${er(e.max)}</em>${inf("er")}</span>`:""}
+          <span>связан с предложением <em>${r.linked} из ${r.count}</em>${inf("linked")}</span>
+          ${r.warmups&&r.warmups.length?`<span>греет <em>${r.warmups.map(esc).join(", ")}</em></span>`:""}
+        </div>
+        ${(r.items&&r.items.length)?`<details class="more posts"><summary>Материалы линии · ${
+          r.items.length}</summary><ul class="plist">${r.items.map(it=>`
+          <li><span class="pm">${it.url
+              ? `<a class="pd" href="${esc(it.url)}" target="_blank"
+                   rel="noopener noreferrer">${esc(it.date)}<span class="go">↗</span></a>`
+              : `<span class="pd">${esc(it.date)}</span>`}
+            ${it.er!=null?`<span class="pe">${er(it.er)}</span>`:""}</span>
+            <span class="pt">${esc(it.text)}${
+              (it.lm||it.cta||it.linked)?`<span class="tags">${
+                it.lm?'<b>лид-магнит</b>':""}${it.cta?'<b>призыв</b>':""}${
+                it.linked?'<b class="on">связан с предложением</b>':""}</span>`:""}
+            </span></li>`).join("")}</ul></details>`:""}
+      </div>`;
+    }).join("") + `<p class="note">${esc(ln.note)}</p>`;
+  }
+
+  // Объявление потерялось при удалении соседнего блока статистики: `man`
+  // использовался ниже, и renderStatic падал на ReferenceError, из-за чего
+  // молча не отрисовывались подписи заголовков и подвал.
+  const man = D.manual || [];
+  document.getElementById("manual").innerHTML = man.length ? `
+    <div class="k">Разбираем отдельно, по запросу</div>
+    <p>Что ещё можно узнать про блог — это требует прохождения маршрута
+       и доступа к материалам за пределами профиля:</p>
+    <ul class="mlist">${man.map(m=>`<li><b>${esc(m.n)}</b>
+      <span>${esc(m.w)}</span><em>${esc(m.y)}</em></li>`).join("")}</ul>` : "";
+
+  const nich = (D.ctx.niche || {}).value || "";
+  setMeta("s-ctx", nich ? nich.slice(0, 34) : "—");
+
+  const pc = D.offers.filter(o=>o.paid==="paid_product").length;
+  const lm = D.offers.filter(o=>o.paid==="lead_magnet").length;
+  // Неизвестную платность нельзя схлопывать в «бесплатные»: это разные
+  // состояния, и подмена делает вывод о блоге, которого мы не делали.
+  const unk = D.offers.length - pc - lm;
+  setMeta("s-prods",
+    [pc?`${pc} платных`:"", lm?`${lm} бесплатных`:"",
+     unk?`${unk} без указания`:""].filter(Boolean).join(" · "), !pc);
+
+  if(ln && ln.available){
+    setMeta("s-lines", `${ln.rows.length} ${plural(ln.rows.length,"линия","линии","линий")} · ${ln.total} ${plural(ln.total,"материал","материала","материалов")}`);
+  }
+  if(warm && warm.available){
+    const perm = warm.types.filter(t=>t.in_highlights).length;
+    const n = warm.types.length;
+    setMeta("s-warm", `в актуальных ${perm} из ${n} типов`, perm < n);
+  }
+  setMeta("s-manual", `${(D.manual||[]).length} ${plural((D.manual||[]).length,"тема","темы","тем")}`);
+
+  document.getElementById("foot").innerHTML =
+    `Собрано ${esc(D.collected)} · чек-лист версии ${esc(D.version)} · объём: ${esc(D.scope)}<br><br>
+     Доля баллов не является вероятностью продаж или процентом готовности бизнеса.
+     Проценты разных версий чек-листа между собой не сравниваются.`;
+}
+
+document.addEventListener("click", e=>{
+  const chip = e.target.closest(".chips button");
+  if(chip){
+    filter = chip.dataset.f;
+    document.querySelectorAll(".chips button").forEach(b=>
+      b.setAttribute("aria-pressed", b.dataset.f===filter));
+    applyFilter();
+    return;
+  }
+  const tip = e.target.closest(".i");
+  if(tip){
+    // Внутри заголовка раздела: не даём нажатию свернуть сам раздел.
+    e.preventDefault(); e.stopPropagation();
+    const box = tip.nextElementSibling;
+    if(box){
+      box.hidden = !box.hidden;
+      tip.setAttribute("aria-expanded", String(!box.hidden));
+    }
+    return;
+  }
+  const go = e.target.closest("[data-go]");
+  if(go){
+    const id = go.dataset.go;
+    if(filter!=="all"){
+      filter = "all";
+      document.querySelectorAll(".chips button").forEach(b=>
+        b.setAttribute("aria-pressed", b.dataset.f==="all"));
+      applyFilter();
+    }
+    const el = document.querySelector(`.crit[data-id="${id}"]`);
+    if(el){
+      const d = el.closest("details"); if(d) d.open = true;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+    }
+  }
+});
+
+renderStatic();
+renderGaps();
+</script>

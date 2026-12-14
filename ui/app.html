@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Без viewport телефон рисует страницу шириной 980 px и сжимает её:
+     в Telegram и мобильном браузере отчёт выглядел мелким (28.10.2026). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Отчёт по блогу</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка, три вкладки, нижняя панель навигации.
+   Экран «Проверки» уходит в карточку элемента и возвращается назад. */
+:root{
+  /* Палитра Instagram: нейтральные поверхности приложения плюс фирменный
+     градиент. Градиент — только акцент: кольцо аватара, активная вкладка,
+     карточка первого шага. На тексте он не используется, иначе читать
+     отчёт на несколько экранов невозможно. */
+  --bg:#fafafa; --card:#fff; --soft:#f7f7f7;
+  /* У Instagram вторичный серый #8e8e8e — на белом это 3,3 к 1, ниже нормы
+     читаемости. Отчёт читают, а не листают, поэтому затемнён до 5,3. */
+  --ink:#262626; --body:#3c3c43; --muted:#6e6e6e; --faint:#b0b0b0;
+  --line:#dbdbdb; --line-soft:#efefef;
+  --brand:#c13584; --brand-soft:#fdeef5;
+  --grad:linear-gradient(135deg,#405de6 0%,#833ab4 28%,#c13584 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  /* Оранжевый взят из самого градиента: внимание и бренд говорят одним
+     языком. Зелёный подобран к пурпурному, у Instagram своего нет. */
+  --warn:#c2410c; --warn-bg:#fff1e8; --ok:#00795c; --ok-bg:#e2f4ef;
+  --unk:#8e8e8e; --unk-bg:#f0f0f0;
+  --f:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+/* Базовый размер иконки. Без него инлайновый svg без width/height
+   растягивается до размера контейнера — стрелка «первого шага» занимала
+   пол-экрана. */
+svg{width:18px;height:18px;flex:0 0 auto}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.5 var(--f);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:0 16px 92px;min-height:100%}
+
+h1{font:700 25px/1.2 var(--f);color:var(--ink);margin:0;letter-spacing:-.02em}
+h2{font:700 19px/1.25 var(--f);color:var(--ink);margin:0 0 12px;
+  letter-spacing:-.01em}
+h3{font:600 15.5px/1.3 var(--f);color:var(--ink);margin:0}
+
+/* ── шапка ── */
+.top{display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 16px;gap:12px}
+.acct{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+/* Кольцо вокруг аватара — как у истории в Instagram. */
+.ava{width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:grid;
+  place-items:center;background:var(--grad);padding:2.5px;
+  font:700 16px/1 var(--f);letter-spacing:.02em;color:var(--brand)}
+.ava > span{width:100%;height:100%;border-radius:50%;background:var(--card);
+  display:grid;place-items:center}
+.acct .u{font:600 16px/1.3 var(--f);color:var(--ink)}
+.acct .c{font:400 13px/1.4 var(--f);color:var(--muted);margin-top:2px}
+
+/* ── вкладки ── */
+.tabs{display:flex;gap:6px;background:var(--line-soft);border-radius:12px;
+  padding:4px;margin-bottom:18px}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:transparent;
+  cursor:pointer;font:600 13.5px/1 var(--f);color:var(--muted);padding:10px 8px;
+  border-radius:9px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.tabs button[aria-selected=true]::after{content:"";display:block;height:2.5px;
+  border-radius:2px;background:var(--grad);margin:7px 10px -3px}
+.tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ── карточки ── */
+.card{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:5px 10px;font:600 11.5px/1 var(--f)}
+.pill svg{width:13px;height:13px;flex:0 0 13px}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.unknown,.pill.muted{background:var(--unk-bg);color:var(--unk)}
+.pill.soft{background:var(--brand-soft);color:var(--brand)}
+.pill.file{background:var(--brand-soft);color:var(--brand)}
+
+.lead{font:700 18px/1.35 var(--f);color:var(--ink);margin:12px 0 0;
+  letter-spacing:-.01em}
+.sub{font:400 14px/1.5 var(--f);color:var(--muted);margin:7px 0 0}
+
+/* ── сетка элементов ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;display:flex;flex-direction:column;
+  gap:9px;min-width:0}
+.tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tile .th{display:flex;align-items:center;gap:8px;min-width:0}
+.tile .th svg{width:17px;height:17px;flex:0 0 17px;color:var(--muted)}
+/* Название переносится, а не обрезается: «Доказательс…» не читается. */
+.tile .th b{font:600 14.5px/1.3 var(--f);color:var(--ink);min-width:0;
+  overflow-wrap:anywhere}
+.tile .th{align-items:flex-start}
+.tile .th svg,.tile .th .ch{margin-top:1px}
+.tile .th .ch{margin-left:auto;color:var(--faint);flex:0 0 auto}
+
+
+/* ── список проверок ── */
+.row{display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:14px;padding:15px 16px;
+  margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;
+  color:inherit}
+.row .num{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;
+  place-items:center;background:var(--brand-soft);color:var(--brand);
+  font:700 12.5px/1 var(--f)}
+.row .tx{min-width:0;flex:1 1 auto}
+.row .tx b{display:block;font:600 15px/1.3 var(--f);color:var(--ink)}
+.row .tx span{display:block;font:400 13px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.row .ch{color:var(--faint);flex:0 0 auto}
+
+/* ── детальный экран ── */
+.back{display:inline-flex;align-items:center;gap:7px;border:0;background:0;
+  cursor:pointer;color:var(--muted);font:600 13.5px/1 var(--f);padding:6px 0;
+  margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.info{display:flex;gap:11px;background:var(--brand-soft);border-radius:14px;
+  padding:14px 15px;margin-bottom:16px}
+.info svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.info b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink)}
+.info span{display:block;font:400 13.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px}
+
+.crit{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:15px 16px;margin-bottom:10px}
+.crit .ch{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.crit p{margin:9px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.crit p.why{color:var(--muted);font-size:13.5px}
+.crit details{margin-top:11px}
+.crit summary{font:600 12.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.crit summary::-webkit-details-marker{display:none}
+.crit summary::after{content:"+"}
+.crit details[open] summary::after{content:"–"}
+.crit .inner{margin-top:9px;padding:12px;background:var(--soft);
+  border-radius:10px}
+.crit .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em}
+.crit .inner p{margin:5px 0 0;font-size:13.5px}
+.crit .sep{height:1px;background:var(--line);margin:11px 0}
+.offers{margin:10px 0 0;padding:0;list-style:none}
+.offers li{padding:8px 0;border-top:1px solid var(--line-soft)}
+/* ── Архитектура прогрева: раскрывашка с инфографикой ──
+   Слева шкала «температуры» от холодного к горячему, справа пять аспектов
+   по порядку и в конце целевое действие. Без картинки: вёрстка
+   перестраивается под ширину телефона и тему. */
+.arch{margin:11px 0 0;border:1px solid var(--line-soft);border-radius:14px;
+  background:var(--card)}
+.arch > summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:9px;padding:13px 14px;font:600 14px/1.3 var(--f);color:var(--ink)}
+.arch > summary::-webkit-details-marker{display:none}
+.arch > summary svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.arch > summary::after{margin-left:auto;color:var(--brand);font-weight:600}
+.arch .ab{padding:0 14px 14px}
+.arch .def{margin:0;font:400 13.5px/1.55 var(--f);color:var(--body)}
+.ag{display:grid;grid-template-columns:30px 1fr;column-gap:12px;margin-top:14px}
+.ag .therm{grid-row:1 / span 7;width:8px;margin:0 auto;border-radius:6px;
+  background:linear-gradient(180deg,#5b8def 0%,#8f6be8 30%,#c13584 62%,#f77737 100%)}
+.ag .end{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;padding:2px 0 8px}
+.ag .st{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;
+  margin-bottom:7px;border-radius:11px;background:var(--soft)}
+.ag .st .n{flex:0 0 22px;height:22px;border-radius:50%;display:grid;
+  place-items:center;background:var(--grad);color:#fff;font:700 11px/1 var(--f)}
+.ag .st b{display:block;font:650 13.5px/1.3 var(--f);color:var(--ink)}
+.ag .st b .k{font-weight:500;color:var(--muted)}
+.ag .st .t{display:block;margin-top:2px;font:500 12px/1.4 var(--f);color:var(--muted)}
+.ag .st span.s{display:block;margin-top:3px;font:400 12.5px/1.45 var(--f);
+  color:var(--muted)}
+.ag .goal{display:flex;gap:10px;align-items:center;padding:11px 12px;
+  border-radius:11px;background:var(--grad);color:#fff}
+.ag .goal svg{flex:0 0 18px;width:18px;height:18px}
+.ag .goal b{display:block;font:700 13.5px/1.3 var(--f)}
+.ag .goal span{display:block;font:400 12px/1.35 var(--f);opacity:.9}
+.searched{display:flex;gap:6px;align-items:flex-start;margin:9px 0 0;
+  font:400 12.5px/1.45 var(--f);color:var(--faint)}
+.searched svg{flex:none;margin-top:1px;color:var(--faint)}
+/* Откуда вывод: цитата и ссылка на материал под каждым пунктом. */
+.src{margin-top:11px}
+.src ul{list-style:none;margin:0;padding:0}
+.src li{padding:9px 0;border-top:1px solid var(--line)}
+.src li:first-child{border-top:0;padding-top:4px}
+.src q{display:block;font:400 13px/1.5 var(--f);color:var(--body);
+  quotes:"«" "»"}
+.src a,.src .nolink{display:inline-block;margin-top:5px;
+  font:500 11.5px/1 var(--f);color:var(--brand);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .nolink{color:var(--faint)}
+.qlist{list-style:none;margin:11px 0 0;padding:0}
+.qlist li{display:flex;gap:10px;padding:9px 0;
+  border-top:1px solid var(--line-soft)}
+.qmark{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;
+  place-items:center;font:700 10px/1 var(--f);margin-top:1px}
+.qmark.on{background:var(--ok-bg);color:var(--ok)}
+.qmark.off{background:var(--warn-bg);color:var(--warn)}
+.qtx{min-width:0}
+.qtx b{display:block;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.where2 a{color:var(--brand);text-decoration:none}
+.where2 a:hover{text-decoration:underline}
+.where2{display:block;font:500 11.5px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.ev{display:block;font:400 12.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px;padding-left:9px;border-left:2px solid var(--line-soft)}
+.bio{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  padding:15px 16px;margin-bottom:16px}
+.bio .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:12px}
+.bio .bh{display:flex;align-items:center;gap:12px}
+.bio .bh b{display:block;font:600 14.5px/1.3 var(--f);color:var(--ink)}
+.ava.sm{width:48px;height:48px;flex:0 0 48px;font-size:14px}
+.bio .bs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;
+  font:400 12.5px/1.3 var(--f);color:var(--muted)}
+.bio .bs i{font-style:normal;font-weight:600;color:var(--ink)}
+.bio .bn{margin-top:12px;font:600 14px/1.4 var(--f);color:var(--ink)}
+.bio .bt{margin-top:2px;font:400 14px/1.45 var(--f);color:var(--body);
+  white-space:pre-line;overflow-wrap:anywhere}
+.bio .bl{display:flex;gap:6px;align-items:flex-start;margin-top:7px;
+  font:600 13.5px/1.35 var(--f);color:#00376b;text-decoration:none;overflow-wrap:anywhere}
+.bio .bl svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+.bio .bl em{font-style:normal;font-weight:400;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bio .bl{color:#e0f1ff}}
+:root[data-theme=dark] .bio .bl{color:#e0f1ff}
+/* ── карточка продукта в «Продуктах» ── */
+.prod{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  margin-bottom:12px}
+.prod > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
+  gap:10px;padding:15px 16px}
+.prod > summary::-webkit-details-marker{display:none}
+.prod > summary .pn{flex:1;min-width:0;font:600 15px/1.35 var(--f);color:var(--ink)}
+.prod > summary::after{content:"+";font:600 16px/1 var(--f);color:var(--brand);
+  margin-top:2px}
+.prod[open] > summary::after{content:"–"}
+.prod .pb{padding:0 16px 14px}
+.prod .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:0 0 4px}
+.prod .kv{margin-bottom:12px}
+.prod .crit{border-radius:12px;background:var(--soft);border-color:transparent}
+.kv{width:100%;border-collapse:collapse;margin-top:6px;
+  font:400 12.5px/1.45 var(--f);border-left:2px solid var(--line-soft)}
+.kv th{width:1%;white-space:nowrap;text-align:left;vertical-align:top;
+  font-weight:600;color:var(--muted);padding:3px 10px 3px 9px}
+.kv td{color:var(--body);padding:3px 0;overflow-wrap:anywhere}
+.kv tr+tr th,.kv tr+tr td{border-top:1px solid var(--line-soft)}
+.miss{display:block;font:500 12px/1.4 var(--f);color:var(--warn);margin-top:3px}
+.num2{font:600 12.5px/1.3 var(--f);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.track{height:5px;border-radius:3px;background:var(--line-soft);margin-top:9px;
+  overflow:hidden}
+.track i{display:block;height:100%;background:var(--grad)}
+.mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px}
+.mt span{font:400 12px/1.4 var(--f);color:var(--muted)}
+.mt b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.posts{margin-top:11px}
+.posts > summary{font:600 12px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.posts > summary::-webkit-details-marker{display:none}
+.posts > summary::after{content:"+"}
+.posts[open] > summary::after{content:"–"}
+.ic{display:inline-flex;align-items:center;gap:3px}
+.ic svg{width:12px;height:12px;flex:0 0 12px;color:var(--brand)}
+.pm a{display:inline-flex;align-items:center;gap:3px}
+.pm a svg{width:11px;height:11px;flex:0 0 11px}
+.wl{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+.wl .wh{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.05em;margin-right:2px}
+.wl .wt{font:500 11.5px/1 var(--f);background:var(--brand-soft);color:var(--brand);
+  border-radius:6px;padding:5px 7px}
+.wl .wt b{font-weight:700}
+.wl .wn{font:400 11.5px/1.3 var(--f);color:var(--faint)}
+.wl.sm{margin-top:6px}
+.wl.sm .wt{font-size:11px;padding:4px 6px}
+.fw{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:10px;
+  align-items:center;padding:6px 0}
+.fw .fn{font:600 13px/1.3 var(--f);color:var(--ink)}
+.fw .track{margin:0}
+.aud .ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.aud .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:14px 0 6px}
+.aud p{margin:0;font:400 14px/1.5 var(--f);color:var(--body)}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;
+  border-top:1px solid var(--line-soft);font:400 13.5px/1.45 var(--f);color:var(--body)}
+.needs li:first-child{border-top:0}
+.needs .tx{flex:1;min-width:0}
+.needs .gen{font:500 11px/1 var(--f);color:var(--warn);white-space:nowrap}
+.needs a{flex:0 0 auto;color:var(--brand);margin-top:2px}
+.needs a svg{width:14px;height:14px}
+.scale{margin-top:11px}
+.scale .sv{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  font:400 13px/1.4 var(--f);color:var(--muted)}
+.scale .sv b{font:700 18px/1 var(--f);color:var(--ink)}
+.scale .sv span{margin-left:auto;font-weight:600;color:var(--ink)}
+.scale .track{margin-top:7px;height:7px}
+.prow{padding:12px 0;border-top:1px solid var(--line-soft);margin-top:10px}
+.prow .chd{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prow .pm{font:500 12px/1.3 var(--f);color:var(--brand);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px}
+.prow .pm svg{width:11px;height:11px}
+.kv td.ok{color:var(--ok)}
+.kv td.no{color:var(--warn)}
+.crit details:not([open]) > summary::after{content:"+"}
+.crit details[open] > summary::after{content:"–"}
+.trust{margin-top:8px}
+.cchecks{margin-top:12px;border-top:1px solid var(--line-soft)}
+.cc{border-bottom:1px solid var(--line-soft)}
+.cc > summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;
+  padding:11px 0}
+.cc > summary::-webkit-details-marker{display:none}
+.cc > summary .ct{flex:1;min-width:0;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.cc > summary::after{content:"+";font:600 15px/1 var(--f);color:var(--brand)}
+.cc[open] > summary::after{content:"–"}
+.cc .cb .crit{margin:0 0 11px;background:var(--soft);border-color:transparent}
+.cc .cb .crit > .ch{display:none}
+/* ── Главное: лид → две группы → примечание ──
+   Иерархия: надпечатка, лид обычного веса, группы на тонированных
+   подложках, текст пунктов во всю ширину, ссылка на раздел — под текстом. */
+.hero{padding:18px 18px 16px}
+.eyebrow{font:700 11.5px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brand)}
+.hlead{margin:10px 0 0;font:600 17px/1.45 var(--f);color:var(--ink);
+  letter-spacing:-.005em;text-wrap:pretty}
+.hsum{margin:10px 0 0;padding:0;list-style:none}
+.hsum > li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:6px 0;
+  font:600 16px/1.4 var(--f);color:var(--ink);text-wrap:pretty}
+.hsum .mk svg{width:18px;height:18px;display:block;margin-top:2px}
+.hsum .ok .mk{color:var(--ok)} .hsum .warn .mk{color:var(--warn)}
+.hsum ul{margin:6px 0 0;padding-left:18px;font:400 14.5px/1.45 var(--f);color:var(--body)}
+.hsum ul li{margin:3px 0}
+.hl{margin-top:14px;border-radius:12px;padding:12px 14px 4px}
+.hl.ok{background:var(--ok-bg)}
+.hl.warn{background:var(--warn-bg)}
+.hl .hh{margin:0 0 4px;font:700 12px/1.2 var(--f);letter-spacing:.05em;
+  text-transform:uppercase}
+.hl.ok .hh{color:var(--ok)}
+.hl.warn .hh{color:var(--warn)}
+.hl ul{list-style:none;margin:0;padding:0}
+.hl li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:9px 0;
+  border-top:1px solid color-mix(in srgb, currentColor 10%, transparent)}
+.hl li:first-child{border-top:0}
+.hl.ok li{color:var(--ok)} .hl.warn li{color:var(--warn)}
+.hl .mk svg{width:18px;height:18px;display:block;margin-top:1px}
+.hl .tx{min-width:0;font:400 14.5px/1.45 var(--f);color:var(--ink);text-wrap:pretty}
+.hl .go{display:block;margin-top:3px;border:0;background:0;padding:0;cursor:pointer;
+  font:600 12.5px/1.3 var(--f);color:var(--brand);text-align:left}
+.hl .go:hover{text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
+  background:#25d366;color:#fff;border-radius:10px;padding:10px 14px;
+  font:600 13.5px/1 var(--f);text-decoration:none}
+.wa svg{width:17px;height:17px;flex:0 0 17px}
+.wa:hover{filter:brightness(.95)}
+.aud .ask{align-items:flex-start}
+.aud .ask .cdl{display:block;margin-top:9px;font:600 13px/1.4 var(--f);color:var(--ink)}
+.aud .ask ul.cd{margin:5px 0 0;padding-left:17px;font:400 13px/1.45 var(--f);color:var(--body)}
+.aud .ask ul.cd li{margin:3px 0}
+.aud .ask ul.cd b{display:inline;margin:0;font:600 13px/1.45 var(--f);color:var(--ink)}
+.cta{margin-top:16px;border-radius:16px;padding:18px;background:var(--grad);color:#fff}
+.cta b{display:block;font:700 17px/1.3 var(--f)}
+.cta span{display:block;margin-top:6px;font:400 14px/1.45 var(--f);opacity:.95}
+.cta .wa{margin-top:13px;background:#fff;color:#128c4b}
+.fhd{display:flex;align-items:center;gap:8px}
+.fhd .fn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--card);font:700 11.5px/1 var(--f)}
+.fix.first{border:1.5px solid var(--brand)}
+.start{font:600 11.5px/1 var(--f);color:var(--brand);background:var(--brand-soft);
+  border-radius:999px;padding:5px 9px}
+.fadd{margin-top:12px;padding:12px 13px;background:var(--soft);border-radius:12px}
+.fadd .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fadd p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--body)}
+.chips b.main{background:var(--ink);color:var(--card)}
+.tofix{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px 16px;
+  cursor:pointer;background:var(--grad);color:#fff;font:700 15px/1.3 var(--f);
+  text-align:left}
+.tofix svg{width:18px;height:18px;flex:0 0 18px}
+.recheck{margin-top:16px;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.recheck a{color:var(--brand)}
+.ffound{margin:6px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.fmore{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+.fmore > summary{list-style:none;cursor:pointer;font:600 13px/1.3 var(--f);
+  color:var(--brand);padding:2px 0}
+.fmore > summary::-webkit-details-marker{display:none}
+.fmore > summary::after{content:" +"}
+.fmore[open] > summary::after{content:" –"}
+.pgh{margin:16px 0 10px;font:700 13px/1.2 var(--f);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em}
+.feed{list-style:none;margin:2px 0 12px;padding:0;border-left:2px solid var(--line-soft)}
+.feed li{padding:5px 0 5px 10px;font:400 13px/1.45 var(--f);color:var(--body)}
+.feed b{display:block;font-weight:600;color:var(--ink)}
+.feed span{display:block;color:var(--muted)}
+.feed em{display:block;font-style:normal;font-size:12px;color:var(--warn)}
+.plist{list-style:none;margin:10px 0 0;padding:0}
+.plist li{display:flex;gap:11px;padding:8px 0;
+  border-top:1px solid var(--line-soft)}
+.pm{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;
+  font:500 11px/1.4 var(--f);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.pm a{color:var(--brand);text-decoration:none}
+.pm a:hover{text-decoration:underline}
+.pe{font-weight:600;color:var(--ink)}
+.pt{min-width:0;font:400 13px/1.5 var(--f);color:var(--body)}
+.where{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pl{flex:1 1 140px;min-width:0;border:1px solid var(--line-soft);
+  border-radius:9px;padding:8px 10px;background:var(--soft)}
+.pl b{display:block;font:600 9.5px/1 var(--f);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint)}
+.pl i{display:block;font:500 12px/1.4 var(--f);font-style:normal;
+  color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.pl.yes{border-color:var(--ok);background:var(--ok-bg)}
+.pl.yes b,.pl.yes i{color:var(--ok)}
+.pl.no i{color:var(--warn)}
+.chd{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.chips b.on{background:var(--ok-bg);color:var(--ok)}
+.chips b{color:var(--warn);background:var(--warn-bg)}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{padding:10px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;flex-direction:column;gap:4px}
+.tlist li:last-child{border-bottom:0}
+.tlist .tx{font:400 14px/1.45 var(--f);color:var(--body);
+  padding-left:15px;position:relative}
+.tlist .tx::before{content:"";position:absolute;left:0;top:8px;width:5px;
+  height:5px;border-radius:50%;background:var(--brand)}
+.tlist summary{font:500 11.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;margin-left:15px}
+.tlist summary::-webkit-details-marker{display:none}
+.q{margin:8px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.offers b{display:block;font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.offers span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:2px}
+
+/* ── доработки ── */
+.fix{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.fix h3{margin:11px 0 0}
+.fix .for{font:400 13.5px/1.4 var(--f);color:var(--muted);margin-top:4px}
+.fline{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.fline:last-of-type{border-bottom:0}
+.fline svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.fline .tx{min-width:0}
+.fline .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fline p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chips b{font:500 12px/1 var(--f);background:var(--soft);color:var(--body);
+  border-radius:7px;padding:6px 9px}
+.fix .q{margin:7px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.ask{display:flex;align-items:center;gap:11px;background:var(--brand-soft);
+  border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.ask svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.ask .lb{font:600 11.5px/1 var(--f);color:var(--brand);
+  text-transform:uppercase;letter-spacing:.06em}
+.ask b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink);margin-top:5px}
+.ask span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:4px}
+
+.note{font:400 12.5px/1.5 var(--f);color:var(--faint);margin:12px 0 0;
+  display:flex;gap:7px}
+.note svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+
+/* ── нижняя панель ── */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);
+  border-top:1px solid var(--line);display:flex;
+  padding:0 0 env(safe-area-inset-bottom,0px);z-index:20}
+.nav button{flex:1 1 0;border:0;background:0;cursor:pointer;padding:9px 4px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font:600 11px/1 var(--f);color:var(--faint)}
+.nav button[aria-selected=true]{color:var(--brand)}
+.nav button[aria-selected=true]::before{content:"";position:absolute;top:0;
+  left:22%;right:22%;height:2.5px;border-radius:0 0 2px 2px;
+  background:var(--grad)}
+.nav button{position:relative}
+.nav button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.nav svg{width:21px;height:21px}
+footer{font:400 12px/1.6 var(--f);color:var(--faint);margin-top:22px;
+  padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <a id="home" href="/" hidden style="display:inline-block;margin-top:16px;
+    font:600 13.5px/1 var(--f);color:var(--muted);text-decoration:none">← Мои проверки</a>
+  <div class="top"><h1 id="title">Отчёт по блогу</h1></div>
+  <div class="acct">
+    <div class="ava" id="ava"></div>
+    <div><div class="u" id="user"></div><div class="c" id="counts"></div></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="view"></div>
+  <footer id="foot"></footer>
+</div>
+<nav class="nav" id="nav"></nav>
+
+<script>
+const D = {"profile":{"u":"polinapashko","name":"Полина Пашко • парикмахер, окрашивания, стрижки, уход  • Тюмень","initials":"ПП","posts":30,"highlights":10},"headline":{"text":"Блог понятно говорит, кому он и о чём, и показывает опыт автора. Но к покупке не ведёт: в шапке не сказано, зачем подписываться или покупать, отзывы спрятаны в общей папке, у 4 из 4 продуктов не раскрыто, что внутри.","parts":{"strong":"Блог понятно говорит, кому он и о чём, и показывает опыт автора.","problem":"К покупке не ведёт","reasons":["В шапке не сказано, зачем подписываться или покупать","Отзывы спрятаны в общей папке","У 4 из 4 продуктов не раскрыто, что внутри"]},"good":[{"text":"По шапке сразу ясно, кто автор и что предлагает.","where":"Шапка","el":"bio"},{"text":"Опыт подкреплён цифрами: годы работы, поток моделей, 14-16 часов на ногах.","where":"Актуальные","el":"highlights"},{"text":"Больше половины публикаций (16 из 30) связаны с продуктом.","where":"Лента","el":"content"}],"bad":[{"text":"В шапке не сказано, зачем подписываться или покупать.","where":"Шапка","el":"bio"},{"text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет.","where":"Актуальные","el":"highlights"},{"text":"У 4 из 4 продуктов не раскрыто, что внутри.","where":"Что продаёт блог","el":"offer"}]},"audience":{"who":"Женщины (в основном) из Тюмени, которые хотят изменить цвет или стрижку и ищут мастера, а также следят за состоянием волос (предположение)","tasks":[{"text":"восстановить волосы, повреждённые солнцем и солёной водой","generic":false,"quote":"Если ваши волосы повредились от активного солнца и соленой воды, это еще не повод стричь каре.","url":"https://www.instagram.com/p/DbdspmRIEYP/"},{"text":"закрасить седину","generic":false,"quote":"Седина - частый запрос, конечно, стойкий краситель в таких случаях дает более плотное покрытие и предсказуемый результат","url":"https://www.instagram.com/stories/highlights/18081875521709688/"},{"text":"убрать красный отлив после стойких красителей","generic":false,"quote":"Красный отлив внизу - результат более агрессивных / стойких красителей.","url":"https://www.instagram.com/stories/highlights/18081875521709688/"},{"text":"отрастить свои волосы после снятия наращивания","generic":false,"quote":"что теперь, весь фокус направлен на свои волосы, а не на нарощенные","url":"https://www.instagram.com/stories/highlights/18057991835332859/"},{"text":"совпадение ожиданий и результата при первом сложном окрашивании","generic":false,"quote":"Важно понимать, что есть ожидания и реальность. Очень важно нам с клиентом договориться, чтобы они друг с другом совпадали.","url":"https://www.instagram.com/p/DeTPOCNAQ8c/"},{"text":"секущиеся волосы, отсутствие блеска","generic":false,"quote":"у сестры волосы секлись от середины длины, а вот они сейчас - блестят даже без укладки","url":"https://www.instagram.com/stories/highlights/18280054510249605/"},{"text":"красивые волосы","generic":true,"quote":"Хочешь красивые волосы?","url":"https://www.instagram.com/p/DL2q-PlIpTC/"},{"text":"страх перемен во внешности","generic":false,"quote":"всем, кто боится перемен","url":"https://www.instagram.com/stories/highlights/18081875521709688/"},{"text":"облегчить укладку, избавиться от утюжка","generic":false,"quote":"Разглаживание - гладкость, блеск, облегчение укладки на несколько месяцев без вреда для волос","url":"https://www.instagram.com/stories/highlights/18280054510249605/"}],"status":"passed","label":"В порядке","tone":"ok","searched":""},"custdev":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20CustDev%20%E2%80%94%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8.%20%D0%9C%D0%BE%D0%B9%20%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%3A%20%40polinapashko"},"consult":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B4%D1%8E%D1%81%D0%B5%D1%80%D1%83-%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D1%83%20%D0%BF%D0%BE%20%D0%B8%D1%82%D0%BE%D0%B3%D0%B0%D0%BC%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%B0%20%40polinapashko"},"elements":[{"id":"bio","name":"Шапка","icon":"user","about":"Что видит человек в первые секунды","criteria":[{"id":"3.1","title":"Понятно ли по шапке, кто автор и что он продаёт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"По шапке определяются оба элемента: кто представлен и что продаётся.","why":"","ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","value":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","evidence":[{"quote":"Полина Пашко • парикмахер, окрашивания, стрижки, уход • Тюмень","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"},{"quote":"парикмахер, окрашивания, стрижки, уход","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"3.2","title":"Говорит ли шапка, что человек получит от подписки или покупки?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.","why":"","ideal":"В описании сказано, что человек получит — подписчик или покупатель: «меню на неделю каждую пятницу», «упражнения для спины за 10 минут», «разборы переговоров». Обещание конкретной пользы, а не призыв.","value":"Превращение случайного визита в действие. «Подписывайтесь» и «ссылка в шапке» — просьбы; названная польза — сделка, которую читатель может принять или отклонить.","evidence":[],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"4.3","title":"Есть ли понятная ссылка на запись или контакт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Ссылка одна, назначение понятно: «запись».","why":"","ideal":"Есть хотя бы одна ссылка с понятной подписью, которая ведёт к записи. У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","value":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","evidence":[{"quote":"«запись»","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[],"preview":{"u":"polinapashko","name":"Полина Пашко • парикмахер, окрашивания, стрижки, уход  • Тюмень","bio":"топ-мастер в @blowhairbar \nамбассадор @davines_russia \nзнаю все о красивых волосах\nконсультация в direct, запись по кнопке ниже","followers":413,"follows":250,"posts":284,"links":[{"url":"https://taplink.cc/blowhairbar","title":"запись"}]}},{"id":"highlights","name":"Актуальные","icon":"circle","about":"Постоянная витрина: её видит каждый новый посетитель","criteria":[{"id":"5.1","title":"Рассказано ли в профиле, кто автор?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Есть содержательное представление: Полина Пашко — топ-мастер салона blowhairbar в Тюмени, амбассадор Davines, делает стрижки, окрашивания, сложные осветления и уходы","why":"","ideal":"Содержательное представление: кто ты, чем занимаешься, какое отношение имеешь к продукту. Имени и логотипа недостаточно.","value":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","evidence":[{"quote":"Знакомьтесь, Полина Пашко Полина делает стрижки, стойкие окрашивания в один цвет и сложные техники осветления: шатуш, аиртач, балаяж, мелирование — как для девушек, так и для парней!","url":"https://www.instagram.com/p/DOauriBDKmZ/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.2","title":"Объяснено ли, как проходит работа или как пользоваться продуктом?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Основные этапы описаны: консультация: знакомство, выбор техники, оценка выполнимости на ваших волосах, тест-прядь, обсуждение результата и референсов, согласование времени окрашивания (от 4 до 6 часов), окрашивание/тонирование","why":"","ideal":"Описано, из чего состоит работа: в каком формате, в какой последовательности, что делает клиент и что автор, сколько это длится. Для товара — как выбрать, применять, ухаживать («как подобрать размер»). Способ получить лид-магнит этапом работы не считается.","value":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","evidence":[{"quote":"На консультации мы делаем тест-пред, обсуждаем результат, смотрим референсы и договариваемся о подходящем времени окрашивания, потому что время окрашивания занимает от 4 в сложных случаях до 6 часов","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.4","title":"Проводят ли актуальные через все 5 этапов прогрева?","intro":"","arch":{"title":"Что такое прогрев","definition":"Прежде чем купить, человек проходит пять шагов доверия: понимает, что тема про него, верит, что автор в ней разбирается, узнаёт автора как человека, понимает, как устроен продукт, и снимает свои сомнения. Прогрев — это материалы, которые проводят по каждому шагу.","start":"Холодное знакомство","finish":"Целевое действие","finish_sub":"покупка, регистрация или подписка","rows":[{"n":"1","temp":"Холодный","name":"Ниша и проблема","shift":"«меня это не касается» → «это про меня, и это чего-то стоит»"},{"n":"2","temp":"Холодный","name":"Эксперт","shift":"«ещё один из интернета» → «он правда это умеет»"},{"n":"3","temp":"Тёплый","name":"Личность","shift":"«незнакомый человек» → «я его немного знаю»"},{"n":"4","temp":"Тёплый","name":"Продукт и метод","shift":"«непонятно, что я куплю» → «понятно, как это устроено»"},{"n":"5","temp":"Горячий","name":"Возражения","shift":"«да, но…» → «понятно, это мой случай»"}]},"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"В актуальных есть все блоки архитектуры прогрева.","why":"","ideal":"В актуальных есть материалы на все 5 этапов прогрева: прогрев к нише/проблеме, к эксперту, к личности, к продукту/методу и работа с возражениями.","value":"Готовность человека к разговору. Убеждение, которое никто не изменил в постоянной витрине, остаётся прежним — и чаще всего это «не сейчас».","evidence":[{"quote":"Подборка репостов клиенток и коллег с отметками мастера и салона: стрижки, укладки, тонирование, клиентский день.","url":"https://www.instagram.com/stories/highlights/17992424128636765/","where":"актуальное"},{"quote":"Бытовые и личные кадры автора: праздники с подругой, выбор затирки в квартире, кофе, загар, декабрьская запарка с расчёской.","url":"https://www.instagram.com/stories/highlights/18018807464893374/","where":"актуальное"},{"quote":"Бьюти-рутина автора: профессиональный флюид Davines, чистка и пилинг в клинике, укладки и промежуточный результат собственного отращивания волос.","url":"https://www.instagram.com/stories/highlights/17921033066909397/","where":"актуальное"}],"searched":"10 актуальных","checks":[{"check":"warmup_block","question":"Прогрев к нише/проблеме","covered":true,"hidden":false,"folder_hint":"","folders":["жизнь","тонирование"],"found":"осознание проблемы — Рыжина и красный отлив на концах — случайность или вина ухода → это следствие забитых стойким красителем концов, которое надо решать с мастером","found_kv":[["Аспект","осознание проблемы"],["Какое опасение закрывает","Рыжина и красный отлив на концах — случайность или вина ухода"],["Что говорит блог","это следствие забитых стойким красителем концов, которое надо решать с мастером"],["Подача","явно"]],"folder_links":[{"name":"жизнь","url":"https://www.instagram.com/stories/highlights/17895712638136792/"},{"name":"тонирование","url":"https://www.instagram.com/stories/highlights/18081875521709688/"}]},{"check":"warmup_block","question":"Прогрев к эксперту","covered":true,"hidden":false,"folder_hint":"","folders":["бьюти","мои 🤎","обучения"],"found":"компетентность — Неизвестно, соответствует ли её работа профессиональным стандартам → обучение подтвердило правильность её подхода (косвенно)","found_kv":[["Аспект","компетентность"],["Какое опасение закрывает","Неизвестно, соответствует ли её работа профессиональным стандартам"],["Что говорит блог","обучение подтвердило правильность её подхода"],["Подача","косвенно"]],"trust":[{"kind":"case","text":"годовой кейс восстановления волос клиентки","quote":"сегодня посмотрим кейс, который я собирала год"},{"kind":"work_example","text":"фото до/после реанимации волос","quote":"Ну а теперь к делу: реанимировали волосы"},{"kind":"work_example","text":"результат после второго этапа окрашивания","quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания"},{"kind":"work_example","text":"результат тонирования и ухода до/после","quote":"Как блестят глаза после тонирования и ухода 🤌🏼  В ленте до и после."},{"kind":"work_example","text":"стрижка слои на прямых волосах","quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея"},{"kind":"review","text":"постоянная клиентка хвалит окрашивания","quote":"Полина красотка! Каждый раз у нас шикарные окрашивания, хоть я иногда и устраиваю ей челленджи 😂"},{"kind":"review","text":"клиентка называет работу реанимацией волос","quote":"моя реанимация ❤️❤️❤️"},{"kind":"review","text":"отзыв о результате тонирования","quote":"Ну это шикарно! Как будто сразу новые волосы 😅🤌🏼💙"},{"kind":"review","text":"блогер красится только у Полины","quote":"крашусь не сама, а у @polinapashko в @blowhairbar"},{"kind":"experience_evidence","text":"статус топ-мастера и амбассадора Davines","quote":"топ-мастер в @blowhairbar \nамбассадор @davines_russia"},{"kind":"experience_evidence","text":"регулярные профессиональные обучения","quote":"Были в любимом мной городе и снова на обучении"},{"kind":"experience_evidence","text":"обучение новому бренду Advante","quote":"На днях прошло обучение по новому бренду"},{"kind":"experience_evidence","text":"обучила нового мастера с нуля","quote":"это мне сделала пилинг и посушила наш новый мастер, которую мы учили с нуля"},{"kind":"experience_evidence","text":"годы работы, поток моделей, 14-16 часов на ногах","quote":"бесконечный поток моделей за бесценок и дни, когда не можешь разогнуться после 14-16 часов на ногах"},{"kind":"work_example","text":"стойкое окрашивание и уход клиентке 55+","quote":"Такие роскошные волосы у нас в 55+ лет Делаем регулярно стойкое окрашивание и салонный уход"}],"folder_links":[{"name":"бьюти","url":"https://www.instagram.com/stories/highlights/17921033066909397/"},{"name":"мои 🤎","url":"https://www.instagram.com/stories/highlights/17992424128636765/"},{"name":"обучения","url":"https://www.instagram.com/stories/highlights/17934160916553788/"}]},{"check":"warmup_block","question":"Прогрев к личности","covered":true,"hidden":false,"folder_hint":"","folders":["жизнь","жизнь 2","обучения","ремонт"],"found":"личность — Автор — закрытый профессионал → ей важны среда, общение с коллегами и люди, на которых хочется равняться (косвенно)","found_kv":[["Аспект","личность"],["Какое опасение закрывает","Автор — закрытый профессионал"],["Что говорит блог","ей важны среда, общение с коллегами и люди, на которых хочется равняться"],["Подача","косвенно"]],"folder_links":[{"name":"жизнь","url":"https://www.instagram.com/stories/highlights/17895712638136792/"},{"name":"жизнь 2","url":"https://www.instagram.com/stories/highlights/18018807464893374/"},{"name":"обучения","url":"https://www.instagram.com/stories/highlights/17934160916553788/"},{"name":"ремонт","url":"https://www.instagram.com/stories/highlights/17971534022971731/"}]},{"check":"warmup_block","question":"Прогрев к продукту/методу","covered":true,"hidden":false,"folder_hint":"","folders":["advante","бьюти","как?","мои 🤎","тонирование","уходы / стрижки"],"found":"метод — Повреждённые волосы остаётся только отрезать → по шагам (уход, тонирование, работа с кожей головы, домашний уход) волосы можно восстановить и снова осветлять","found_kv":[["Аспект","метод"],["Какое опасение закрывает","Повреждённые волосы остаётся только отрезать"],["Что говорит блог","по шагам (уход, тонирование, работа с кожей головы, домашний уход) волосы можно восстановить и снова осветлять"],["Подача","явно"]],"folder_links":[{"name":"advante","url":"https://www.instagram.com/stories/highlights/18281440726273724/"},{"name":"бьюти","url":"https://www.instagram.com/stories/highlights/17921033066909397/"},{"name":"как?","url":"https://www.instagram.com/stories/highlights/18057991835332859/"},{"name":"мои 🤎","url":"https://www.instagram.com/stories/highlights/17992424128636765/"},{"name":"тонирование","url":"https://www.instagram.com/stories/highlights/18081875521709688/"},{"name":"уходы / стрижки","url":"https://www.instagram.com/stories/highlights/18280054510249605/"}]},{"check":"warmup_block","question":"Работа с возражениями","covered":true,"hidden":false,"folder_hint":"","folders":["advante","как?","уходы / стрижки"],"found":"Сомнение: Зачем идти в салон, если средство можно купить самостоятельно. Отработка: Текст сообщает, что продукт не продаётся на маркетплейсах и других площадках, а записаться на процедуру можно со следующей недели по цене примерно как на Tokio. (косвенно)","found_kv":[["Сомнение","Зачем идти в салон, если средство можно купить самостоятельно"],["Отработка","Текст сообщает, что продукт не продаётся на маркетплейсах и других площадках, а записаться на процедуру можно со следующей недели по цене примерно как на Tokio"],["О чём","product"],["Подача","косвенно"]],"folder_links":[{"name":"advante","url":"https://www.instagram.com/stories/highlights/18281440726273724/"},{"name":"как?","url":"https://www.instagram.com/stories/highlights/18057991835332859/"},{"name":"уходы / стрижки","url":"https://www.instagram.com/stories/highlights/18280054510249605/"}]}],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[{"title":"Доказательства","shows":["cases"],"criteria":[{"id":"5.3","title":"Есть ли в актуальных отдельная папка с отзывами клиентов?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет.","why":"Человек ищет отзывы по названию папки; внутри общей папки их не находят.","ideal":"Есть отдельная папка, по названию которой понятно, что там отзывы, а в ней отзывы клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","value":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","evidence":[{"quote":"extremely slay, меньше волос спасибо Полине 💔","url":"https://www.instagram.com/stories/highlights/17992424128636765/","where":"актуальное"},{"quote":"Вчера попала на клиентский день в @blowhairbar Ну и карэшечку за одно сделала)","url":"https://www.instagram.com/stories/highlights/17992424128636765/","where":"актуальное"},{"quote":"Самая любимая укладка ❤️","url":"https://www.instagram.com/stories/highlights/17992424128636765/","where":"актуальное"}],"searched":"10 актуальных","checks":[],"cases":[]}],"case_checks":[{"id":"6.2","title":"Сказано ли в кейсах, с чем пришёл клиент?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 3 из 13.","why":"","ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, результат.","value":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","evidence":[{"quote":"Вот такой референс я отправила своему мастеру. Окрашивание длилось 2 часа, делали мы его красителем от Daivines. И вот такой результат у нас получился.","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"},{"quote":"Волосы «до» - на последнем фото, а как выглядели волосы год назад, смотри в актуальных «как?»","url":"https://www.instagram.com/p/DL2q-PlIpTC/","where":"публикация"},{"quote":"конечно, Лизе хотелось поскорее снова добавить блонда, поэтому регулярно делали уходы и тонирование, чтобы волосы выдержали осветление","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных","checks":[],"cases":[]},{"id":"6.3","title":"Сказано ли в кейсах, что делали?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 7 из 13.","why":"","ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","value":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","evidence":[{"quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания","url":"https://www.instagram.com/p/DWO7DqEDQAE/","where":"публикация"},{"quote":"До вау-эффекта всего полтора часа 💙 Тонирование от топ-мастера @polinapashko","url":"https://www.instagram.com/p/DON8J79DLRu/","where":"публикация"},{"quote":"BHB x Полина Пашко x Уход за волосами и шикарный результат","url":"https://www.instagram.com/p/DNqFgx0I58A/","where":"публикация"},{"quote":"Вот такой референс я отправила своему мастеру. Окрашивание длилось 2 часа, делали мы его красителем от Daivines. И вот такой результат у нас получился.","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"},{"quote":"Волосы «до» - на последнем фото, а как выглядели волосы год назад, смотри в актуальных «как?»","url":"https://www.instagram.com/p/DL2q-PlIpTC/","where":"публикация"},{"quote":"Как блестят глаза после тонирования и ухода 🤌🏼 В ленте до и после.","url":"https://www.instagram.com/p/DLCkgzPoZWN/","where":"публикация"},{"quote":"конечно, Лизе хотелось поскорее снова добавить блонда, поэтому регулярно делали уходы и тонирование, чтобы волосы выдержали осветление","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных","checks":[],"cases":[]},{"id":"6.4","title":"Можно ли проверить итог в кейсах?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 3 из 13.","why":"","ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («минус 6 кг за 2 месяца», «ребёнок начал читать за месяц», «выручка +20% за квартал») либо результат на фото или видео («до/после», работа на модели).","value":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","evidence":[{"quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","where":"публикация"},{"quote":"Вот такой референс я отправила своему мастеру. Окрашивание длилось 2 часа, делали мы его красителем от Daivines. И вот такой результат у нас получился.","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"},{"quote":"конечно, Лизе хотелось поскорее снова добавить блонда, поэтому регулярно делали уходы и тонирование, чтобы волосы выдержали осветление","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных","checks":[],"cases":[]}],"after":[{"id":"6.1","title":"Подтверждён ли чем-то опыт автора?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Найдены материалы, подкрепляющие опыт (15): кейс, свидетельство опыта, отзыв, пример работы","why":"","ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («8 лет практики», «500 свадебных причёсок», «120 проектов»). Одного достаточно.","value":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","evidence":[{"quote":"сегодня посмотрим кейс, который я собирала год","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"},{"quote":"Ну а теперь к делу: реанимировали волосы","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"},{"quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания","url":"https://www.instagram.com/p/DWO7DqEDQAE/","where":"публикация"},{"quote":"Как блестят глаза после тонирования и ухода 🤌🏼 В ленте до и после.","url":"https://www.instagram.com/p/DLCkgzPoZWN/","where":"публикация"},{"quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","where":"публикация"},{"quote":"Полина красотка! Каждый раз у нас шикарные окрашивания, хоть я иногда и устраиваю ей челленджи 😂","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"моя реанимация ❤️❤️❤️","url":"https://www.instagram.com/p/DL2q-PlIpTC/","where":"публикация"},{"quote":"Ну это шикарно! Как будто сразу новые волосы 😅🤌🏼💙","url":"https://www.instagram.com/p/DLCkgzPoZWN/","where":"публикация"},{"quote":"крашусь не сама, а у @polinapashko в @blowhairbar","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"},{"quote":"топ-мастер в @blowhairbar амбассадор @davines_russia","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"},{"quote":"Были в любимом мной городе и снова на обучении","url":"https://www.instagram.com/stories/highlights/17934160916553788/","where":"актуальное"},{"quote":"На днях прошло обучение по новому бренду","url":"https://www.instagram.com/stories/highlights/18281440726273724/","where":"актуальное"},{"quote":"это мне сделала пилинг и посушила наш новый мастер, которую мы учили с нуля","url":"https://www.instagram.com/stories/highlights/17921033066909397/","where":"актуальное"},{"quote":"бесконечный поток моделей за бесценок и дни, когда не можешь разогнуться после 14-16 часов на ногах","url":"https://www.instagram.com/p/DJ_IT5PogDW/","where":"публикация"},{"quote":"Такие роскошные волосы у нас в 55+ лет Делаем регулярно стойкое окрашивание и салонный уход","url":"https://www.instagram.com/stories/highlights/18280054510249605/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}]}],"scope_note":"Проверили 10 из 13 папок: выбрали по названию те, где обычно рассказывают об авторе, продукте, отзывах и ответах на вопросы. Не проверяли: «ивенты x bhb», «волосы», «раньше». Выводы «не найдено» относятся только к проверенным папкам."},{"id":"content","name":"Лента","icon":"image","about":"О чём лента и ведёт ли она к продуктам","criteria":[{"id":"1.1","title":"Понятно ли, для кого продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Адресат определён через задачу или ситуацию, а не только через категорию: Уходы летом — мастхэв и для тех, кто сидит в офисе, и для тех, кто ездил греться на солнце","why":"","ideal":"Названа не только категория («мамам малышей до года», «владельцам кофеен», «дизайнерам на фрилансе»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","value":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","evidence":[{"quote":"Уходы летом — мастхэв и для тех, кто сидит в офисе, и для тех, кто ездил греться на солнце","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"7.1","title":"Ведут ли публикации к продукту и задачам покупателей?","intro":"","arch":null,"scale":{"n":16,"total":30,"share":53,"label":"публикаций связаны с продуктом или услугой"},"status":"passed","label":"В порядке","tone":"ok","text":"Связь с продуктом прослеживается в 16 материалах 16 разных дат.","why":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","ideal":"Не меньше половины публикаций (и минимум две разных дат) разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","value":"Чтобы лента готовила к покупке. Контент, не связанный с продуктом, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","evidence":[{"quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея @polinapashko","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","where":"публикация"},{"quote":"Стрижка @polinapashko","url":"https://www.instagram.com/p/DfGsswDCDmw/","where":"публикация"},{"quote":"Стрижка @polinapashko","url":"https://www.instagram.com/p/De4fBRzkdWM/","where":"публикация"},{"quote":"Какие стрижки будут актуальны осенью 26 года? Мы все уже попробовали слои, и они никуда от нас не уходят","url":"https://www.instagram.com/p/De1sxQ2Ax2x/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.3","title":"Выходят ли публикации хотя бы раз в неделю?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"За последние 8 недель — 11 публикаций, недель с публикациями — 5 из 8.","why":"","ideal":"В среднем хотя бы одна публикация в неделю, без перерывов в 3 недели и дольше.","value":"Блог, который молчит неделями, выпадает из ленты подписчиков, а новый человек, зайдя в профиль, видит давние даты и сомневается, что автор ещё работает.","evidence":[{"quote":"Сейчас бы накинуть что-то легкое, не спрашивая у Алисы прогноз погоды, и выйти на улицу без тысячи одежек) Те, кто знае","url":"https://www.instagram.com/p/Dfg5G-OkR4f/","where":"публикация"},{"quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея @polinapashko","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","where":"публикация"},{"quote":"Стрижка @polinapashko","url":"https://www.instagram.com/p/DfGsswDCDmw/","where":"публикация"},{"quote":"","url":"https://www.instagram.com/p/DfExk-tkexY/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.2","title":"Есть ли в публикациях ответы на вопросы из комментариев?","intro":"","arch":null,"scale":null,"status":"insufficient_data","label":"Нет данных","tone":"unknown","text":"По разобранным материалам: ни один из 2 заданных вопросов не раскрыт даже частично.","why":"","ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","value":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","evidence":[],"searched":"61 комментарий, 30 публикаций, 10 актуальных, 1 шапка профиля","checks":[{"check":"buyer_question","text":"Это опять рыжий?","status":"не раскрыт","asked":"Так подожди это опять рыжий","missing":""},{"check":"buyer_question","text":"Добавите нас в соавторы?","status":"не раскрыт","asked":"Ваааау 😍 А добавьте нас тоже в соавторов? Такую красоту должны видеть все!","missing":""}],"cases":[]}],"status":"passed","label":"В порядке","tone":"ok","note":"","alert":"","shows":["lines","feedwarm"],"products":[],"groups":[]},{"id":"offer","name":"Что продаёт блог","icon":"tag","about":"Что продаётся и как это купить","criteria":[{"id":"2.1","title":"Сказано ли, чем автор или продукт отличается от других?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названа конкретная особенность: специализация: стрижки, стойкое окрашивание, сложные техники осветления (шатуш, аиртач, балаяж, мелирование); обоснованность каждого шага работы; три вида салонных уходов разной глубины и длительности эффекта","why":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («работаю только с крупными породами», «принимаю только по записи», «беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","value":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно тебя.","evidence":[{"quote":"Полина делает стрижки, стойкие окрашивания в один цвет и сложные техники осветления: шатуш, аиртач, балаяж, мелирование — как для девушек, так и для парней!","url":"https://www.instagram.com/p/DOauriBDKmZ/","where":"публикация"},{"quote":"Работает она очень ответственно: каждый шаг — с пониманием, зачем он нужен именно вашим волосам.","url":"https://www.instagram.com/p/DOauriBDKmZ/","where":"публикация"},{"quote":"У нас есть три вида уходов. Это Davinos, Advante и Tokioin Karami. Я назвала их по возрастанию их эффекта и длительности эффекта.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"консультация у нас стоит 2000 рублей, но это сумма, которая зачисляется как депозит при последующем окрашивании","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"топ-мастер в @blowhairbar амбассадор @davines_russia","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"},{"quote":"Технология ZERO-SECOND PENETRATION делает процесс восстановления волос быстрым и эффективным.","url":"https://www.instagram.com/stories/highlights/18281440726273724/","where":"актуальное"},{"quote":"Регулярный салонный уход, тонирование, работа с кожей головы, волосы растут здоровые и плотные, еще одно осветление, домашний уход подобран индивидуально и правильно","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"актуальное"},{"quote":"Разглаживание - гладкость, блеск, облегчение укладки на несколько месяцев без вреда для волос","url":"https://www.instagram.com/stories/highlights/18280054510249605/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"2.2","title":"Объяснено ли, что эти отличия дают клиенту?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Объяснено, как особенность помогает покупателю: платная консультация 2000 ₽ как депозит → по сути бесплатна для клиента и экономит деньги","why":"","ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","value":"Перевод твоего языка в язык покупателя. Особенность без последствия для него — факт о тебе, а не причина купить.","evidence":[{"quote":"это сумма, которая зачисляется как депозит при последующем окрашивании, то есть по сути консультация для вас бесплатная","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"На консультации мы делаем тест-пред, обсуждаем результат, смотрим референсы и договариваемся о подходящем времени окрашивания, потому что время окрашивания занимает от 4 в сложных случаях до 6 часов и важно вам подготовить свое расписание и нам.","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"Он работает максимально глубоко внутри волоса, восстанавливает десульфидные связи и по длительности эффекта рассчитан от 4 недель.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"Davines работает на более поверхностном слое волоса и дает больше тактильного эффекта гладкости и мягкости волос. Рассчитан до полутора недель.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"Advanta уже работает более глубоко внутри волоса и по тактильным ощущениям делает его более плотным и блестящим. По длительности эффекта рассчитан на 3-4 недели.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"Запатентованная электролитная вода доставляет строительные аминокислоты непосредственно в кортекс волоса, чтобы восполнить и восстановить повреждения","url":"https://www.instagram.com/stories/highlights/18281440726273724/","where":"актуальное"},{"quote":"стойкий краситель в таких случаях дает более плотное покрытие и предсказуемый результат","url":"https://www.instagram.com/stories/highlights/18081875521709688/","where":"актуальное"},{"quote":"При прохождении курса из 3-х процедур Tokio Inkarami, дарим домашний уход стоимостью 12 тысяч рублей.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[{"id":"haircut","name":"Стрижка у топ-мастера Полины Пашко","kind":"paid_product","facts":[["Что это","Парикмахерская услуга"],["Вид","Платный продукт"],["Польза","Обновлённая актуальная стрижка (слои, брера, кореи, чёлки), заметный результат за одну процедуру"],["Формат","Очная услуга в салоне @blowhairbar, Тюмень"],["Как получить","ссылка на онлайн-запись в шапке профиля; консультация в direct"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Обновление образа через стрижку: актуальные формы (слои, брера, текстурные кореи, чёлки), заметный результат за одну процедуру","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Тогда давай своевременно делать уход и стрижку, даже за одну процедуру можно добиться заметного результата","url":"https://www.instagram.com/p/DL2q-PlIpTC/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Что входит в продукт, описано частично: из 5 нужных сведений есть 2.","why":"Не хватает: длительность процедуры или пример длительности, состав визита (мытьё, укладка, консультация по форме)","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"Это слои на длинных волосах, это брера, слои на средней длине, и также никуда от нас не уходят текстурные кореи и все возможные виды челок.","url":"https://www.instagram.com/p/De1sxQ2Ax2x/","where":"публикация"},{"quote":"Стрижка и укладка 😌","url":"https://www.instagram.com/stories/highlights/18280054510249605/","where":"актуальное"},{"quote":"топ-мастер в @blowhairbar","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цены нет, но в шапке сказано, куда написать с вопросом.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"консультация в direct, запись по кнопке ниже","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Листайте работы Полины в карусели и записывайтесь по ссылке в шапке профиля 💙» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Листайте работы Полины в карусели и записывайтесь по ссылке в шапке профиля 💙","url":"https://www.instagram.com/p/DOauriBDKmZ/","where":"публикация"},{"quote":"Ссылка на онлайн-запись — в шапке профиля 👀","url":"https://www.instagram.com/p/De_lzRRgw1Q/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"coloring","name":"Окрашивание и тонирование (в т.ч. сложные техники осветления)","kind":"paid_product","facts":[["Что это","Парикмахерская услуга"],["Вид","Платный продукт"],["Польза","Стойкое окрашивание в один цвет, тонирование и сложные осветления: шатуш, аиртач, балаяж, мелирование — желаемый цвет волос"],["Формат","Очная процедура в салоне, сложное окрашивание занимает от 4 до 6 часов, тонирование — около 1,5 часов"],["Как получить","ссылка на онлайн-запись в шапке профиля; консультация в direct"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Желаемый оттенок и блеск волос: стойкое окрашивание в один цвет, сложные техники осветления, тонирование для яркости и плотного покрытия седины","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Седина - частый запрос, конечно, стойкий краситель в таких случаях дает более плотное покрытие и предсказуемый результат","url":"https://www.instagram.com/stories/highlights/18081875521709688/","where":"актуальное"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Что входит в продукт, описано частично: из 6 нужных сведений есть 5.","why":"Не хватает: что входит в визит помимо самого окрашивания (уход, укладка), число этапов для сложного осветления или пример такого плана","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"Полина делает стрижки, стойкие окрашивания в один цвет и сложные техники осветления: шатуш, аиртач, балаяж, мелирование — как для девушек, так и для парней!","url":"https://www.instagram.com/p/DOauriBDKmZ/","where":"публикация"},{"quote":"Мне делали 1,5 мес назад стойкое окрашивание красителем davines, а результат на видео это тонирование от davines","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"},{"quote":"время окрашивания занимает от 4 в сложных случаях до 6 часов","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания 💔","url":"https://www.instagram.com/p/DWO7DqEDQAE/","where":"публикация"},{"quote":"тонирование от davines, которое полностью смывается через время и его нужно обновлять","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цены нет, но в шапке сказано, куда написать с вопросом.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"консультация в direct, запись по кнопке ниже","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Записывайтесь к ней за шикарным цветом 👱🏼‍♀️» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Записывайтесь к ней за шикарным цветом 👱🏼‍♀️","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"Свободное время к нашим мастерам — по ссылке шапке профиля","url":"https://www.instagram.com/p/DPWhnapDHcK/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"consultation","name":"Консультация перед сложным окрашиванием","kind":"paid_product","facts":[["Что это","Платная консультация (депозит)"],["Вид","Платный продукт"],["Польза","Согласование ожиданий и реальности: тест-прядь, обсуждение результата, референсы, подбор техники и времени окрашивания"],["Формат","Очная встреча с мастером в салоне перед услугой окрашивания (предположение)"],["Цена","2000 рублей, сумма зачисляется как депозит при последующем окрашивании"],["Как получить","ссылка на онлайн-запись в шапке профиля; консультация в direct"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Согласование ожиданий и реальности перед сложным окрашиванием: тест-прядь, разбор референсов, понимание достижимости результата и планирование времени","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"На консультации мы делаем тест-пред, обсуждаем результат, смотрим референсы и договариваемся о подходящем времени окрашивания","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Что входит в продукт, описано частично: из 5 нужных сведений есть 3.","why":"Не хватает: длительность консультации или её пример, формат проведения (очно в салоне или онлайн)","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"нам важно с вами познакомиться, понять, в какой технике мы работаем, подходит ли это вам, получится ли на ваших волосах в данном случае добиться такого эффекта, который вы хотите","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"это сумма, которая зачисляется как депозит при последующем окрашивании","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"договариваемся о подходящем времени окрашивания, потому что время окрашивания занимает от 4 в сложных случаях до 6 часов","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цена названа.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"На момент записи этого видео консультация у нас стоит 2000 рублей, но это сумма, которая зачисляется как депозит при последующем окрашивании, то есть по сути консультация для вас бесплатная.","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Записывайтесь к ней за шикарным цветом 👱🏼‍♀️» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Записывайтесь к ней за шикарным цветом 👱🏼‍♀️","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","where":"публикация"},{"quote":"консультация в direct, запись по кнопке ниже","url":"https://www.instagram.com/polinapashko/","where":"шапка профиля"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"hair_care","name":"Салонные уходы для волос (Davines, Advante, Tokio Inkarami)","kind":"paid_product","facts":[["Что это","Парикмахерская услуга / курс процедур"],["Вид","Платный продукт"],["Польза","Восстановление повреждённых волос: от поверхностной гладкости (Davines, до 1,5 недель) до глубокого восстановления дисульфидных связей (Tokio Inkarami, от 4 недель эффекта)"],["Формат","Салонные процедуры; Tokio Inkarami — курс из 3-х процедур с подарком домашнего ухода стоимостью 12 тысяч рублей"],["Как получить","запись в директе; ссылка на онлайн-запись в шапке профиля"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Восстановление повреждённых волос: гладкость, мягкость, плотность и блеск с разной глубиной и длительностью эффекта (от 1,5 недель до 4+ недель)","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Davines работает на более поверхностном слое волоса и дает больше тактильного эффекта гладкости и мягкости волос. Рассчитан до полутора недель.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Что входит в продукт, описано частично: из 6 нужных сведений есть 5.","why":"Не хватает: длительность одной процедуры или её пример, периодичность процедур в курсе или пример графика","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"У нас есть три вида уходов. Это Davinos, Advante и Tokioin Karami.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"Advanta уже работает более глубоко внутри волоса и по тактильным ощущениям делает его более плотным и блестящим.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"Он работает максимально глубоко внутри волоса, восстанавливает десульфидные связи и по длительности эффекта рассчитан от 4 недель.","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"При прохождении курса из 3-х процедур Tokio Inkarami, дарим домашний уход стоимостью 12 тысяч рублей","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"},{"quote":"дарим домашний уход стоимостью 12 тысяч рублей","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цена названа.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"При прохождении курса из 3-х процедур Tokio Inkarami, дарим домашний уход стоимостью 12 тысяч рублей","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Записывайтесь в директе 👆🏼» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Записывайтесь в директе 👆🏼","url":"https://www.instagram.com/p/DbdspmRIEYP/","where":"публикация"}],"searched":"30 публикаций, 10 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]}],"groups":[]}],"fixes":[{"id":"3.2","title":"Скажи в шапке, что человек получит","priority":"Важно","tone":"warn","offers":["Стрижка у топ-мастера Полины Пашко","Окрашивание и тонирование (в т.ч. сложные техники осветления)","Консультация перед сложным окрашиванием","Салонные уходы для волос (Davines, Advante, Tokio Inkarami)"],"all_offers":true,"found":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.","add":"В описании сказано, что человек получит — подписчик или покупатель: «меню на неделю каждую пятницу», «упражнения для спины за 10 минут», «разборы переговоров». Обещание конкретной пользы, а не призыв.","why":"Превращение случайного визита в действие. «Подписывайтесь» и «ссылка в шапке» — просьбы; названная польза — сделка, которую читатель может принять или отклонить.","where":["Шапка"],"evidence":"","cases":[{"offer":"Стрижка у топ-мастера Полины Пашко","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Окрашивание и тонирование (в т.ч. сложные техники осветления)","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Консультация перед сложным окрашиванием","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Салонные уходы для волос (Davines, Advante, Tokio Inkarami)","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."}]},{"id":"5.3","title":"Вынеси отзывы в отдельную папку «Отзывы»","priority":"Желательно","tone":"soft","offers":["Стрижка у топ-мастера Полины Пашко","Окрашивание и тонирование (в т.ч. сложные техники осветления)","Консультация перед сложным окрашиванием","Салонные уходы для волос (Davines, Advante, Tokio Inkarami)"],"all_offers":true,"found":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет.","add":"Есть отдельная папка, по названию которой понятно, что там отзывы, а в ней отзывы клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","why":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","where":["Актуальные"],"evidence":"extremely slay, меньше волос\nспасибо Полине 💔","cases":[{"offer":"Стрижка у топ-мастера Полины Пашко","text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет."},{"offer":"Окрашивание и тонирование (в т.ч. сложные техники осветления)","text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет."},{"offer":"Консультация перед сложным окрашиванием","text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет."},{"offer":"Салонные уходы для волос (Davines, Advante, Tokio Inkarami)","text":"Отзывы есть, но спрятаны в папке «мои 🤎»: отдельной папки с отзывами нет."}]},{"id":"10.2","title":"Распиши, что входит в продукт","priority":"Желательно","tone":"soft","offers":["Стрижка у топ-мастера Полины Пашко","Окрашивание и тонирование (в т.ч. сложные техники осветления)","Консультация перед сложным окрашиванием","Салонные уходы для волос (Davines, Advante, Tokio Inkarami)"],"all_offers":true,"found":"Что входит в продукт, описано частично: из 5 нужных сведений есть 2. Не хватает: длительность процедуры или пример длительности, состав визита (мытьё, укладка, консультация по форме).","add":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал.","why":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","where":["Шапка","Публикации","Актуальные"],"evidence":"Это слои на длинных волосах, это брера, слои на средней длине, и также никуда от нас не уходят текстурные кореи и все возможные виды челок.","cases":[{"offer":"Стрижка у топ-мастера Полины Пашко","text":"Что входит в продукт, описано частично: из 5 нужных сведений есть 2."},{"offer":"Окрашивание и тонирование (в т.ч. сложные техники осветления)","text":"Что входит в продукт, описано частично: из 6 нужных сведений есть 5."},{"offer":"Консультация перед сложным окрашиванием","text":"Что входит в продукт, описано частично: из 5 нужных сведений есть 3."},{"offer":"Салонные уходы для волос (Davines, Advante, Tokio Inkarami)","text":"Что входит в продукт, описано частично: из 6 нужных сведений есть 5."}]},{"id":"6.2","title":"Опиши кейсы полностью","priority":"Желательно","tone":"soft","offers":["Стрижка у топ-мастера Полины Пашко","Окрашивание и тонирование (в т.ч. сложные техники осветления)","Консультация перед сложным окрашиванием","Салонные уходы для волос (Davines, Advante, Tokio Inkarami)"],"all_offers":true,"found":"Кейсы описаны не полностью: в 10 из 13 не сказано, с чем пришёл клиент; в 6 из 13 не сказано, что делали; в 10 из 13 итог не показан.","add":"В каждом кейсе три части: с чем пришёл клиент, что делали и какой получился результат — на фото, в цифрах или словами, что изменилось.","why":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","where":["Публикации","Актуальные"],"evidence":"Вот такой референс я отправила своему мастеру. Окрашивание длилось 2 часа, делали мы его красителем от Daivines. И вот такой результат у нас получился.","cases":[]}],"diag":{"warmups":{"available":true,"intro":"Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.","paid_note":"","types":[{"id":"niche","name":"на нишу","question":"Мне это вообще зачем?","cover":"Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.","gap":"Аудитория не признала проблему — продукт воспринимается как навязывание.","in_highlights":true,"folders":["жизнь","тонирование"],"in_feed":3,"feed_share":10.0},{"id":"expert","name":"на эксперта","question":"Почему именно он?","cover":"Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.","gap":"Продукт может быть нужен, но доверия к автору нет.","in_highlights":true,"folders":["мои 🤎","жизнь 2","бьюти","жизнь","ремонт","обучения"],"in_feed":8,"feed_share":26.7},{"id":"product","name":"на продукт","question":"Что я получу и как это работает?","cover":"Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.","gap":"Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.","in_highlights":true,"folders":["мои 🤎","бьюти","уходы / стрижки","тонирование","advante","как?"],"in_feed":7,"feed_share":23.3},{"id":"objection","name":"на возражения","question":"Дорого, не сработает, нет времени","cover":"Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.","gap":"Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.","in_highlights":true,"folders":["уходы / стрижки","advante","как?"],"in_feed":4,"feed_share":13.3}],"folders_total":10,"feed_total":30,"pinned_known":false,"pinned_note":"Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.","summary":"В актуальных (10 папок) найдены материалы по 4 из 4 типов: на нишу, на эксперта, на продукт, на возражения.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 284."},"cases":{"available":true,"intro":"Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.","total":13,"client":13,"author":0,"unknown":0,"parts_client":[{"id":"point_a","name":"Исходная задача","what":"с чем пришёл клиент, что не получалось","n":3,"total":13},{"id":"path","name":"Что делали","what":"шаги и решения, а не «мы помогли»","n":7,"total":13},{"id":"point_b","name":"Конкретный итог","what":"проверяемый результат: число с единицами и периодом либо наблюдаемое изменение","n":3,"total":13}],"rows":[{"date":"2026-11-09","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея","parts":{"point_a":false,"path":false,"point_b":true},"vague":false},{"date":"2026-10-30","url":"https://www.instagram.com/p/DfGsswDCDmw/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Стрижка @polinapashko","parts":{"point_a":false,"path":false,"point_b":false},"vague":true},{"date":"2026-10-24","url":"https://www.instagram.com/p/De4fBRzkdWM/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Стрижка @polinapashko","parts":{"point_a":false,"path":false,"point_b":false},"vague":true},{"date":"2026-09-19","url":"https://www.instagram.com/p/Dddwb1oETzw/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Стрижка @polinapashko","parts":{"point_a":false,"path":false,"point_b":false},"vague":true},{"date":"2026-03-23","url":"https://www.instagram.com/p/DWO7DqEDQAE/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания","parts":{"point_a":false,"path":true,"point_b":false},"vague":true},{"date":"2025-09-11","url":"https://www.instagram.com/p/DOdzESxDWsY/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"а что изменилось, девочки? 😁 мне пока вроде нравится","parts":{"point_a":false,"path":false,"point_b":false},"vague":true},{"date":"2025-09-05","url":"https://www.instagram.com/p/DON8J79DLRu/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"До вау-эффекта всего полтора часа 💙 Тонирование от топ-мастера @polinapashko","parts":{"point_a":false,"path":true,"point_b":false},"vague":true},{"date":"2025-08-30","url":"https://www.instagram.com/p/DN9xg41CK5A/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Рельефное окрашивание @polinapashko","parts":{"point_a":false,"path":false,"point_b":false},"vague":true},{"date":"2025-08-22","url":"https://www.instagram.com/p/DNqFgx0I58A/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"BHB x Полина Пашко x Уход за волосами и шикарный результат","parts":{"point_a":false,"path":true,"point_b":false},"vague":true},{"date":"2025-07-28","url":"https://www.instagram.com/p/DMpxjzCC99p/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Вот такой референс я отправила своему мастеру. Окрашивание длилось 2 часа, делали мы его красителем от Daivines. И вот такой результат у нас получился.","parts":{"point_a":true,"path":true,"point_b":true},"vague":false},{"date":"2025-07-08","url":"https://www.instagram.com/p/DL2q-PlIpTC/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Волосы «до» - на последнем фото, а как выглядели волосы год назад, смотри в актуальных «как?»","parts":{"point_a":true,"path":true,"point_b":false},"vague":true},{"date":"2025-06-18","url":"https://www.instagram.com/p/DLCkgzPoZWN/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Как блестят глаза после тонирования и ухода 🤌🏼 В ленте до и после.","parts":{"point_a":false,"path":true,"point_b":false},"vague":true},{"date":"","url":"https://www.instagram.com/stories/highlights/18057991835332859/","where":"Актуальные · как?","kind":"Результат клиента","whose":"клиента","is_client":true,"quote":"конечно, Лизе хотелось поскорее снова добавить блонда, поэтому регулярно делали уходы и тонирование, чтобы волосы выдержали осветление","parts":{"point_a":true,"path":true,"point_b":true},"vague":false}],"trust":[{"kind":"case","text":"годовой кейс восстановления волос клиентки","quote":"сегодня посмотрим кейс, который я собирала год"},{"kind":"work_example","text":"фото до/после реанимации волос","quote":"Ну а теперь к делу: реанимировали волосы"},{"kind":"work_example","text":"результат после второго этапа окрашивания","quote":"вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания"},{"kind":"work_example","text":"результат тонирования и ухода до/после","quote":"Как блестят глаза после тонирования и ухода 🤌🏼  В ленте до и после."},{"kind":"work_example","text":"стрижка слои на прямых волосах","quote":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея"},{"kind":"review","text":"постоянная клиентка хвалит окрашивания","quote":"Полина красотка! Каждый раз у нас шикарные окрашивания, хоть я иногда и устраиваю ей челленджи 😂"},{"kind":"review","text":"клиентка называет работу реанимацией волос","quote":"моя реанимация ❤️❤️❤️"},{"kind":"review","text":"отзыв о результате тонирования","quote":"Ну это шикарно! Как будто сразу новые волосы 😅🤌🏼💙"},{"kind":"review","text":"блогер красится только у Полины","quote":"крашусь не сама, а у @polinapashko в @blowhairbar"},{"kind":"experience_evidence","text":"статус топ-мастера и амбассадора Davines","quote":"топ-мастер в @blowhairbar \nамбассадор @davines_russia"},{"kind":"experience_evidence","text":"регулярные профессиональные обучения","quote":"Были в любимом мной городе и снова на обучении"},{"kind":"experience_evidence","text":"обучение новому бренду Advante","quote":"На днях прошло обучение по новому бренду"},{"kind":"experience_evidence","text":"обучила нового мастера с нуля","quote":"это мне сделала пилинг и посушила наш новый мастер, которую мы учили с нуля"},{"kind":"experience_evidence","text":"годы работы, поток моделей, 14-16 часов на ногах","quote":"бесконечный поток моделей за бесценок и дни, когда не можешь разогнуться после 14-16 часов на ногах"},{"kind":"work_example","text":"стойкое окрашивание и уход клиентке 55+","quote":"Такие роскошные волосы у нас в 55+ лет Делаем регулярно стойкое окрашивание и салонный уход"}],"summary":"Найдено: историй с результатом клиента — 13.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 284; актуальные: разобрано 10 из 13."},"lines":{"available":true,"total":30,"unassigned":2,"collected":30,"dropped":0,"dropped_why":"","period":"с 23 мая 2025 по 9 ноября 2026","sample":30,"scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 284.","rows":[{"name":"Работы и результаты клиентов","description":"Показ стрижек, окрашиваний и тонирований в формате до/после и готового результата.","count":12,"share":40.0,"lead_magnet":0,"lead_magnet_share":0.0,"linked":12,"warmups":[{"name":"Ниша и проблема","count":2,"share":16.7},{"name":"Эксперт","count":1,"share":8.3},{"name":"Продукт","count":2,"share":16.7},{"name":"Возражения","count":3,"share":25.0}],"first":"2025-06-18","last":"2026-11-09","items":[{"id":"C:Dfg1ogXNpvH","date":"2026-11-09","url":"https://www.instagram.com/p/Dfg1ogXNpvH/","text":"Стрижка Слои, салют всем, кто говорит, что слои на прямых волосах - плохая идея @polinapashko","lm":false,"warm":["Возражения"],"linked":true,"er":1.94},{"id":"C:DfGsswDCDmw","date":"2026-10-30","url":"https://www.instagram.com/p/DfGsswDCDmw/","text":"Стрижка @polinapashko","lm":false,"warm":[],"linked":true,"er":2.18},{"id":"C:De4fBRzkdWM","date":"2026-10-24","url":"https://www.instagram.com/p/De4fBRzkdWM/","text":"Стрижка @polinapashko","lm":false,"warm":[],"linked":true,"er":4.84},{"id":"C:Dddwb1oETzw","date":"2026-09-19","url":"https://www.instagram.com/p/Dddwb1oETzw/","text":"Стрижка @polinapashko · BL HA BL HA","lm":false,"warm":[],"linked":true,"er":6.54},{"id":"C:DWO7DqEDQAE","date":"2026-03-23","url":"https://www.instagram.com/p/DWO7DqEDQAE/","text":"если я когда-нибудь снова захочу покраситься в рыжий, красный или вишневый, пожалуйста ударьте меня 🙏🏼😀 вот такой у нас с @blowhairbar @polinapashko получился шикарный результат после второго этапа окрашивания 💔","lm":false,"warm":[],"linked":true,"er":60.77},{"id":"C:DOdzESxDWsY","date":"2025-09-11","url":"https://www.instagram.com/p/DOdzESxDWsY/","text":"У открытого порчи даже","lm":false,"warm":[],"linked":true,"er":77.72},{"id":"C:DOauriBDKmZ","date":"2025-09-10","url":"https://www.instagram.com/p/DOauriBDKmZ/","text":"Знакомьтесь, Полина Пашко Полина делает стрижки, стойкие окрашивания в один цвет и сложные техники осветления: шатуш, аиртач, балаяж, мелирование — как для девушек, так и для парней! Конечно, в арсенале Полины уходы для ","lm":false,"warm":["Эксперт","Продукт"],"linked":true,"er":19.37},{"id":"C:DON8J79DLRu","date":"2025-09-05","url":"https://www.instagram.com/p/DON8J79DLRu/","text":"До вау-эффекта всего полтора часа 💙 Тонирование от топ-мастера @polinapashko Свободное время на выходные — уже в историях","lm":false,"warm":["Возражения"],"linked":true,"er":16.22},{"id":"C:DN9xg41CK5A","date":"2025-08-30","url":"https://www.instagram.com/p/DN9xg41CK5A/","text":"Рельефное окрашивание @polinapashko","lm":false,"warm":[],"linked":true,"er":4.12},{"id":"C:DMpxjzCC99p","date":"2025-07-28","url":"https://www.instagram.com/p/DMpxjzCC99p/","text":"Я покрасилась в красный. Всю жизнь я ходила со своим цветом волос и часто получала комплименты, но год назад я решила кардинально изменить свой имидж. Есть у меня такая особенность, очень быстро принимать решения касател","lm":false,"warm":["Ниша и проблема","Продукт"],"linked":true,"er":44.07},{"id":"C:DL2q-PlIpTC","date":"2025-07-08","url":"https://www.instagram.com/p/DL2q-PlIpTC/","text":"Хочешь красивые волосы? Тогда давай своевременно делать уход и стрижку, даже за одну процедуру можно добиться заметного результата. А теперь представь, если делать это регулярно?) Волосы «до» - на последнем фото, а как в","lm":false,"warm":["Ниша и проблема","Возражения"],"linked":true,"er":5.57},{"id":"C:DLCkgzPoZWN","date":"2025-06-18","url":"https://www.instagram.com/p/DLCkgzPoZWN/","text":"Как блестят глаза после тонирования и ухода 🤌🏼 В ленте до и после. Результат топ? Работа топ-мастера Полины Пашко","lm":false,"warm":[],"linked":true,"er":15.25}],"er":{"min":1.94,"max":77.72,"med":10.89,"avg":21.55,"n":12},"likes":{"avg":86,"med":43,"n":12},"comments":{"avg":4,"med":2,"n":12},"views":{"avg":9212,"med":8161,"n":5}},{"name":"Личное и жизнь вне кресла","description":"Рассказы о себе: нелюбовь к зиме, день рождения, кофе, корпоратив, мама как клиент.","count":7,"share":23.3,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Личность","count":6,"share":85.7}],"first":"2025-06-27","last":"2026-11-09","items":[{"id":"C:Dfg5G-OkR4f","date":"2026-11-09","url":"https://www.instagram.com/p/Dfg5G-OkR4f/","text":"Сейчас бы накинуть что-то легкое, не спрашивая у Алисы прогноз погоды, и выйти на улицу без тысячи одежек) Те, кто знает меня близко, понимают как сильно я не люблю зиму и снег, мне не в кайф выходить на улицу в это врем","lm":false,"warm":["Личность"],"linked":false,"er":7.75},{"id":"C:Dey6dLbRd6r","date":"2026-10-22","url":"https://www.instagram.com/p/Dey6dLbRd6r/","text":"Thank you.","lm":false,"warm":[],"linked":false,"er":7.26},{"id":"C:Dey58L6EaLL","date":"2026-10-22","url":"https://www.instagram.com/p/Dey58L6EaLL/","text":"Ждем следующего тепла) · холодный кофе фильтр 220 гостевой фильтр 240 латте 260 капучино 270 матча-латте 300 раф ванильный 300 раф восхитительный цитрус 340 раф кокос-фисташка раф соленая карамель бамбл 440 эспрессо-тони","lm":false,"warm":["Личность"],"linked":false,"er":10.65},{"id":"C:DY6HSBnCNsX","date":"2026-05-29","url":"https://www.instagram.com/p/DY6HSBnCNsX/","text":"Корпоратив в честь восьмого марта, который задержался аж до мая!) Утром кайфовали в Опере на солнце, поели, потренили, попарились, искупались. Солнца было немного, но суммарно моментов, когда снимали халаты, на час накап","lm":false,"warm":["Личность"],"linked":false,"er":11.38},{"id":"C:DRSUALWCH5S","date":"2025-11-20","url":"https://www.instagram.com/p/DRSUALWCH5S/","text":"27!","lm":false,"warm":["Личность"],"linked":false,"er":16.95},{"id":"C:DN_bTG3iDTx","date":"2025-08-30","url":"https://www.instagram.com/p/DN_bTG3iDTx/","text":"кушать тоже нужно","lm":false,"warm":["Личность"],"linked":false,"er":15.01},{"id":"C:DLZpCsUoUgU","date":"2025-06-27","url":"https://www.instagram.com/p/DLZpCsUoUgU/","text":"Клиент, пожелания, которого почти никогда не учитываются, но которому все всегда нравится - моя Мама 😁 Мам ♥️","lm":false,"warm":["Личность"],"linked":false,"er":14.29}],"er":{"min":7.26,"max":16.95,"med":11.38,"avg":11.9,"n":7},"likes":{"avg":46,"med":46,"n":7},"comments":{"avg":3,"med":2,"n":7},"views":{"avg":783,"med":783,"n":1}},{"name":"Салон и бренды, с которыми работает","description":"Атмосфера BHB, продукты Davines, Advante, Tokio Inkarami и их эффект.","count":5,"share":16.7,"lead_magnet":0,"lead_magnet_share":0.0,"linked":1,"warmups":[{"name":"Продукт","count":2,"share":40.0}],"first":"2025-08-22","last":"2026-10-27","items":[{"id":"C:De_lzRRgw1Q","date":"2026-10-27","url":"https://www.instagram.com/p/De_lzRRgw1Q/","text":"Приходите ухахахиваться! Ссылка на онлайн-запись — в шапке профиля 👀","lm":false,"warm":[],"linked":false,"er":24.21},{"id":"C:DbqN9e0gNzM","date":"2026-08-05","url":"https://www.instagram.com/p/DbqN9e0gNzM/","text":"Аромат текстурайзера Davines >>>> всё остальное","lm":false,"warm":["Продукт"],"linked":false,"er":4.36},{"id":"C:DQE55JWCLM2","date":"2025-10-21","url":"https://www.instagram.com/p/DQE55JWCLM2/","text":"Outro Music","lm":false,"warm":[],"linked":false,"er":26.63},{"id":"C:DPWhnapDHcK","date":"2025-10-03","url":"https://www.instagram.com/p/DPWhnapDHcK/","text":"mind Careful creature made","lm":false,"warm":[],"linked":false,"er":9.44},{"id":"C:DNqFgx0I58A","date":"2025-08-22","url":"https://www.instagram.com/p/DNqFgx0I58A/","text":"BHB x Полина Пашко x Уход за волосами и шикарный результат В общем, к нам за качеством и приятной атмосферой � Всех ждём! Ищите ссылку для записи в шапке профиля","lm":false,"warm":["Продукт"],"linked":true,"er":8.47}],"er":{"min":4.36,"max":26.63,"med":9.44,"avg":14.62,"n":5},"likes":{"avg":57,"med":36,"n":5},"comments":{"avg":4,"med":2,"n":5},"views":{"avg":4776,"med":4666,"n":4}},{"name":"Обучающие разборы про волосы","description":"Объяснения про виды уходов, консультацию перед сложным окрашиванием, актуальные стрижки и колористику.","count":3,"share":10.0,"lead_magnet":0,"lead_magnet_share":0.0,"linked":3,"warmups":[{"name":"Ниша и проблема","count":1,"share":33.3},{"name":"Продукт","count":3,"share":100.0},{"name":"Возражения","count":1,"share":33.3}],"first":"2026-07-31","last":"2026-10-23","items":[{"id":"C:De1sxQ2Ax2x","date":"2026-10-23","url":"https://www.instagram.com/p/De1sxQ2Ax2x/","text":"Какие стрижки будут актуальны осенью 26 года? Мы все уже попробовали слои, и они никуда от нас не уходят, и на замену более легким слоям приходят более активные. Это слои на длинных волосах, это брера, слои на средней дл","lm":false,"warm":["Продукт"],"linked":true,"er":11.38},{"id":"C:DeTPOCNAQ8c","date":"2026-10-10","url":"https://www.instagram.com/p/DeTPOCNAQ8c/","text":"Важно понимать, что есть ожидания и реальность. Очень важно нам с клиентом договориться, чтобы они друг с другом совпадали. Особенно если вы приходите на эту услугу в первый раз, нам важно с вами познакомиться, понять, в","lm":false,"warm":["Продукт","Возражения"],"linked":true,"er":12.83},{"id":"C:DbdspmRIEYP","date":"2026-07-31","url":"https://www.instagram.com/p/DbdspmRIEYP/","text":"Если ваши волосы повредились от активного солнца и соленой воды, это еще не повод стричь каре. Все мы знаем о том, как важен домашний уход, но не всегда его бывает достаточно. И в летний сезон волос нуждается в более инт","lm":false,"warm":["Ниша и проблема","Продукт"],"linked":true,"er":9.93}],"er":{"min":9.93,"max":12.83,"med":11.38,"avg":11.38,"n":3},"likes":{"avg":44,"med":45,"n":3},"comments":{"avg":3,"med":0,"n":3},"views":{"avg":3675,"med":3791,"n":3}},{"name":"Путь мастера и отношение к профессии","description":"Размышления о труде, моделях за бесценок, выгорании и благодарности за опыт в профессии.","count":1,"share":3.3,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Эксперт","count":1,"share":100.0}],"first":"2025-05-23","last":"2025-05-23","items":[{"id":"C:DJ_IT5PogDW","date":"2025-05-23","url":"https://www.instagram.com/p/DJ_IT5PogDW/","text":"Я знаю, что многие люди, проводят четкую границу между работой и личной жизнью и, выходя с работы в 18:00, оставляют ее за дверью «офиса». Я тоже не хотела отождествлять себя со своей, но так уж вышло, что именно благода","lm":false,"warm":["Эксперт"],"linked":false,"er":14.53}],"er":{"min":14.53,"max":14.53,"med":14.53,"avg":14.53,"n":1},"likes":{"avg":56,"med":56,"n":1},"comments":{"avg":4,"med":4,"n":1},"views":{"avg":2833,"med":2833,"n":1}}],"summary":"30 материалов распределились по 5 линиям. Лид-магнит есть в 0.0% материалов. Ещё 2 материалов ни к одной линии не отнесены.","intro":"Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.","note":"Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."},"feed_warmups":{"available":true,"total":30,"rows":[{"key":"niche","name":"Ниша и проблема","count":3,"share":10.0},{"key":"expert","name":"Эксперт","count":2,"share":6.7},{"key":"personality","name":"Личность","count":6,"share":20.0},{"key":"product","name":"Продукт","count":7,"share":23.3},{"key":"objection","name":"Возражения","count":4,"share":13.3}],"none":13,"lm_only":0,"summary":"Из 30 публикаций ленты: ниша и проблема — 3, эксперт — 2, личность — 6, продукт — 7, возражения — 4. Не прогревают ни одну строку: 13.","note":"Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается."}},"collected":"2026-11-09","scope":"30 публикаций, 10 из 13 актуальных"};
+/* Числа не разрываются переносом: «10 000+», «16 из 29», «1 млрд ₽». */
+const nb = s => esc(s)
+  .replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0")
+  .replace(/(\d) (из|млрд|млн|тыс\.?|₽|\$|%) /g, "$1\u00a0$2\u00a0")
+  .replace(/(\d) (из|млрд|млн|₽)/g, "$1\u00a0$2");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?b:c);
+
+/* Иконки нарисованы здесь, а не подключены библиотекой: их восемь,
+   и внешний шрифт ради восьми глифов — лишняя зависимость. */
+const I = {
+  user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 1116 0"/>',
+  pin:'<path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  circle:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 5 4 2-2 4 3"/>',
+  tag:'<path d="M3.5 11.5V5a1.5 1.5 0 011.5-1.5h6.5L20.5 12 12 20.5 3.5 11.5z"/><circle cx="8" cy="8" r="1.3"/>',
+  shield:'<path d="M12 3.5l7 3v5c0 4.3-3 8-7 9-4-1-7-4.7-7-9v-5l7-3z"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  home:'<path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+  doc:'<path d="M6 3.5h7l5 5V20a.5.5 0 01-.5.5h-11A.5.5 0 016 20V4a.5.5 0 010-.5z"/><path d="M13 3.5V9h5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  right:'<path d="M9 5l7 7-7 7"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.2v.1"/>',
+  found:'<path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5"/><path d="M5 18h14"/>',
+  add:'<path d="M15.5 5.5l3 3L9 18H6v-3z"/>',
+  where:'<path d="M10.5 13.5a4 4 0 005.7 0l2.3-2.3a4 4 0 10-5.7-5.7L11.5 6.8"/><path d="M13.5 10.5a4 4 0 00-5.7 0l-2.3 2.3a4 4 0 105.7 5.7l1.3-1.3"/>',
+  ask:'<path d="M20 14a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2v8z"/>',
+  warn:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16v.1"/>',
+  heart:'<path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0112 7.6a3.9 3.9 0 017 2.5c0 5.1-7 9.4-7 9.4z"/>',
+  ext:'<path d="M14 5h5v5M19 5l-8 8M17 13.5V18a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4.5"/>',
+  wa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9.2 8.6c.3-.6.6-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5a5.6 5.6 0 002.4 2.3c.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3 0 .6-.6.9-.6.4-1.7.6-3.5-.4a8.6 8.6 0 01-3.3-3.3c-1-1.8-.8-2.9-.4-3.5z"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  ok:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5"/>',
+  q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 114.2 1.3c-.7.9-1.8 1.1-1.8 2.3M12 16.4v.1"/>',
+};
+const svg = (n, w=1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true">${I[n]||""}</svg>`;
+
+const PILL = {warn:"warn", ok:"ok", unknown:"unknown", muted:"muted", soft:"soft"};
+const pill = (tone, text) => `<span class="pill ${PILL[tone]||"unknown"}">${
+  svg(tone==="ok"?"ok":tone==="warn"?"warn":"q", 2)}${esc(text)}</span>`;
+
+const TABS = [["overview","Обзор","home"],["elements","Элементы профиля","grid"],
+              ["fixes","Что доработать","doc"]];
+let tab = "overview", openEl = null;
+
+/* ── экран 1: обзор ── */
+function overview(){
+  const h = D.headline;
+  return `<div class="card hero">
+      <div class="eyebrow">Главное</div>
+      ${h.parts && (h.parts.strong || h.parts.problem) ? `<ul class="hsum">
+        ${h.parts.strong?`<li class="ok"><span class="mk">${svg("ok",2)}</span>
+          <span>${nb(h.parts.strong)}</span></li>`:""}
+        ${h.parts.problem?`<li class="warn"><span class="mk">${svg("warn",2)}</span>
+          <span>${nb(h.parts.problem)}:<ul>${h.parts.reasons.map(r=>
+            `<li>${nb(r)}</li>`).join("")}</ul></span></li>`:""}
+      </ul>` : `<p class="hlead">${nb(h.text)}</p>`}
+      ${[["Что работает", h.good, "ok", "ok"], ["Что мешает продажам", h.bad, "warn", "warn"]]
+        .filter(([,l])=>l.length).map(([t,l,tone,ic])=>`<section class="hl ${tone}">
+        <h3 class="hh">${t}</h3><ul>${l.map(x=>`<li>
+          <span class="mk">${svg(ic,2)}</span>
+          <span class="tx">${nb(x.text)}${x.el
+            ?`<button class="go" data-el="${esc(x.el)}">${esc(x.where)} →</button>`
+            :(x.where?`<span class="go">${esc(x.where)}</span>`:"")}</span></li>`).join("")}</ul></section>`).join("")}
+      ${D.fixes.length?`<button class="tofix" data-fix>Что исправить — ${D.fixes.length} ${
+        plural(D.fixes.length,"шаг","шага","шагов")}${svg("right",2)}</button>`:""}
+    </div>
+    ${D.audience?audCard(D.audience):""}
+`;
+}
+
+/* следующий шаг — сразу после списка доработок (Лана, 28.10.2026);
+   в «Элементах профиля» его нет */
+function consultCta(){
+  if(!D.consult) return "";
+  return `<div class="cta">
+    <b>Хочешь понять, что делать дальше?</b>
+    <span>Запишись на консультацию к продюсеру-маркетологу: разберём отчёт,
+      составим план доработок под твои продукты и упакуем недостающее
+      в продающий контент.</span>
+    <a class="wa" href="${esc(D.consult.url)}" target="_blank"
+      rel="noopener noreferrer">${svg("wa",1.8)}Записаться к продюсеру</a>
+  </div>`;
+}
+
+/* ── экран «Элементы профиля»: плитки, каждая открывает свой разбор ── */
+function elementsTab(){
+  return `<div class="grid">${D.elements.map(e=>`
+      <button class="tile" data-el="${esc(e.id)}">
+        <span class="th">${svg(e.icon)}<b>${esc(e.name)}</b>
+          <span class="ch">${svg("right",2)}</span></span>
+        ${e.label?pill(e.tone, e.label):""}
+      </button>`).join("")}</div>`;
+}
+
+/* шапка профиля так, как её видит посетитель */
+function bioCard(b){
+  const n = v => v==null ? "" : Number(v).toLocaleString("ru-RU");
+  const stats = [[b.posts,"публикаций"],[b.followers,"подписчиков"],
+                 [b.follows,"подписок"]].filter(x=>x[0]!=null);
+  return `<div class="bio">
+    <div class="lb">Как выглядит шапка</div>
+    <div class="bh"><span class="ava sm"><span>${esc(D.profile.initials)}</span></span>
+      <span><b>@${esc(b.u)}</b>
+      ${stats.length?`<span class="bs">${stats.map(([v,t])=>
+        `<span><i>${n(v)}</i> ${t}</span>`).join("")}</span>`:""}</span></div>
+    ${b.name?`<div class="bn">${esc(b.name)}</div>`:""}
+    ${b.bio?`<div class="bt">${esc(b.bio)}</div>`:""}
+    ${b.links.map(l=>`<a class="bl" href="${esc(l.url)}" target="_blank"
+       rel="noopener">${svg("link",2)}<span>${esc(l.title||l.url.replace(/^https?:\/\/(www\.)?/,""))}${
+       l.title?` <em>${esc(l.url.replace(/^https?:\/\/(www\.)?/,""))}</em>`:""}</span></a>`).join("")}
+  </div>`;
+}
+
+/* аудитория и её потребности — вывод обо всём блоге */
+function audCard(A){
+  return `<div class="card aud">
+    <h3>Аудитория и её потребности</h3>
+    <p class="sub" style="margin-top:5px">Это вывод по тому, что транслирует блог:
+      кому он адресован и о каких задачах говорит. Это не исследование самой аудитории.</p>
+    ${A.who?`<div class="lb">Кому адресован блог</div><p>${esc(A.who)}</p>`:""}
+    ${A.tasks.length?`<div class="lb">Как транслируются потребности аудитории</div>
+      <ul class="needs">${A.tasks.map(t=>`<li>
+        <span class="tx">${esc(t.text)}${t.generic
+          ?` <span class="gen">обобщённо</span>`:""}</span>
+        ${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener"
+          title="${esc(t.quote)}">${svg("ext",2)}</a>`:""}</li>`).join("")}</ul>`
+      : (A.searched?`<p class="searched">${svg("info")}Не найдено. Искали в: ${
+          esc(A.searched)}</p>`:"")}
+  </div>`;
+}
+
+/* предложение интервью с аудиторией — в конце «Доработок», после плана:
+   на обзоре оно перебивало диагноз (28.10.2026) */
+function custdevCard(){
+  // custdev пуст — баннер скрыт для этого пользователя (server.py, HIDE_CONSULT)
+  // Не зависит от блока аудитории: без него предложение пропадало
+  // (Лана, 19.11.2026).
+  if(!D.custdev) return "";
+  return `<div class="card">
+    <div class="ask" style="margin:0">${svg("ask")}<span>
+      <b>Как давно у тебя был разговор со своей аудиторией?</b>
+      <span>Блог говорит о задачах аудитории так, как их видит автор. Интервью
+        с подписчиками и клиентами показывает, как их видят сами люди.</span>
+      <span class="cdl">Что ты получишь:</span>
+      <ul class="cd">
+        <li><b>Слова аудитории</b> — готовые формулировки для заголовков, хуков и прогрева.</li>
+        <li><b>Настоящие причины покупки и отказа</b> — темы для работы с возражениями.</li>
+        <li><b>Задачи, о которых блог молчит</b>, — новые линии и идеи контента.</li>
+        <li><b>Истории клиентов</b> — материал для кейсов и отзывов.</li>
+        <li><b>Понимание, что и за сколько готовы купить</b>, — основа для линейки продуктов.</li>
+      </ul>
+      ${D.custdev?`<a class="wa" href="${esc(D.custdev.url)}" target="_blank"
+        rel="noopener noreferrer">${svg("wa",1.8)}Оставить заявку на интервью</a>`:""}
+      </span></div>
+  </div>`;
+}
+
+/* ── экран 2: карточка элемента (открывается с обзора) ── */
+function element(){
+    const e = D.elements.find(x=>x.id===openEl);
+    return `<button class="back" data-back>${svg("back",2)}Элементы профиля</button>
+      <h2>${esc(e.name)}</h2>
+      ${e.label?`<div style="margin-bottom:16px">${pill(e.tone, e.label)}</div>`:""}
+      ${e.alert?`<div class="info" style="margin-bottom:16px">${svg("warn")}<span>
+        <span>${esc(e.alert)}</span></span></div>`:""}
+      ${e.scope_note?`<div class="info" style="margin-bottom:16px">${svg("info")}<span>
+        <span>${esc(e.scope_note)}</span></span></div>`:""}
+      ${e.preview?bioCard(e.preview):""}
+      ${e.note?`<div class="info">${svg("info")}<span>
+        <b>Нужны ссылки на закреплённые посты</b>
+        <span>${esc(e.note)}</span></span></div>`:""}
+      ${e.functions?`<h2>Что проверяем</h2>${e.functions.map(f=>`
+        <div class="row"><span class="num">${f.n}</span>
+          <span class="tx"><b>${esc(f.title)}</b><span>${esc(f.about)}</span></span>
+        </div>`).join("")}
+        <p class="note">${svg("info")}Один пост может выполнять несколько функций</p>`:""}
+      ${(e.shows||[]).map(k=>SHOW[k] ? SHOW[k]() : "").join("")}
+      ${(e.products||[]).length?(()=>{
+        // «Что продаёт блог» — только платное. Бесплатное — «Входы
+        // в воронку», неясное — отдельным блоком (решение Ланы, 01.11.2026).
+        const paid = e.products.filter(p=>p.kind==="paid_product");
+        const free = e.products.filter(p=>p.kind==="lead_magnet");
+        const unclear = e.products.filter(p=>p.kind!=="paid_product"&&p.kind!=="lead_magnet");
+        let first = true;
+        const card = p=>{ const h = prodCard(p, first?0:-1); first = false; return h; };
+        const block = (t, about, l)=>l.length?`<h2 style="margin-top:22px">${t}</h2>
+            <p class="note">${svg("info")}${about}</p>`+l.map(card).join(""):"";
+        return (paid.length?paid.map(card).join("")
+            :`<p class="note">${svg("info")}Платных продуктов в профиле не нашли</p>`)
+          + block("Входы в воронку", "Бесплатное, что автор раздаёт за действие. Не продукт, а путь к нему", free)
+          + block("Не ясно, платное ли", "Из профиля не понять, платно это или бесплатно. Стоит прямо написать", unclear);
+      })():""}
+      ${e.criteria.length?`<h2 style="margin-top:22px">${(e.products||[]).length
+        ?"Общее для всех продуктов":"Что проверяли"}</h2>`:""}
+      ${e.criteria.map(critCard).join("")}
+      ${(e.groups||[]).map(g=>`<h2 style="margin-top:26px">${esc(g.title)}</h2>
+        ${g.criteria.map(critCard).join("")}
+        ${(g.shows||[]).map(k=>SHOW[k] ? SHOW[k](g) : "").join("")}
+        ${(g.after||[]).map(critCard).join("")}`).join("")}`;
+}
+
+/* карточка одной проверки */
+function critCard(c){
+  return `<div class="crit">
+        <div class="ch"><h3>${esc(c.title)}</h3>${pill(c.tone, c.label)}</div>
+        ${c.text?`<p>${esc(c.text)}</p>`:""}
+        ${c.why?`<p class="why">${esc(c.why)}</p>`:""}
+        ${c.intro?`<div class="info">${svg("info")}<span>
+          <span>${esc(c.intro)}</span></span></div>`:""}
+        ${c.arch?arch(c.arch):""}
+        ${c.scale?`<div class="scale">
+          <div class="sv"><b>${c.scale.n}</b> из ${c.scale.total} ${esc(c.scale.label)}
+            <span>${c.scale.share}%</span></div>
+          <div class="track"><i style="width:${c.scale.share}%"></i></div></div>`:""}
+        ${(c.checks||[]).length?`<ul class="qlist">${c.checks.map(x=>`<li>
+          <span class="qmark ${x.covered&&!x.hidden?"on":"off"}">${
+            x.hidden?"!":x.covered?"✓":"—"}</span>
+          <span class="qtx"><b>${esc(x.question||x.text)}</b>
+            ${x.covered
+              ? `<span class="where2">${(x.folder_links
+                   ? x.folder_links.map(f=>f.url
+                       ? `<a href="${esc(f.url)}" target="_blank"
+                            rel="noopener">${esc(f.name)}</a>`
+                       : esc(f.name)).join(", ")
+                   : esc((x.folders||[]).join(", ")))}</span>
+                 ${x.hidden?`<span class="miss">спрятан в общей папке — нужна
+                   своя папка ${esc(x.folder_hint)}</span>`:""}
+                 ${(x.found_kv||[]).length
+                   ? `<table class="kv">${x.found_kv.map(([k,v])=>`<tr>
+                        <th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`
+                   : x.found?`<span class="ev">${esc(x.found)}</span>`:""}`
+              : `<span class="miss">не закрыт</span>`}
+            ${(x.trust||[]).length?`<details class="posts trust"><summary>Основания доверия · ${
+              x.trust.length}</summary><ul class="tlist">${x.trust.map(t=>
+              `<li><span class="tx">${esc(t.text)}</span>
+                ${t.quote?`<details><summary>цитата</summary>
+                  <p class="q">${esc(t.quote)}</p></details>`:""}</li>`).join("")}
+              </ul></details>`:""}
+          </span></li>`).join("")}</ul>`:""}
+        ${c.cases.length?`<ul class="offers">${c.cases.map(x=>`<li>
+          <b>${esc(x.offer)}</b><span>${esc(x.text)}</span></li>`).join("")}</ul>`:""}
+        ${(!(c.evidence||[]).length && c.searched)
+          ? `<p class="searched">${svg("info")}Искали в: ${esc(c.searched)}</p>`:""}
+        ${(c.evidence||[]).length?`<details class="src">
+          <summary>Откуда вывод · ${c.evidence.length}</summary>
+          <div class="inner"><ul>${c.evidence.map(e=>`<li>
+            ${e.quote?`<q>${esc(e.quote)}</q>`:""}
+            ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener"
+              >Открыть ${esc(e.where)} ↗</a>`
+             :`<span class="nolink">${esc(e.where)}</span>`}
+          </li>`).join("")}</ul></div></details>`:""}
+        ${(c.status!=="passed" && (c.ideal||c.value))?`<details>
+          <summary>Что влияет на продажи</summary>
+          <div class="inner">
+            ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+            ${(c.ideal&&c.value)?`<div class="sep"></div>`:""}
+            ${c.value?`<div class="lb">За что отвечает</div><p>${esc(c.value)}</p>`:""}
+          </div></details>`:""}
+      </div>`;
+}
+
+/* карточка продукта: что о нём нашли и его проверки */
+function prodCard(p, i){
+  return `<details class="prod"${i===0?" open":""}>
+    <summary><span class="pn">${esc(p.name)}</span>${pill(p.tone, p.label)}</summary>
+    <div class="pb">
+      ${p.facts.length?`<div class="lb">Что нашли</div><table class="kv">${
+        p.facts.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")
+      }</table>`:""}
+      ${(p.feeders||[]).length?`<div class="lb">Как к нему приводят</div>
+        <ul class="feed">${p.feeders.map(f=>`<li><b>${esc(f.name)}</b>${
+          f.entry?`<span>${esc(f.entry)}</span>`:""}${
+          f.guess?`<em>связь — предположение</em>`:""}</li>`).join("")}</ul>`:""}
+      ${p.checks.map(critCard).join("")}
+    </div></details>`;
+}
+
+/* ── разделы без баллов внутри элементов ── */
+const er = v => v==null ? "—"
+  : (Math.round(v*100)/100).toString().replace(".",",")+"%";
+
+const SHOW = {
+  lines(){
+    const l = D.diag && D.diag.lines;
+    if(!l || !l.available) return "";
+    const top = Math.max(...l.rows.map(r=>r.share), 1);
+    return `<h2>Линии блога</h2>
+      <p class="sub" style="margin:0 0 12px">${esc(l.intro)}</p>
+      <p class="sub" style="margin:0 0 12px">Разобрано ${l.total} ${
+        plural(l.total,"материал","материала","материалов")}${
+        l.period?` ${esc(l.period)}`:""}${
+        l.dropped?`, из ${l.collected} собранных — ${esc(l.dropped_why)}`:""}.
+        Вовлечённость — лайки и комментарии к публикации в процентах от числа
+        подписчиков: по ней удобно сравнивать линии между собой.</p>
+      ${l.rows.map(r=>`<div class="card" style="padding:15px 16px">
+        <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+          <h3>${esc(r.name)}</h3>
+          <span class="num2">${r.share}% · ${r.count}</span></div>
+        ${r.description?`<p class="sub" style="margin-top:5px">${esc(r.description)}</p>`:""}
+        <div class="track"><i style="width:${Math.round(r.share/top*100)}%"></i></div>
+        <div class="mt">
+          <span>бесплатный материал <b>${r.lead_magnet} из ${r.count}</b></span>
+          ${r.er?`<span class="ic">${svg("heart",2)}вовлечённость <b>${er(r.er.min)}–${er(r.er.max)}</b></span>`:""}
+          <span>связан с продуктом <b>${r.linked} из ${r.count}</b></span>
+        </div>
+        ${(r.warmups||[]).length?`<div class="wl"><span class="wh">Этапы прогрева</span>${
+          r.warmups.map(w=>`<span class="wt">${esc(w.name)} <b>${w.share}%</b></span>`).join("")
+        }</div>`:`<div class="wl"><span class="wh">Этапы прогрева</span><span class="wn">ни одного</span></div>`}
+        ${(r.items||[]).length?`<details class="posts"><summary>Материалы · ${
+          r.items.length}</summary><ul class="plist">${r.items.map(it=>`<li>
+            <span class="pm">${it.url
+              ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+                  title="Открыть публикацию">${esc(it.date)}${svg("ext",2)}</a>` : esc(it.date)}
+              ${it.er!=null?`<span class="pe ic">${svg("heart",2)}${er(it.er)}</span>`:""}</span>
+            <span class="pt">${esc(it.text)}
+              <span class="wl sm">${(it.warm||[]).length
+                ? it.warm.map(w=>`<span class="wt">${esc(w)}</span>`).join("")
+                : `<span class="wn">не прогревает</span>`}</span></span></li>`).join("")}</ul></details>`:""}
+      </div>`).join("")}
+      <p class="note">${svg("info")}${esc(l.note)}</p>`;
+  },
+  feedwarm(){
+    const w = D.diag && D.diag.feed_warmups;
+    if(!w || !w.available) return "";
+    const top = Math.max(...w.rows.map(r=>r.count), 1);
+    return `<h2 style="margin-top:22px">Сводка по прогревам</h2>
+      <p class="sub" style="margin:0 0 12px">Сколько публикаций ленты работают
+        на каждый из пяти этапов прогрева. Актуальные здесь не учитываются.</p>
+      <div class="card" style="padding:15px 16px">
+        ${w.rows.map(r=>`<div class="fw">
+          <span class="fn">${esc(r.name)}</span>
+          <span class="track"><i style="width:${Math.round(r.count/top*100)}%"></i></span>
+          <span class="num2">${r.count} · ${r.share}%</span></div>`).join("")}
+        ${w.none?`<p class="sub" style="margin-top:10px">Не работают ни на один
+          этап: ${w.none} ${plural(w.none,"публикация","публикации","публикаций")}
+          из ${w.total}.</p>`:""}
+      </div>
+      <p class="note">${svg("info")}${esc(w.note)}</p>`;
+  },
+  cases(g){
+    const c = D.diag && D.diag.cases;
+    const inner = (g && g.case_checks) || [];
+    if(!c) return "";
+    if(!c.available)
+      return `<p class="sub">${esc(c.reason)}</p>`;
+    const part = (r,k,label) => [label, r.parts[k] ? "раскрыто"
+      : (k==="point_b" && r.vague ? "назван, но не проверяемый" : "нет")];
+    return `<div class="card" style="padding:15px 16px">
+      <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <h3>Кейсы</h3>${(()=>{
+          // Нет кейсов клиентов — «Не выполнено»; есть, но не все части
+          // раскрыты — «Выполнено частично»; всё раскрыто — «В порядке».
+          if(!c.client) return pill("warn","Нет");
+          const st = inner.map(x=>x.status);
+          return st.length && st.every(x=>x==="passed")
+            ? pill("ok","В порядке") : pill("warn","Частично");
+        })()}</div>
+      <details class="posts" style="margin-top:6px"><summary>Что такое кейс</summary>
+        <p class="sub" style="margin-top:6px">${esc(c.intro)}</p></details>
+      ${c.rows.length ? c.rows.map(r=>`<div class="prow">
+        <div class="chd">${r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"
+               class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}${
+               svg("ext",2)}</a>`
+          : `<span class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}</span>`}
+          ${pill(r.is_client?"ok":"warn", esc(r.kind) + " · " + esc(r.whose))}</div>
+        ${r.quote?`<p class="q">${esc(r.quote)}</p>`:""}
+        <table class="kv">${[part(r,"point_a","Исходная задача"),
+            part(r,"path","Что делали"), part(r,"point_b","Итог")].map(([k,v])=>
+          `<tr><th>${esc(k)}</th><td class="${v==="раскрыто"?"ok":"no"}">${esc(v)}</td></tr>`
+        ).join("")}</table></div>`).join("")
+      : `<p class="searched">${svg("info")}Кейсов не найдено. ${esc(c.scope||"")}</p>`}
+      ${/* 6.2–6.4 отдельной оценкой не показываются: каждая часть уже видна
+           в таблице своего кейса (Лана, 29.10.2026). Статусы 6.2–6.4 по-прежнему
+           задают плашку «Кейсы» выше и доработки. */""}
+      </div>
+`;
+  },
+};
+
+/* ── экран 3: доработки ── */
+function fixes(){
+  if(!D.fixes.length)
+    return `<div class="card"><p class="lead">Пробелов в проверенных
+      элементах не найдено.</p></div>` + custdevCard() + consultCta();
+  // Что добавить — сразу на виду: это и есть доработка. Остальное
+  // (куда, на чём основано, зачем) — в «Подробнее» (28.10.2026).
+  return D.fixes.map((f,i)=>`<div class="fix${i===0?" first":""}">
+      <div class="fhd"><span class="fn">${i+1}</span>
+        ${pill(f.tone==="warn"?"warn":"soft", f.priority)}
+        ${i===0?`<span class="start">Начни с этого</span>`:""}</div>
+      <h3>${esc(f.title)}</h3>
+      ${f.offers.length&&!f.all_offers
+        ?`<div class="for">${esc(f.offers.join(", "))}</div>`:""}
+      <p class="ffound">${esc(f.found)}</p>
+      <div class="fadd"><span class="lb">Что добавить</span><p>${esc(f.add)}</p></div>
+      <details class="fmore"><summary>Подробнее</summary>
+        <div class="fline">${svg("where")}<span class="tx">
+          <span class="lb">Куда добавить</span>
+          <span class="chips">${f.where.map((w,j)=>`<b${j===0?' class="main"':""}>${
+            esc(w)}</b>`).join("")}</span>
+        </span></div>
+        ${f.evidence?`<div class="fline">${svg("found")}<span class="tx">
+          <span class="lb">Из материалов</span><p class="q">${esc(f.evidence)}</p></span></div>`:""}
+        ${f.why?`<div class="fline">${svg("info")}<span class="tx">
+          <span class="lb">За что отвечает</span><p>${esc(f.why)}</p></span></div>`:""}
+      </details>
+    </div>`).join("") + consultCta() + recheck() + custdevCard();
+}
+
+/* как проверить себя после правок: повторный запрос — новая проверка */
+function recheck(){
+  const home = location.protocol.startsWith("http");
+  return `<p class="recheck">Внёс правки? Запусти новую проверку${
+    home?` <a href="/">на главной</a>`:""} и сравни с этим отчётом.</p>`;
+}
+
+
+/* ── архитектура прогрева ── */
+function arch(A){
+  return `<details class="arch"><summary>${svg("info")}${esc(A.title)}</summary>
+    <div class="ab"><p class="def">${esc(A.definition)}</p>
+      <div class="ag"><span class="therm" aria-hidden="true"></span>
+        <div class="end">${esc(A.start)}</div>
+        ${A.rows.map(r=>`<div class="st"><span class="n">${esc(r.n)}</span>
+          <span><b><span class="k">Этап прогрева:</span> ${esc(r.name)}</b>
+          <span class="t">Степень прогрева: ${esc(r.temp.toLowerCase())}</span>
+          <span class="s">${esc(r.shift)}</span></span></div>`).join("")}
+        <div class="goal">${svg("ok",2)}<span><b>${esc(A.finish)}</b>
+          <span>${esc(A.finish_sub)}</span></span></div>
+      </div></div></details>`;
+}
+
+/* ── отрисовка ── */
+function render(){
+  const open = openEl && D.elements.find(x=>x.id===openEl);
+  document.getElementById("view").innerHTML =
+    open ? element() : {overview, elements: elementsTab, fixes}[tab]();
+  document.getElementById("title").textContent =
+    open ? open.name : {overview: "Отчёт по блогу", elements: "Элементы профиля",
+                        fixes: "Что доработать"}[tab];
+  for(const el of [document.getElementById("tabs"), document.getElementById("nav")]){
+    el.querySelectorAll("button").forEach(b=>
+      b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  }
+}
+
+document.getElementById("tabs").innerHTML = TABS.map(([id,name])=>
+  `<button role="tab" data-tab="${id}">${name}</button>`).join("");
+document.getElementById("nav").innerHTML = TABS.map(([id,name,icon])=>
+  `<button data-tab="${id}" aria-label="${name}">${svg(icon)}${name}</button>`).join("");
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-tab]");
+  if(t){ tab = t.dataset.tab; openEl = null; render();
+         window.scrollTo(0,0); return; }
+  const el = e.target.closest("[data-el]");
+  if(el){ openEl = el.dataset.el; tab = "elements"; render();
+          window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-back]")){ openEl = null; render(); window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-fix]")){ tab = "fixes"; openEl = null; render();
+                                      window.scrollTo(0,0); }
+});
+
+const p = D.profile;
+document.getElementById("ava").innerHTML = `<span>${esc(p.initials)}</span>`;
+document.getElementById("user").textContent = "@" + p.u;
+/* Дата и объём — сверху: без них «отзывов не найдено» читается как
+   «отзывов нет вообще» (28.10.2026). */
+const day = D.collected ? new Date(D.collected+"T12:00:00")
+  .toLocaleDateString("ru-RU",{day:"numeric",month:"long"}) : "";
+document.getElementById("counts").textContent =
+  (day ? `Проверено ${day} · ` : "") + (D.scope || (`${p.posts} ${
+    plural(p.posts,"публикация","публикации","публикаций")}`));
+document.getElementById("foot").textContent =
+  `Проверено: ${D.scope}${day?`, данные на ${day}`:""}. Отчёт показывает наличие `
+  + `и содержание информации в проверенных материалах; он не измеряет `
+  + `продажи и не прогнозирует их.`;
+// Ссылка «Мои проверки» — только когда отчёт открыт с сайта сервиса.
+if(location.protocol.startsWith("http")) document.getElementById("home").hidden = false;
+render();
+</script>

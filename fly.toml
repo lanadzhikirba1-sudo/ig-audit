@@ -1,0 +1,44 @@
+# ig-audit на Fly.io (27.10.2026): сайт, бот и мини-приложение Telegram.
+# Секреты ставит Лана (flyctl secrets set): ANTHROPIC_API_KEY,
+# APIFY_API_TOKEN, TG_BOT_TOKEN, GROQ_API_KEY (озвучка; без него — Apify).
+# Вход — через Telegram.
+app = "ig-audit-ava"
+primary_region = "ams"
+# Запас на пики памяти при 10 проверках (02.11.2026).
+swap_size_mb = 2048
+
+[build]
+
+[env]
+  PORT = "8080"
+  # Проверок одновременно. 29.10: одна ≈ 260 МБ, на 2 ГБ — пять. 02.11: озвучка
+  # ушла в Groq потоком через диск, машину не увеличиваем (Лана) — десять,
+  # пики ловит swap ниже. Swap занят постоянно — вернуть 6–7.
+  MAX_PARALLEL = "10"
+  PUBLIC_URL = "https://ig-audit-ava.fly.dev"
+  # Сюда бот пишет о сбоях и неполных отчётах (Лана, 29.10.2026).
+  ADMIN_CHAT = "494288395"
+  # Без блоков «Следующий шаг — упаковать…» и CustDev (Лана, 29.10.2026): Daria.
+  HIDE_CONSULT_FOR = "1202137016"
+
+[mounts]
+  source = "ig_audit_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Проверка идёт 5–10 минут в фоне: машину нельзя усыплять посреди неё.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  path = "/healthz"
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2048mb"

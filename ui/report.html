@@ -1,0 +1,684 @@
+<title>Проверка страницы к продаже</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: одна колонка; закреплённые переключатель предложений и фильтр,
+   карточка показателей с матрицей 25 проверок, затем блоки-аккордеоны. */
+:root{
+  --paper:#f4f5f6; --surface:#fff; --raised:#fafbfb;
+  --ink:#14181c; --body:#2d343a; --muted:#6b757e; --faint:#98a1a9;
+  --line:#dfe3e6; --line-soft:#eceef0;
+  --full:#1f6b52; --part:#9a6b14; --none:#a63f2c;
+  --unchecked:#8b949c; --na:#aab2b9;
+  --full-bg:#e4efe9; --part-bg:#f6eedd; --none-bg:#f6e4e0;
+  --f-head:"Archivo",system-ui,sans-serif;
+  --f-read:"Source Serif 4",Georgia,serif;
+  --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --paper:#0e1114; --surface:#171b1f; --raised:#1d2227;
+  --ink:#eef1f3; --body:#c6cdd3; --muted:#8e989f; --faint:#6e777e;
+  --line:#2a3036; --line-soft:#22282d;
+  --full:#5db88f; --part:#d4a13f; --none:#e08268;
+  --unchecked:#7c858c; --na:#5e666d;
+  --full-bg:#152a21; --part-bg:#2a2314; --none-bg:#2b1a16;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --paper:#0e1114; --surface:#171b1f; --raised:#1d2227;
+  --ink:#eef1f3; --body:#c6cdd3; --muted:#8e989f; --faint:#6e777e;
+  --line:#2a3036; --line-soft:#22282d;
+  --full:#5db88f; --part:#d4a13f; --none:#e08268;
+  --unchecked:#7c858c; --na:#5e666d;
+  --full-bg:#152a21; --part-bg:#2a2314; --none-bg:#2b1a16;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+  font:16px/1.5 var(--f-head);-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding-block:0 64px;padding-left:16px;padding-right:16px}
+
+/* ── шапка ── */
+header{padding-block:22px 14px}
+.acct{display:flex;align-items:center;gap:11px}
+.acct .av{width:40px;height:40px;border-radius:50%;flex:0 0 40px;
+  background:linear-gradient(145deg,var(--line),var(--line-soft));
+  display:grid;place-items:center;font:600 15px/1 var(--f-num);color:var(--muted)}
+.acct h1{margin:0;font:700 19px/1.15 var(--f-head);color:var(--ink);
+  letter-spacing:-.01em}
+.acct .sub{font:400 12.5px/1.35 var(--f-num);color:var(--faint);margin-top:2px}
+
+/* ── переключатель предложений ── */
+/* ── карточка показателей ── */
+.offer{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:15px 17px;margin-bottom:8px}
+.offer h3{margin:0;font:600 16px/1.3 var(--f-head);color:var(--ink)}
+.offer .note{margin:7px 0 0;font:400 13.5px/1.45 var(--f-read);color:var(--muted)}
+.offer .kv{padding:9px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;gap:10px;align-items:baseline}
+.offer .kv:last-child{border-bottom:0;padding-bottom:0}
+.offer .kv:first-of-type{margin-top:4px}
+.offer .kv b{flex:0 0 96px;font:500 10.5px/1.35 var(--f-num);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--faint);font-weight:500}
+.offer .kv span{min-width:0;font:400 14px/1.45 var(--f-read);color:var(--body)}
+@media(max-width:420px){.offer .kv{flex-direction:column;gap:3px}
+  .offer .kv b{flex:none}}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin-top:14px}
+.score .pct{font:700 44px/1 var(--f-head);color:var(--ink);letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums}
+.score .pct small{font:500 14px/1 var(--f-num);color:var(--muted);
+  margin-left:7px;letter-spacing:0}
+.score .cap{font:400 13px/1.4 var(--f-num);color:var(--muted);margin-top:7px}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:15px;
+  background:var(--line-soft);gap:2px}
+.bar i{display:block}
+.bar i.f{background:var(--full)}.bar i.p{background:var(--part)}
+.bar i.n{background:var(--none)}
+.bar i.u{background:repeating-linear-gradient(90deg,var(--unchecked) 0 2px,transparent 2px 4px)}
+.bar i.a{background:var(--na);opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:4px 13px;margin-top:11px}
+.legend span{font:500 11.5px/1.3 var(--f-num);color:var(--muted);
+  display:flex;align-items:center;gap:5px}
+.legend b{width:9px;height:9px;border-radius:2px;flex:0 0 9px}
+.two{display:flex;gap:12px;margin-top:16px;padding-top:15px;
+  border-top:1px solid var(--line-soft)}
+.two div{flex:1 1 0;min-width:0}
+.two .v{font:600 20px/1.1 var(--f-head);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.two .l{font:400 11.5px/1.35 var(--f-num);color:var(--muted);margin-top:4px}
+.diag{font:400 14.5px/1.5 var(--f-read);color:var(--body);margin-top:15px;
+  padding-top:14px;border-top:1px solid var(--line-soft)}
+
+/* ── матрица 25 проверок ── */
+h2{font:600 11.5px/1.3 var(--f-num);text-transform:uppercase;
+  letter-spacing:.1em;color:var(--faint);margin:30px 0 10px}
+.matrix{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:4px 14px}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--line-soft)}
+.mrow:last-child{border-bottom:0}
+.mrow .nm{flex:1 1 auto;min-width:0;font:500 13px/1.3 var(--f-head);
+  color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cells{display:flex;gap:4px;flex:0 0 auto}
+.cell{width:27px;height:27px;border-radius:7px;border:0;cursor:pointer;padding:0;
+  font:600 10px/1 var(--f-num);display:grid;place-items:center;
+  font-variant-numeric:tabular-nums}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cell.passed{background:var(--full);color:#fff}
+.cell.partial{background:var(--part);color:#fff}
+.cell.failed{background:var(--none);color:#fff}
+/* Непроверенное — только контур: цвет означает вынесенную оценку. */
+.cell.insufficient_data{background:transparent;color:var(--unchecked);
+  box-shadow:inset 0 0 0 1.5px var(--unchecked)}
+.cell.not_applicable{background:transparent;color:var(--na);
+  box-shadow:inset 0 0 0 1.5px var(--na);border-style:dashed}
+
+/* ── фильтр ── */
+.chips{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);font:500 12.5px/1 var(--f-head);padding:8px 12px;
+  border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);
+  border-color:var(--ink)}
+.chips button:focus-visible{outline:2px solid var(--full);outline-offset:2px}
+
+/* ── списки и карточки ── */
+.card{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:16px 17px}
+.start{list-style:none;margin:0;padding:0}
+.start li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.start li:first-child{padding-top:3px}
+.start li:last-child{border-bottom:0;padding-bottom:3px}
+.start .tag{flex:0 0 auto;font:600 10px/1 var(--f-num);padding:5px 6px;
+  border-radius:6px;margin-top:1px;font-variant-numeric:tabular-nums}
+.start .tag.failed{background:var(--none-bg);color:var(--none)}
+.start .tag.partial{background:var(--part-bg);color:var(--part)}
+.start .tx{min-width:0}
+.start .tx b{display:block;font:600 14.5px/1.35 var(--f-head);color:var(--ink)}
+.start .tx span{display:block;font:400 13.5px/1.45 var(--f-read);
+  color:var(--muted);margin-top:3px}
+
+/* ── блоки ── */
+details.blk{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.blk[hidden]{display:none!important}
+summary{display:flex;align-items:center;gap:10px;padding:14px 16px;
+  cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .n{font:600 11px/1 var(--f-num);color:var(--faint);flex:0 0 auto;
+  width:15px;font-variant-numeric:tabular-nums}
+summary .t{flex:1 1 auto;min-width:0;font:600 14.5px/1.3 var(--f-head);
+  color:var(--ink)}
+summary .sc{font:500 12px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+summary .cv{flex:0 0 auto;width:16px;height:16px;color:var(--faint);
+  transition:transform .18s}
+details[open] summary .cv{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--full);outline-offset:-2px}
+.body{padding:0 16px 4px}
+
+.crit{padding:13px 0;border-top:1px solid var(--line-soft)}
+.crit[hidden]{display:none!important}
+.crit.flash{animation:flash 1.5s ease-out}
+@keyframes flash{0%,22%{background:var(--part-bg)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){
+  .crit.flash{animation:none;box-shadow:inset 3px 0 0 var(--part)}
+  details[open] summary .cv{transition:none}
+}
+.crit .top{display:flex;gap:9px;align-items:baseline}
+.crit .mk{flex:0 0 auto;width:19px;height:19px;border-radius:5px;
+  display:grid;place-items:center;font:600 10px/1 var(--f-num);margin-top:1px}
+.mk.passed{background:var(--full);color:#fff}
+.mk.partial{background:var(--part);color:#fff}
+.mk.failed{background:var(--none);color:#fff}
+.mk.insufficient_data{box-shadow:inset 0 0 0 1.5px var(--unchecked);color:var(--unchecked)}
+.mk.not_applicable{box-shadow:inset 0 0 0 1.5px var(--na);color:var(--na)}
+.crit .ttl{flex:1 1 auto;min-width:0;font:600 14.5px/1.35 var(--f-head);
+  color:var(--ink)}
+.crit .id{flex:0 0 auto;font:400 11px/1 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.crit p{margin:6px 0 0 28px;font:400 14px/1.5 var(--f-read);color:var(--body)}
+.crit p.rsn{color:var(--muted)}
+.crit p.why{color:var(--body);opacity:.9}
+.crit .meas{margin:7px 0 0 28px;display:flex;flex-direction:column;gap:5px}
+.crit .meas div{font:500 12px/1.3 var(--f-num);color:var(--muted);
+  display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+.crit .meas .trk{flex:0 0 46px;height:5px;border-radius:3px;
+  background:var(--line-soft);overflow:hidden}
+.crit .meas .trk i{display:block;height:100%;background:var(--muted)}
+.crit blockquote{margin:9px 0 0 28px;padding:1px 0 1px 11px;
+  border-left:2px solid var(--line);font:400 13.5px/1.45 var(--f-read);
+  color:var(--muted);font-style:italic}
+.intro{font:400 14px/1.5 var(--f-read);color:var(--muted);margin:0 0 8px}
+.intro.mut{font:500 12px/1.4 var(--f-num);color:var(--faint)}
+.intro.em{color:var(--body);margin-bottom:12px}
+.qlist{list-style:none;margin:9px 0 0 28px;padding:0}
+.qlist li{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.qlist li:last-child{border-bottom:0}
+.qs{flex:0 0 auto;font:500 10px/1 var(--f-num);padding:4px 6px;border-radius:5px;
+  margin-top:2px;white-space:nowrap}
+.qs.none{background:var(--none-bg);color:var(--none)}
+.qs.partial{background:var(--part-bg);color:var(--part)}
+.qs.full{background:var(--full-bg);color:var(--full)}
+.qt{min-width:0;font:400 13.5px/1.45 var(--f-read);color:var(--body)}
+.qt em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);
+  margin-top:3px}
+.crit .srcs{margin:8px 0 0 28px;display:flex;gap:4px;flex-wrap:wrap}
+.crit .srcs b{font:500 10px/1 var(--f-num);color:var(--faint);
+  border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+
+.none{font:400 14px/1.5 var(--f-read);color:var(--muted);text-align:center;
+  padding:26px 10px}
+
+/* ── паспорт и границы ── */
+.pp{list-style:none;margin:0;padding:0}
+.pp li{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.pp li:first-child{padding-top:2px}
+.pp li:last-child{border-bottom:0;padding-bottom:2px}
+.pp .hd{display:flex;align-items:baseline;gap:9px}
+.pp .hd b{flex:1 1 auto;min-width:0;font:600 13.5px/1.3 var(--f-head);color:var(--ink)}
+.pp .st{font:500 11px/1 var(--f-num);padding:4px 6px;border-radius:5px;
+  flex:0 0 auto;background:var(--line-soft);color:var(--muted)}
+.pp .st.got{background:var(--full-bg);color:var(--full)}
+.pp .st.part{background:var(--part-bg);color:var(--part)}
+.pp .num{font:400 12px/1.4 var(--f-num);color:var(--faint);margin-top:4px;
+  font-variant-numeric:tabular-nums}
+.pp .num em{font-style:normal;color:var(--muted)}
+
+.lines .ln{padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.lines .ln:last-child{border-bottom:0}
+.lines .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lines .hd b{font:600 13.5px/1.3 var(--f-head);color:var(--ink)}
+.lines .hd span{font:500 12px/1 var(--f-num);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.lines .ds{font:400 13px/1.45 var(--f-read);color:var(--muted);margin-top:3px}
+.lines .trk{height:5px;border-radius:3px;background:var(--line-soft);
+  margin-top:7px;overflow:hidden}
+.lines .trk i{display:block;height:100%;background:var(--ink);opacity:.72}
+
+.kv{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.kv:first-child{padding-top:2px}
+.kv:last-child{border-bottom:0;padding-bottom:2px}
+.kv .k{font:500 11px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint)}
+.kv .v{font:400 15px/1.45 var(--f-read);color:var(--ink);margin-top:5px}
+.kv .q{font:400 13px/1.4 var(--f-read);color:var(--muted);font-style:italic;
+  margin-top:5px;padding-left:10px;border-left:2px solid var(--line)}
+
+.bounds{margin:0;padding-left:19px}
+.bounds li{font:400 13.5px/1.5 var(--f-read);color:var(--muted);margin-bottom:7px}
+.bounds li:last-child{margin-bottom:0}
+.bounds b{color:var(--body);font-weight:600}
+
+/* эталон по тапу */
+.crit .more{margin:9px 0 0 28px}
+.crit .more summary{padding:0;font:500 12px/1 var(--f-num);color:var(--faint);
+  display:flex;align-items:center;gap:5px;text-transform:uppercase;
+  letter-spacing:.06em}
+.crit .more summary:hover{color:var(--muted)}
+.crit .more summary::after{content:"+";font:600 13px/1 var(--f-num)}
+.crit .more[open] summary::after{content:"–"}
+.crit .more .inner{padding:10px 12px;margin-top:8px;border-radius:9px;
+  background:var(--raised);border:1px solid var(--line-soft)}
+.crit .more .lb{font:600 10px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--faint);margin-bottom:4px}
+.crit .more p{margin:0;font:400 13.5px/1.5 var(--f-read);color:var(--body)}
+.crit .more .sep{height:1px;background:var(--line-soft);margin:11px 0}
+
+/* прогревы */
+.warm{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.warm .sm{font:400 14px/1.5 var(--f-read);color:var(--body);margin:0 0 4px}
+.wrow{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.wrow:last-child{border-bottom:0;padding-bottom:1px}
+.wrow .dot{flex:0 0 auto;width:19px;height:19px;border-radius:50%;margin-top:2px;
+  display:grid;place-items:center;font:600 10px/1 var(--f-num)}
+.wrow .dot.on{background:var(--full);color:#fff}
+.wrow .dot.off{box-shadow:inset 0 0 0 1.5px var(--none);color:var(--none)}
+.wrow .tx{min-width:0;flex:1 1 auto}
+.wrow .hd{display:flex;justify-content:space-between;gap:9px;align-items:baseline}
+.wrow .hd b{font:600 14px/1.3 var(--f-head);color:var(--ink)}
+.wrow .hd span{font:500 12px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.wrow .qq{font:400 12.5px/1.4 var(--f-num);color:var(--faint);margin-top:2px}
+.wrow .cover{display:block;font:400 13px/1.45 var(--f-read);color:var(--muted);
+  margin-top:5px}
+.wrow .gap{display:block;font:400 13.5px/1.45 var(--f-read);color:var(--none);
+  margin-top:5px}
+.wrow blockquote{margin:7px 0 0;padding-left:10px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f-read);color:var(--muted);font-style:italic}
+
+/* таблица статистики */
+.tw{overflow-x:auto;margin-inline:-17px;padding-inline:17px}
+table{border-collapse:collapse;width:100%;min-width:330px}
+th,td{text-align:right;padding:7px 5px;font:500 12.5px/1.3 var(--f-num);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:118px;
+  font-family:var(--f-head)}
+thead th{font:600 10px/1.3 var(--f-num);text-transform:uppercase;
+  letter-spacing:.06em;color:var(--faint);border-bottom:1px solid var(--line);
+  padding-bottom:6px}
+tbody tr{border-bottom:1px solid var(--line-soft)}
+tbody tr:last-child{border-bottom:0}
+tbody td{color:var(--muted)}
+tbody td:first-child{color:var(--ink);font-weight:600}
+.kind{font:500 9.5px/1 var(--f-num);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--faint);display:block;margin-top:2px;font-weight:400}
+.note{font:400 12.5px/1.45 var(--f-read);color:var(--faint);margin:11px 0 0}
+
+/* линии */
+.lrow{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.lrow:last-child{border-bottom:0;padding-bottom:1px}
+.lrow .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lrow .hd b{font:600 14px/1.3 var(--f-head);color:var(--ink);min-width:0}
+.lrow .hd span{font:600 12.5px/1 var(--f-num);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.lrow .ds{font:400 13px/1.45 var(--f-read);color:var(--muted);margin-top:3px}
+.lrow .trk{height:5px;border-radius:3px;background:var(--line-soft);
+  margin-top:8px;overflow:hidden}
+.lrow .trk i{display:block;height:100%;background:var(--ink);opacity:.7}
+.lrow .mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px}
+.lrow .mt span{font:500 11.5px/1.3 var(--f-num);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.lrow .mt span.warnlink{color:var(--none)}
+.lrow .mt span em{font-style:normal;color:var(--muted)}
+
+/* ручной анализ */
+.manual{border-style:dashed}
+.manual .k{font:600 10.5px/1 var(--f-num);text-transform:uppercase;
+  letter-spacing:.08em;color:var(--faint)}
+.manual p{margin:8px 0 0;font:400 14px/1.5 var(--f-read);color:var(--body)}
+.manual .mlist{list-style:none;margin:12px 0 0;padding:0}
+.manual .mlist li{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.manual .mlist li:last-child{border-bottom:0;padding-bottom:1px}
+.manual .mlist b{display:block;font:600 14.5px/1.3 var(--f-head);color:var(--ink)}
+.manual .mlist span{display:block;font:400 13.5px/1.45 var(--f-read);
+  color:var(--body);margin-top:4px}
+.manual .mlist em{display:block;font:400 13px/1.45 var(--f-read);
+  color:var(--muted);font-style:normal;margin-top:5px;padding-left:10px;
+  border-left:2px solid var(--line)}
+
+footer{margin-top:34px;padding-top:15px;border-top:1px solid var(--line);
+  font:400 11.5px/1.5 var(--f-num);color:var(--faint)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="acct">
+      <div class="av" id="av"></div>
+      <div style="min-width:0">
+        <h1 id="h"></h1>
+        <div class="sub" id="sub"></div>
+      </div>
+    </div>
+  </header>
+
+  <h2>Как мы поняли блог</h2>
+  <div class="card" id="ctx"></div>
+
+  <h2>Что продаётся</h2>
+  <div id="prods"></div>
+
+  <div id="pane"></div>
+
+  <h2>Линии блога</h2>
+  <div class="card" id="lines"></div>
+
+  <h2>Прогревы</h2>
+  <div id="warm"></div>
+
+  <h2>Что мы видели</h2>
+  <div class="card" id="pp"></div>
+
+  <div class="card manual" id="manual"></div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const D = {"profile":{"u":"egorkuzminxr","name":"Егор Кузьмин | Нейросети","followers":114676,"posts":501},"collected":"2026-10-04","scope":"30 публикаций, 19 актуальных","version":"1.1","blocks":{"1":"ЦА и основные идеи блога","2":"Позиционирование","3":"Шапка профиля","4":"Ссылка / воронка","5":"Актуальные","6":"Кейсы и доверие","7":"Контент","8":"Прогрев","10":"Продажная ясность"},"ctx":{"author":{"value":"Егор Кузьмин — AI-художник и моушн/видеодизайнер, создаёт креативный контент с помощью нейросетей и преподаёт в собственной онлайн-школе XR School","quote":"Создаю креативный контент с помощью ИИ и обучаю этому в @xr_school","basis":"stated"},"niche":{"value":"Нейросети для создания видео и визуального контента (AI-видео, Midjourney, Seedance) и обучение этому","quote":"Нейросети сегодня не просто движутся семимильными шагами, а переписывают правила игры в контент-маркетинге","basis":"stated"},"audience":{"value":"Дизайнеры, моушн-дизайнеры, видеомейкеры и новички, которые хотят освоить нейросети и зарабатывать на AI-контенте","quote":"","basis":"inferred"},"tasks":["Не понимают, как оценивать и продавать свои AI-работы — нет понятной вилки цен","Генерируют «в стол» и не выходят на доход от AI-контента","Не могут добиться нужного результата в генераторах видео — нужны рабочие промпты и разборы обновлений","Ищут собственный визуальный стиль и нишу в AI-видео","Сомневаются, стоит ли вообще начинать осваивать нейросети сейчас"],"lines":[{"n":"Разборы AI-инструментов и промптов","d":"Демонстрация возможностей Seedance, Midjourney, Claude и других нейросетей с обещанием промптов и уроков","p":45},{"n":"Результаты учеников и заработок на ИИ","d":"Кейсы учениц с крупными гонорарами и заказами как доказательство, что на AI-видео можно зарабатывать","p":15},{"n":"Собственные проекты и клиенты","d":"Рассказы о работах для артистов и брендов — Pharaoh, Егор Крид, Дора — и разборы этих проектов","p":10},{"n":"Личный путь и школа","d":"Биография автора, переезд, архитектура и графика, развитие XR School и её признание","p":15},{"n":"Путешествия и личное","d":"Заметки из поездок, виды Китая и бытовые впечатления автора","p":10},{"n":"Дизайн и культура вещей","d":"Истории о дизайн-объектах и гаджетах, разбор того, как устроены сильные визуальные решения","p":5}]},"passport":[{"t":"P","st":"fetched","d":1,"f":1,"why":""},{"t":"C","st":"partial","d":501,"f":30,"why":"объём запуска ограничен 30 публикациями из 501"},{"t":"H","st":"fetched","d":19,"f":19,"why":""},{"t":"S","st":"out_of_scope","d":null,"f":null,"why":"Stories не входят в объём первой версии"},{"t":"M","st":"partial","d":null,"f":445,"why":"актор отдаёт до 15 комментариев на публикацию, общее число неизвестно"},{"t":"R","st":"out_of_scope","d":null,"f":null,"why":"переходы внутри Instagram не выполняются: сообщения, заявки и платежи не отправляются"}],"diag":{"warmups":{"available":true,"intro":"Прогрев — это материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Каждый тип закрывает свой вопрос, и пропущенный тип оставляет сомнение, с которым человек приходит к предложению.","total":20,"scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","types":[{"id":"niche","name":"на нишу","question":"Мне это вообще зачем?","cover":"Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.","count":3,"share":15.0,"dates":["2026-02-18","2026-09-02","2026-09-08"],"gap":"","items":[{"source_id":"C:DdBzzfPBem4","date":"2026-09-08","quote":"В первый год их купили шесть человек — шесть на весь мир. Направление могли закрыть и забыть."},{"source_id":"C:DcyY3UqhOiA","date":"2026-09-02","quote":"В нейросетях нет понятной вилки цен. Одну и ту же работу можно продать и за 5 000, и за 100 000. Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте"},{"source_id":"C:DU514E4AdS4","date":"2026-02-18","quote":"Нейросети сегодня не просто движутся семимильными шагами, а переписывают правила игры в контент-маркетинге. Я вижу это каждый день по огромному спросу от бизнесов во всех нишах."}]},{"id":"expert","name":"на эксперта","question":"Почему именно он?","cover":"Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.","count":7,"share":35.0,"dates":["2025-12-07","2026-02-18","2026-03-13","2026-08-14","2026-09-01","2026-09-02","2026-09-30"],"gap":"","items":[{"source_id":"C:Dd7CHe0zP5w","date":"2026-09-30","quote":"Я сделал своего персонажа-злюку — иногда нейронки прям как будто нарочно нас не понимают и не делают то, что мы от них просим. И придумал под стать персонажу защитный кейс для девайса."},{"source_id":"C:DcyY3UqhOiA","date":"2026-09-02","quote":"моя ученица получила 200 000 рублей за 15 секунд видео"},{"source_id":"C:DcwJAn5tEhO","date":"2026-09-01","quote":"Ролик, сделанный за вечер, привёл меня к проектам с Егором Кридом, Дорой и другими топовыми артистами."}]},{"id":"product","name":"на продукт","question":"Что я получу и как это работает?","cover":"Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.","count":4,"share":20.0,"dates":["2026-08-15","2026-08-19","2026-08-26","2026-09-30"],"gap":"","items":[{"source_id":"C:Dd7CHe0zP5w","date":"2026-09-30","quote":"Внутри живёт твой личный ИИ-агент @muse: с ним можно разговаривать голосом, показывать ему, что происходит вокруг, и давать задачи, не доставая телефон."},{"source_id":"C:Dcgg_rWNr8V","date":"2026-08-26","quote":"закрытый эфир, где разберу, как найти свой уникальный стиль в связке Midjourney + Seedance"},{"source_id":"C:DcOMrluhPgH","date":"2026-08-19","quote":"С источниками света работает особенно круто, и полезно при создании серьезных больших проектов с реальной съемкой."}]},{"id":"objection","name":"на возражения","question":"Дорого, не сработает, нет времени","cover":"Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.","count":3,"share":15.0,"dates":["2026-08-27","2026-09-01","2026-09-29"],"gap":"","items":[{"source_id":"C:Dd4QZN8hOCh","date":"2026-09-29","quote":"Я в шоке, что это работает просто из чата, делается за 5 сек. без плагинов и стоит три копейки."},{"source_id":"C:DcwJAn5tEhO","date":"2026-09-01","quote":"Другая ученица с одного рилса получила заказ на 5000$ за 15 секунд видео. Без съёмки лица, в одиночку"},{"source_id":"C:DcjMVght9AX","date":"2026-08-27","quote":"Так что если вы читаете это и думаете, стоит ли начинать — стоит!"}]}],"covered":4,"empty_names":[],"idle":7,"summary":"Все четыре типа прогрева встречаются в разобранных 20 материалах. Ещё 7 материалов ни одного из вопросов не закрывают."},"lines":{"available":true,"total":20,"unassigned":0,"period":"с 7 декабря 2025 по 30 сентября 2026","sample":30,"scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","rows":[{"name":"Разборы AI-инструментов и промптов","description":"Демонстрация возможностей Seedance, Midjourney, Claude и других нейросетей с обещанием промптов и уроков","count":9,"share":45.0,"lead_magnet":8,"lead_magnet_share":88.9,"cta":9,"cta_share":100.0,"linked":4,"warmups":["на возражения","на продукт"],"first":"2026-08-15","last":"2026-09-29","er":{"min":0.13,"max":0.48,"med":0.24,"avg":0.28,"n":9},"likes":{"avg":203,"med":174,"n":9},"comments":{"avg":115,"med":98,"n":9},"views":{"avg":15386,"med":13223,"n":9}},{"name":"Путешествия и личное","description":"Заметки из поездок, виды Китая и бытовые впечатления автора","count":3,"share":15.0,"lead_magnet":0,"lead_magnet_share":0.0,"cta":0,"cta_share":0.0,"linked":0,"warmups":[],"first":"2026-08-22","last":"2026-08-30","er":{"min":0.95,"max":1.42,"med":1.02,"avg":1.13,"n":3},"likes":{"avg":1266,"med":1157,"n":3},"comments":{"avg":33,"med":24,"n":3},"views":{"avg":49474,"med":55064,"n":3}},{"name":"Личный путь и школа","description":"Биография автора, переезд, архитектура и графика, развитие XR School и её признание","count":3,"share":15.0,"lead_magnet":0,"lead_magnet_share":0.0,"cta":0,"cta_share":0.0,"linked":1,"warmups":["на эксперта","на нишу"],"first":"2025-12-07","last":"2026-03-13","er":{"min":0.34,"max":0.89,"med":0.57,"avg":0.6,"n":3},"likes":{"avg":616,"med":552,"n":3},"comments":{"avg":73,"med":91,"n":3},"views":null},{"name":"Дизайн и культура вещей","description":"Истории о дизайн-объектах и гаджетах, разбор того, как устроены сильные визуальные решения","count":2,"share":10.0,"lead_magnet":0,"lead_magnet_share":0.0,"cta":1,"cta_share":50.0,"linked":0,"warmups":["на эксперта","на нишу","на продукт"],"first":"2026-09-08","last":"2026-09-30","er":{"min":2.85,"max":4.55,"med":3.7,"avg":3.7,"n":2},"likes":{"avg":4175,"med":4175,"n":2},"comments":{"avg":69,"med":69,"n":2},"views":{"avg":203838,"med":203838,"n":2}},{"name":"Результаты учеников и заработок на ИИ","description":"Кейсы учениц с крупными гонорарами и заказами как доказательство, что на AI-видео можно зарабатывать","count":2,"share":10.0,"lead_magnet":2,"lead_magnet_share":100.0,"cta":2,"cta_share":100.0,"linked":2,"warmups":["на эксперта","на нишу","на возражения"],"first":"2026-09-01","last":"2026-09-02","er":{"min":0.29,"max":0.58,"med":0.43,"avg":0.43,"n":2},"likes":{"avg":392,"med":392,"n":2},"comments":{"avg":106,"med":106,"n":2},"views":{"avg":26875,"med":26875,"n":2}},{"name":"Собственные проекты и клиенты","description":"Рассказы о работах для артистов и брендов — Pharaoh, Егор Крид, Дора — и разборы этих проектов","count":1,"share":5.0,"lead_magnet":1,"lead_magnet_share":100.0,"cta":1,"cta_share":100.0,"linked":0,"warmups":["на эксперта"],"first":"2026-08-14","last":"2026-08-14","er":{"min":2.55,"max":2.55,"med":2.55,"avg":2.55,"n":1},"likes":{"avg":2677,"med":2677,"n":1},"comments":{"avg":251,"med":251,"n":1},"views":{"avg":49534,"med":49534,"n":1}}],"summary":"20 материалов распределились по 6 линиям. Призыв к действию есть в 65.0% материалов, лид-магнит — в 55.0%.","intro":"Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.","note":"Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к предложению: часть тем держит внимание, а не продаёт."}},"manual":[{"n":"Длина воронки","w":"Сколько шагов отделяет читателя от оплаты: профиль → ссылка → страница → форма → оплата.","y":"Каждый лишний шаг теряет часть людей. Воронка из пяти шагов и из двух дают разную выручку при одном и том же трафике."},{"n":"Проходимость маршрута","w":"Где путь обрывается: нерабочая ссылка, пустая страница, форма, которая требует того, чего у покупателя нет.","y":"Тупик на середине обнуляет всю работу до него, и в статистике это не видно — человек просто не доходит."},{"n":"Соответствие страницы обещанию","w":"Обещали пробную неделю — открывается пробная неделя, а не общий каталог или страница с другим предложением.","y":"Расхождение обещания и страницы человек читает как обман и назад уже не возвращается."},{"n":"Следующий шаг после перехода","w":"Есть ли на странице одно понятное действие и способ его выполнить: кнопка, форма, инструкция.","y":"Человек пришёл готовым. Не увидев, что делать, он уходит в состояние «потом», которое не наступает."},{"n":"Stories и прогревы в Stories","w":"Какие типы прогрева идут в Stories, как устроены серии и где теряется внимание между кадрами.","y":"Stories живут 24 часа: в моменте их не проверить, нужен доступ к архиву и статистике показов."}],"offers":[{"id":"xr_school_test_drive","name":"Пробная неделя в XR School","benefit":"Познакомиться с обучением созданию контента нейросетями в школе автора","action":"Перейти по ссылке в шапке egorxr.ru/test_drive и оформить пробную неделю","price":"","format":"Онлайн-школа, пробный период (неделя)","kind":"Онлайн-обучение (пробный доступ)","note":"","tot":{"full_count":13,"partial_count":2,"failed_count":3,"unknown_count":3,"not_applicable_count":4,"evaluated_count":18,"earned_points":28,"available_points":36,"score_percent":77.8,"fully_met_percent":72.2,"coverage_percent":85.7,"diagnosis":"По проверенным пунктам: полностью выполнено 13 из 18, частично — 2, не выполнено — 3. Ещё 3 пункта проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 4."},"bt":{"1":{"e":6,"a":6,"n":3},"2":{"e":4,"a":4,"n":2},"3":{"e":2,"a":2,"n":1},"4":{"e":2,"a":2,"n":1},"5":{"e":3,"a":4,"n":2},"6":{"e":8,"a":8,"n":4},"7":{"e":2,"a":2,"n":1},"8":{"e":1,"a":2,"n":1},"10":{"e":0,"a":6,"n":3}},"crit":[{"id":"1.1","b":1,"t":"Понятно, кому предназначено предложение","s":"passed","sc":2,"o":"Адресат определён через задачу или ситуацию, а не только через категорию: 3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","w":"","r":"","src":["P","C","H"],"ideal":"Названа не только категория («дизайнерам»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","val":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"1.2","b":1,"t":"Обозначены потребности аудитории, с которыми работает блог","s":"passed","sc":2,"o":"Названа конкретная задача аудитории: Научиться продавать работы в нейросетях дороже / понять ценообразование; Перестать генерить в стол и выйти на доход 200 000 ₽ в месяц; Получать видео в Seedance 2.5 с первого раза с помощью промпта","w":"","r":"","src":["P","C","H","M"],"ideal":"Проблема названа словами самой аудитории: «одну работу продают и за 5 000, и за 100 000, непонятно почему». Не «помогаю расти», а что именно болит.","val":"Узнавание проблемы. Покупатель платит за выход из своей ситуации; если ситуация не названа, цена сравнивается не с болью, а с другими расходами.","q":"В нейросетях нет понятной вилки цен. Одну и ту же работу можно продать и за 5 000, и за 100 000. Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Конкретных потребностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"1.3","b":1,"t":"Основные смыслы изложены понятным языком","s":"passed","sc":2,"o":"Суть и существенные части понятны без догадок о ключевых терминах. Уровень подготовки аудитории не установлен, поэтому профессиональная лексика недостатком не считалась.","w":"","r":"","src":["P","C","H"],"ideal":"Суть ясна с первого прочтения тому, кто только входит в тему. Термин допустим, если рядом расшифровка или он очевиден из контекста.","val":"Скорость понимания. Непонятный термин на первом экране не гуглят — уходят, и потеря выглядит как «плохой трафик».","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"2.1","b":2,"t":"Названы конкретные особенности эксперта, бренда или предложения","s":"passed","sc":2,"o":"Названа конкретная особенность: Обучение созданию креативного контента с помощью ИИ в собственной школе; Формат пробной недели в школе; Опыт в теме нейросетей больше 3 лет, с DALL·E","w":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","r":"","src":["P","C","H"],"ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","val":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно вас.","q":"Создаю креативный контент с помощью ИИ и обучаю этому в @xr_school","m":[{"n":"Раскрытых особенностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"2.2","b":2,"t":"Объяснено, какую пользу покупателю дают эти особенности","s":"passed","sc":2,"o":"Объяснено, как особенность помогает покупателю: Разбор подачи себя и выбора клиента вместо ориентации на хронометраж → Продавать ту же работу дороже, выйти на 200 000 ₽ в месяц","w":"","r":"","src":["P","C","H"],"ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","val":"Перевод вашего языка в язык покупателя. Особенность без последствия для него — факт о вас, а не причина купить.","q":"Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Особенностей с объяснённой пользой","a":1,"b":6,"p":16.7,"u":0}]},{"id":"3.1","b":3,"t":"На первом экране понятно, кто представлен и что предлагает","s":"passed","sc":2,"o":"По шапке определяются оба элемента: кто представлен и что предлагается.","w":"","r":"","src":["P"],"ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","val":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","q":"Егор Кузьмин | Нейросети"},{"id":"3.2","b":3,"t":"Объяснена польза подписки","s":"not_applicable","sc":null,"o":"Шапка работает на продажу, а не на подписку.","w":"","r":"В шапке нет ни приглашения подписаться, ни обещания регулярного контента, поэтому пользу подписки обещать не за что.","src":["P"],"ideal":"В описании сказано, что подписчик будет получать: «разборы ИИ-видео каждую неделю». Обещание, а не призыв.","val":"Превращение случайного визита в подписку. «Подписывайтесь» — просьба; названная польза — сделка, которую читатель может принять."},{"id":"4.1","b":4,"t":"Назначение ссылки соответствует странице перехода","s":"not_applicable","sc":null,"o":"Назначение заявлено названием: «Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ».","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Рядом со ссылкой сказано, куда она ведёт и что там будет, и страница это выполняет: обещали пробную неделю — открывается пробная неделя, а не общий каталог.","val":"Сохранность доверия на переходе. Расхождение обещания и страницы человек читает как обман и назад уже не возвращается.","manual":true},{"id":"4.2","b":4,"t":"После перехода обозначен следующий шаг","s":"not_applicable","sc":null,"o":"","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["R"],"ideal":"На странице перехода есть одно понятное действие и способ его выполнить: кнопка, форма, инструкция. Не только описание.","val":"Чтобы интерес не угас. Человек пришёл готовым, и если не видит, что делать, уходит в состоянии «потом» — а «потом» не наступает.","manual":true},{"id":"4.3","b":4,"t":"При нескольких ссылках понятны их назначения и приоритет","s":"passed","sc":2,"o":"Назначения всех ссылок различимы по названиям, основная выделена.","w":"","r":"","src":["P"],"ideal":"У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","val":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","q":"«Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ»","m":[{"n":"Ссылок с различимым назначением","a":2,"b":2,"p":100.0,"u":0}]},{"id":"4.4","b":4,"t":"Выбранный путь можно пройти без тупиков","s":"not_applicable","sc":null,"o":"Маршрут начинается с 2 ссылок в профиле.","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Маршрут от шапки до заявки проходится без сломанных ссылок, пустых страниц и шагов, требующих того, чего у покупателя нет.","val":"Сохранность уже купленного трафика. Тупик на середине обнуляет всю работу до него, и в статистике это не видно — человек просто не доходит.","manual":true},{"id":"5.1","b":5,"t":"Доступна информация об авторе или компании","s":"passed","sc":2,"o":"Есть содержательное представление: Егор Кузьмин — создаёт ИИ-контент, преподаёт в XR School, опыт с 2023 года, кейсы с артистами, архитектурное и графическое прошлое","w":"","r":"","src":["H","P","C"],"ideal":"Содержательное представление: кто вы, чем занимаетесь, какое отношение имеете к продукту. Имени и логотипа недостаточно.","val":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","q":"Занимался ручной графикой: мои рисунки выставлялись в Казани на разных выставках. Я сделал проект реставрации Макарьевской церкви"},{"id":"5.2","b":5,"t":"Объяснены порядок работы или способ использования продукта","s":"partial","sc":1,"o":"Описана часть этапов (Написать кодовое слово в директ, Получить приглашение на эфир / урок / промпт, Перейти по ссылке на пробную неделю XR School)","w":"Не объяснён переход: Что входит в пробную неделю XR School и как проходит само обучение после регистрации по ссылке","r":"","src":["H","C","P"],"ideal":"Описаны этапы: что произойдёт после обращения, в каком порядке, что потребуется от покупателя. Без пропусков вроде «что после оплаты».","val":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","q":"Пиши слово ВИЛКА и я пришлю тебе приглашение 👇"},{"id":"6.1","b":6,"t":"Представлены материалы, подкрепляющие опыт или заявления о продукте","s":"passed","sc":2,"o":"Найдены материалы, подкрепляющие опыт (7): кейс, свидетельство опыта, пример работы","w":"","r":"","src":["P","C","H"],"ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («120 проектов»). Одного достаточно.","val":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","q":"Люди продают 1 минуту сгенерированного видео за 3750 рублей, а моя ученица получила 200 000 рублей за 15 секунд видео"},{"id":"6.2","b":6,"t":"В результатных кейсах описана исходная задача","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","val":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанной исходной задачей","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.3","b":6,"t":"В результатных кейсах описаны выполненные действия","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","val":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанными действиями","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.4","b":6,"t":"В результатных кейсах конкретизирован итог","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («выручка выросла на 20% за три месяца к прошлому году») либо наблюдаемое изменение.","val":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с конкретизированным итогом","a":1,"b":1,"p":100.0,"u":0}]},{"id":"7.1","b":7,"t":"В контенте прослеживается связь с предложением и задачами покупателей","s":"passed","sc":2,"o":"Связь с предложением прослеживается в 7 материалах 7 разных дат.","w":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","r":"","src":["C"],"ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","val":"Чтобы лента готовила к покупке. Контент, не связанный с предложением, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","m":[{"n":"Связанных материалов из разобранных","a":7,"b":20,"p":35.0,"u":0},{"n":"Функция «объяснение продукта»","a":5,"b":7,"p":71.4,"u":0},{"n":"Функция «задача аудитории»","a":3,"b":7,"p":42.9,"u":0},{"n":"Функция «демонстрация»","a":1,"b":7,"p":14.3,"u":0}]},{"id":"7.2","b":7,"t":"Покрытие предполагаемых вопросов покупателя","s":"insufficient_data","sc":null,"o":"По разобранным материалам: ни один из 7 заданных вопросов не раскрыт даже частично. Ещё 2 вопросов о цене или составе учтены в блоке 10.","w":"","r":"Отсутствие не подтверждено: Stories — не входит в объём анализа. Сведения могли быть размещены в этих источниках.","src":["P","C","H","S","M"],"ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","val":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","checks":[{"text":"Это сделано с использованием Blender?","status":"не раскрыт","cls":"none","missing":""},{"text":"Голос в ролике клонирован в ElevenLabs?","status":"не раскрыт","cls":"none","missing":""},{"text":"Что за голос на закадровом тексте?","status":"не раскрыт","cls":"none","missing":""},{"text":"Какой шрифт использован в субтитрах?","status":"не раскрыт","cls":"none","missing":""},{"text":"Можно ли посмотреть запись вебинара от 03.09?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как посмотреть вебинар от 03.09, если не было связи?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как в Китае с интернетом, нормально ли работает Telegram с VPN?","status":"не раскрыт","cls":"none","missing":""}],"m":[{"n":"Вопросов с полным ответом","a":0,"b":7,"p":0.0,"u":0}]},{"id":"8.1","b":8,"t":"Предложение встроено в понятный контекст серии","s":"partial","sc":1,"o":"Связь прослеживается в 4 из 5 серий.","w":"Не раскрыто: Не сказано, какую задачу аудитории решает эфир и что на нём будет: только дата и кодовое слово.","r":"","src":["C","S","H"],"ideal":"Перед предложением идёт серия материалов, связанных одной задачей: сначала проблема, потом подход, потом предложение как её решение. Связь видна, а не домыслена.","val":"Готовность купить в момент предложения. Без контекста предложение приходит к человеку, который ещё не признал проблему, и читается как навязывание.","q":"Три поста 14–15 августа с одинаковым приглашением на один и тот же эфир 15 августа в 17:00 по проверке новых функций Seedance 2.5 — общее предложение и прямо названная дата кампании.","m":[{"n":"Серий со связью задачи и предложения","a":4,"b":5,"p":80.0,"u":0}]},{"id":"8.2","b":8,"t":"Предусмотрен способ получить обратную связь","s":"insufficient_data","sc":null,"o":"","w":"","r":"В разобранных сериях не видно, что автор ждёт ответа от аудитории, поэтому оценивать механику ответа не на чем.","src":["C","S","H"],"ideal":"Внутри серии есть механика ответа: вопрос, опрос, приглашение написать. Не только вещание.","val":"Понимание, с чем аудитория не согласна. Без обратной связи возражения остаются невысказанными и проявляются как молчание на продающем посте."},{"id":"10.1","b":10,"t":"Объяснена ожидаемая польза продукта","s":"failed","sc":0,"o":"Ожидаемая польза продукта в доступных материалах не описана.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Названо конкретное изменение: что человек сможет делать после, чего перестанет. Не «станет лучше».","val":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю»."},{"id":"10.2","b":10,"t":"Раскрыто содержание покупки","s":"insufficient_data","sc":null,"o":"","w":"","r":"Перечень сведений о составе для этого типа продукта не сформирован — оценивать заполненность нечему.","src":["P","C","H"],"ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки. Состав, а не обещание результата.","val":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене."},{"id":"10.3","b":10,"t":"Указана цена или способ узнать стоимость","s":"failed","sc":0,"o":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","val":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными."},{"id":"10.4","b":10,"t":"Понятно, как купить, записаться или обратиться","s":"failed","sc":0,"o":"Ни целевого действия по продукту, ни канала обращения в доступных материалах не найдено.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","val":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение."}]},{"id":"live_200k","name":"Большой эфир «Как выйти на 200 000 ₽ в месяц в AI»","benefit":"Понять, как перестать генерить в стол и начать зарабатывать на AI-контенте","action":"Написать кодовое слово в директ, чтобы получить приглашение на эфир","price":"","format":"Прямой эфир по дате, приглашение высылается в директ","kind":"Бесплатный онлайн-эфир (вебинар)","note":"","tot":{"full_count":13,"partial_count":2,"failed_count":3,"unknown_count":3,"not_applicable_count":4,"evaluated_count":18,"earned_points":28,"available_points":36,"score_percent":77.8,"fully_met_percent":72.2,"coverage_percent":85.7,"diagnosis":"По проверенным пунктам: полностью выполнено 13 из 18, частично — 2, не выполнено — 3. Ещё 3 пункта проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 4."},"bt":{"1":{"e":6,"a":6,"n":3},"2":{"e":4,"a":4,"n":2},"3":{"e":2,"a":2,"n":1},"4":{"e":2,"a":2,"n":1},"5":{"e":3,"a":4,"n":2},"6":{"e":8,"a":8,"n":4},"7":{"e":2,"a":2,"n":1},"8":{"e":1,"a":2,"n":1},"10":{"e":0,"a":6,"n":3}},"crit":[{"id":"1.1","b":1,"t":"Понятно, кому предназначено предложение","s":"passed","sc":2,"o":"Адресат определён через задачу или ситуацию, а не только через категорию: 3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","w":"","r":"","src":["P","C","H"],"ideal":"Названа не только категория («дизайнерам»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","val":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"1.2","b":1,"t":"Обозначены потребности аудитории, с которыми работает блог","s":"passed","sc":2,"o":"Названа конкретная задача аудитории: Научиться продавать работы в нейросетях дороже / понять ценообразование; Перестать генерить в стол и выйти на доход 200 000 ₽ в месяц; Получать видео в Seedance 2.5 с первого раза с помощью промпта","w":"","r":"","src":["P","C","H","M"],"ideal":"Проблема названа словами самой аудитории: «одну работу продают и за 5 000, и за 100 000, непонятно почему». Не «помогаю расти», а что именно болит.","val":"Узнавание проблемы. Покупатель платит за выход из своей ситуации; если ситуация не названа, цена сравнивается не с болью, а с другими расходами.","q":"В нейросетях нет понятной вилки цен. Одну и ту же работу можно продать и за 5 000, и за 100 000. Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Конкретных потребностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"1.3","b":1,"t":"Основные смыслы изложены понятным языком","s":"passed","sc":2,"o":"Суть и существенные части понятны без догадок о ключевых терминах. Уровень подготовки аудитории не установлен, поэтому профессиональная лексика недостатком не считалась.","w":"","r":"","src":["P","C","H"],"ideal":"Суть ясна с первого прочтения тому, кто только входит в тему. Термин допустим, если рядом расшифровка или он очевиден из контекста.","val":"Скорость понимания. Непонятный термин на первом экране не гуглят — уходят, и потеря выглядит как «плохой трафик».","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"2.1","b":2,"t":"Названы конкретные особенности эксперта, бренда или предложения","s":"passed","sc":2,"o":"Названа конкретная особенность: Обучение созданию креативного контента с помощью ИИ в собственной школе; Формат пробной недели в школе; Опыт в теме нейросетей больше 3 лет, с DALL·E","w":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","r":"","src":["P","C","H"],"ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","val":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно вас.","q":"Создаю креативный контент с помощью ИИ и обучаю этому в @xr_school","m":[{"n":"Раскрытых особенностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"2.2","b":2,"t":"Объяснено, какую пользу покупателю дают эти особенности","s":"passed","sc":2,"o":"Объяснено, как особенность помогает покупателю: Разбор подачи себя и выбора клиента вместо ориентации на хронометраж → Продавать ту же работу дороже, выйти на 200 000 ₽ в месяц","w":"","r":"","src":["P","C","H"],"ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","val":"Перевод вашего языка в язык покупателя. Особенность без последствия для него — факт о вас, а не причина купить.","q":"Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Особенностей с объяснённой пользой","a":1,"b":6,"p":16.7,"u":0}]},{"id":"3.1","b":3,"t":"На первом экране понятно, кто представлен и что предлагает","s":"passed","sc":2,"o":"По шапке определяются оба элемента: кто представлен и что предлагается.","w":"","r":"","src":["P"],"ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","val":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","q":"Егор Кузьмин | Нейросети"},{"id":"3.2","b":3,"t":"Объяснена польза подписки","s":"not_applicable","sc":null,"o":"Шапка работает на продажу, а не на подписку.","w":"","r":"В шапке нет ни приглашения подписаться, ни обещания регулярного контента, поэтому пользу подписки обещать не за что.","src":["P"],"ideal":"В описании сказано, что подписчик будет получать: «разборы ИИ-видео каждую неделю». Обещание, а не призыв.","val":"Превращение случайного визита в подписку. «Подписывайтесь» — просьба; названная польза — сделка, которую читатель может принять."},{"id":"4.1","b":4,"t":"Назначение ссылки соответствует странице перехода","s":"not_applicable","sc":null,"o":"Назначение заявлено названием: «Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ».","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Рядом со ссылкой сказано, куда она ведёт и что там будет, и страница это выполняет: обещали пробную неделю — открывается пробная неделя, а не общий каталог.","val":"Сохранность доверия на переходе. Расхождение обещания и страницы человек читает как обман и назад уже не возвращается.","manual":true},{"id":"4.2","b":4,"t":"После перехода обозначен следующий шаг","s":"not_applicable","sc":null,"o":"","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["R"],"ideal":"На странице перехода есть одно понятное действие и способ его выполнить: кнопка, форма, инструкция. Не только описание.","val":"Чтобы интерес не угас. Человек пришёл готовым, и если не видит, что делать, уходит в состоянии «потом» — а «потом» не наступает.","manual":true},{"id":"4.3","b":4,"t":"При нескольких ссылках понятны их назначения и приоритет","s":"passed","sc":2,"o":"Назначения всех ссылок различимы по названиям, основная выделена.","w":"","r":"","src":["P"],"ideal":"У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","val":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","q":"«Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ»","m":[{"n":"Ссылок с различимым назначением","a":2,"b":2,"p":100.0,"u":0}]},{"id":"4.4","b":4,"t":"Выбранный путь можно пройти без тупиков","s":"not_applicable","sc":null,"o":"Маршрут начинается с 2 ссылок в профиле.","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Маршрут от шапки до заявки проходится без сломанных ссылок, пустых страниц и шагов, требующих того, чего у покупателя нет.","val":"Сохранность уже купленного трафика. Тупик на середине обнуляет всю работу до него, и в статистике это не видно — человек просто не доходит.","manual":true},{"id":"5.1","b":5,"t":"Доступна информация об авторе или компании","s":"passed","sc":2,"o":"Есть содержательное представление: Егор Кузьмин — создаёт ИИ-контент, преподаёт в XR School, опыт с 2023 года, кейсы с артистами, архитектурное и графическое прошлое","w":"","r":"","src":["H","P","C"],"ideal":"Содержательное представление: кто вы, чем занимаетесь, какое отношение имеете к продукту. Имени и логотипа недостаточно.","val":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","q":"Занимался ручной графикой: мои рисунки выставлялись в Казани на разных выставках. Я сделал проект реставрации Макарьевской церкви"},{"id":"5.2","b":5,"t":"Объяснены порядок работы или способ использования продукта","s":"partial","sc":1,"o":"Описана часть этапов (Написать кодовое слово в директ, Получить приглашение на эфир / урок / промпт, Перейти по ссылке на пробную неделю XR School)","w":"Не объяснён переход: Что входит в пробную неделю XR School и как проходит само обучение после регистрации по ссылке","r":"","src":["H","C","P"],"ideal":"Описаны этапы: что произойдёт после обращения, в каком порядке, что потребуется от покупателя. Без пропусков вроде «что после оплаты».","val":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","q":"Пиши слово ВИЛКА и я пришлю тебе приглашение 👇"},{"id":"6.1","b":6,"t":"Представлены материалы, подкрепляющие опыт или заявления о продукте","s":"passed","sc":2,"o":"Найдены материалы, подкрепляющие опыт (7): кейс, свидетельство опыта, пример работы","w":"","r":"","src":["P","C","H"],"ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («120 проектов»). Одного достаточно.","val":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","q":"Люди продают 1 минуту сгенерированного видео за 3750 рублей, а моя ученица получила 200 000 рублей за 15 секунд видео"},{"id":"6.2","b":6,"t":"В результатных кейсах описана исходная задача","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","val":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанной исходной задачей","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.3","b":6,"t":"В результатных кейсах описаны выполненные действия","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","val":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанными действиями","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.4","b":6,"t":"В результатных кейсах конкретизирован итог","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («выручка выросла на 20% за три месяца к прошлому году») либо наблюдаемое изменение.","val":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с конкретизированным итогом","a":1,"b":1,"p":100.0,"u":0}]},{"id":"7.1","b":7,"t":"В контенте прослеживается связь с предложением и задачами покупателей","s":"passed","sc":2,"o":"Связь с предложением прослеживается в 7 материалах 7 разных дат.","w":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","r":"","src":["C"],"ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","val":"Чтобы лента готовила к покупке. Контент, не связанный с предложением, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","m":[{"n":"Связанных материалов из разобранных","a":7,"b":20,"p":35.0,"u":0},{"n":"Функция «объяснение продукта»","a":5,"b":7,"p":71.4,"u":0},{"n":"Функция «задача аудитории»","a":3,"b":7,"p":42.9,"u":0},{"n":"Функция «демонстрация»","a":1,"b":7,"p":14.3,"u":0}]},{"id":"7.2","b":7,"t":"Покрытие предполагаемых вопросов покупателя","s":"insufficient_data","sc":null,"o":"По разобранным материалам: ни один из 7 заданных вопросов не раскрыт даже частично. Ещё 2 вопросов о цене или составе учтены в блоке 10.","w":"","r":"Отсутствие не подтверждено: Stories — не входит в объём анализа. Сведения могли быть размещены в этих источниках.","src":["P","C","H","S","M"],"ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","val":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","checks":[{"text":"Это сделано с использованием Blender?","status":"не раскрыт","cls":"none","missing":""},{"text":"Голос в ролике клонирован в ElevenLabs?","status":"не раскрыт","cls":"none","missing":""},{"text":"Что за голос на закадровом тексте?","status":"не раскрыт","cls":"none","missing":""},{"text":"Какой шрифт использован в субтитрах?","status":"не раскрыт","cls":"none","missing":""},{"text":"Можно ли посмотреть запись вебинара от 03.09?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как посмотреть вебинар от 03.09, если не было связи?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как в Китае с интернетом, нормально ли работает Telegram с VPN?","status":"не раскрыт","cls":"none","missing":""}],"m":[{"n":"Вопросов с полным ответом","a":0,"b":7,"p":0.0,"u":0}]},{"id":"8.1","b":8,"t":"Предложение встроено в понятный контекст серии","s":"partial","sc":1,"o":"Связь прослеживается в 4 из 5 серий.","w":"Не раскрыто: Не сказано, какую задачу аудитории решает эфир и что на нём будет: только дата и кодовое слово.","r":"","src":["C","S","H"],"ideal":"Перед предложением идёт серия материалов, связанных одной задачей: сначала проблема, потом подход, потом предложение как её решение. Связь видна, а не домыслена.","val":"Готовность купить в момент предложения. Без контекста предложение приходит к человеку, который ещё не признал проблему, и читается как навязывание.","q":"Три поста 14–15 августа с одинаковым приглашением на один и тот же эфир 15 августа в 17:00 по проверке новых функций Seedance 2.5 — общее предложение и прямо названная дата кампании.","m":[{"n":"Серий со связью задачи и предложения","a":4,"b":5,"p":80.0,"u":0}]},{"id":"8.2","b":8,"t":"Предусмотрен способ получить обратную связь","s":"insufficient_data","sc":null,"o":"","w":"","r":"В разобранных сериях не видно, что автор ждёт ответа от аудитории, поэтому оценивать механику ответа не на чем.","src":["C","S","H"],"ideal":"Внутри серии есть механика ответа: вопрос, опрос, приглашение написать. Не только вещание.","val":"Понимание, с чем аудитория не согласна. Без обратной связи возражения остаются невысказанными и проявляются как молчание на продающем посте."},{"id":"10.1","b":10,"t":"Объяснена ожидаемая польза продукта","s":"failed","sc":0,"o":"Ожидаемая польза продукта в доступных материалах не описана.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Названо конкретное изменение: что человек сможет делать после, чего перестанет. Не «станет лучше».","val":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю»."},{"id":"10.2","b":10,"t":"Раскрыто содержание покупки","s":"insufficient_data","sc":null,"o":"","w":"","r":"Перечень сведений о составе для этого типа продукта не сформирован — оценивать заполненность нечему.","src":["P","C","H"],"ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки. Состав, а не обещание результата.","val":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене."},{"id":"10.3","b":10,"t":"Указана цена или способ узнать стоимость","s":"failed","sc":0,"o":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","val":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными."},{"id":"10.4","b":10,"t":"Понятно, как купить, записаться или обратиться","s":"failed","sc":0,"o":"Ни целевого действия по продукту, ни канала обращения в доступных материалах не найдено.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","val":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение."}]},{"id":"closed_live_style","name":"Закрытый эфир по связке Midjourney + Seedance","benefit":"Разобраться, как найти свой уникальный визуальный стиль в связке Midjourney + Seedance","action":"Написать кодовое слово в директ для получения приглашения","price":"","format":"Закрытый прямой эфир, доступ по приглашению из директа","kind":"Закрытый онлайн-эфир","note":"","tot":{"full_count":13,"partial_count":2,"failed_count":3,"unknown_count":3,"not_applicable_count":4,"evaluated_count":18,"earned_points":28,"available_points":36,"score_percent":77.8,"fully_met_percent":72.2,"coverage_percent":85.7,"diagnosis":"По проверенным пунктам: полностью выполнено 13 из 18, частично — 2, не выполнено — 3. Ещё 3 пункта проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 4."},"bt":{"1":{"e":6,"a":6,"n":3},"2":{"e":4,"a":4,"n":2},"3":{"e":2,"a":2,"n":1},"4":{"e":2,"a":2,"n":1},"5":{"e":3,"a":4,"n":2},"6":{"e":8,"a":8,"n":4},"7":{"e":2,"a":2,"n":1},"8":{"e":1,"a":2,"n":1},"10":{"e":0,"a":6,"n":3}},"crit":[{"id":"1.1","b":1,"t":"Понятно, кому предназначено предложение","s":"passed","sc":2,"o":"Адресат определён через задачу или ситуацию, а не только через категорию: 3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","w":"","r":"","src":["P","C","H"],"ideal":"Названа не только категория («дизайнерам»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","val":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"1.2","b":1,"t":"Обозначены потребности аудитории, с которыми работает блог","s":"passed","sc":2,"o":"Названа конкретная задача аудитории: Научиться продавать работы в нейросетях дороже / понять ценообразование; Перестать генерить в стол и выйти на доход 200 000 ₽ в месяц; Получать видео в Seedance 2.5 с первого раза с помощью промпта","w":"","r":"","src":["P","C","H","M"],"ideal":"Проблема названа словами самой аудитории: «одну работу продают и за 5 000, и за 100 000, непонятно почему». Не «помогаю расти», а что именно болит.","val":"Узнавание проблемы. Покупатель платит за выход из своей ситуации; если ситуация не названа, цена сравнивается не с болью, а с другими расходами.","q":"В нейросетях нет понятной вилки цен. Одну и ту же работу можно продать и за 5 000, и за 100 000. Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Конкретных потребностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"1.3","b":1,"t":"Основные смыслы изложены понятным языком","s":"passed","sc":2,"o":"Суть и существенные части понятны без догадок о ключевых терминах. Уровень подготовки аудитории не установлен, поэтому профессиональная лексика недостатком не считалась.","w":"","r":"","src":["P","C","H"],"ideal":"Суть ясна с первого прочтения тому, кто только входит в тему. Термин допустим, если рядом расшифровка или он очевиден из контекста.","val":"Скорость понимания. Непонятный термин на первом экране не гуглят — уходят, и потеря выглядит как «плохой трафик».","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"2.1","b":2,"t":"Названы конкретные особенности эксперта, бренда или предложения","s":"passed","sc":2,"o":"Названа конкретная особенность: Обучение созданию креативного контента с помощью ИИ в собственной школе; Формат пробной недели в школе; Опыт в теме нейросетей больше 3 лет, с DALL·E","w":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","r":"","src":["P","C","H"],"ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","val":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно вас.","q":"Создаю креативный контент с помощью ИИ и обучаю этому в @xr_school","m":[{"n":"Раскрытых особенностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"2.2","b":2,"t":"Объяснено, какую пользу покупателю дают эти особенности","s":"passed","sc":2,"o":"Объяснено, как особенность помогает покупателю: Разбор подачи себя и выбора клиента вместо ориентации на хронометраж → Продавать ту же работу дороже, выйти на 200 000 ₽ в месяц","w":"","r":"","src":["P","C","H"],"ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","val":"Перевод вашего языка в язык покупателя. Особенность без последствия для него — факт о вас, а не причина купить.","q":"Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Особенностей с объяснённой пользой","a":1,"b":6,"p":16.7,"u":0}]},{"id":"3.1","b":3,"t":"На первом экране понятно, кто представлен и что предлагает","s":"passed","sc":2,"o":"По шапке определяются оба элемента: кто представлен и что предлагается.","w":"","r":"","src":["P"],"ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","val":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","q":"Егор Кузьмин | Нейросети"},{"id":"3.2","b":3,"t":"Объяснена польза подписки","s":"not_applicable","sc":null,"o":"Шапка работает на продажу, а не на подписку.","w":"","r":"В шапке нет ни приглашения подписаться, ни обещания регулярного контента, поэтому пользу подписки обещать не за что.","src":["P"],"ideal":"В описании сказано, что подписчик будет получать: «разборы ИИ-видео каждую неделю». Обещание, а не призыв.","val":"Превращение случайного визита в подписку. «Подписывайтесь» — просьба; названная польза — сделка, которую читатель может принять."},{"id":"4.1","b":4,"t":"Назначение ссылки соответствует странице перехода","s":"not_applicable","sc":null,"o":"Назначение заявлено названием: «Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ».","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Рядом со ссылкой сказано, куда она ведёт и что там будет, и страница это выполняет: обещали пробную неделю — открывается пробная неделя, а не общий каталог.","val":"Сохранность доверия на переходе. Расхождение обещания и страницы человек читает как обман и назад уже не возвращается.","manual":true},{"id":"4.2","b":4,"t":"После перехода обозначен следующий шаг","s":"not_applicable","sc":null,"o":"","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["R"],"ideal":"На странице перехода есть одно понятное действие и способ его выполнить: кнопка, форма, инструкция. Не только описание.","val":"Чтобы интерес не угас. Человек пришёл готовым, и если не видит, что делать, уходит в состоянии «потом» — а «потом» не наступает.","manual":true},{"id":"4.3","b":4,"t":"При нескольких ссылках понятны их назначения и приоритет","s":"passed","sc":2,"o":"Назначения всех ссылок различимы по названиям, основная выделена.","w":"","r":"","src":["P"],"ideal":"У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","val":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","q":"«Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ»","m":[{"n":"Ссылок с различимым назначением","a":2,"b":2,"p":100.0,"u":0}]},{"id":"4.4","b":4,"t":"Выбранный путь можно пройти без тупиков","s":"not_applicable","sc":null,"o":"Маршрут начинается с 2 ссылок в профиле.","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Маршрут от шапки до заявки проходится без сломанных ссылок, пустых страниц и шагов, требующих того, чего у покупателя нет.","val":"Сохранность уже купленного трафика. Тупик на середине обнуляет всю работу до него, и в статистике это не видно — человек просто не доходит.","manual":true},{"id":"5.1","b":5,"t":"Доступна информация об авторе или компании","s":"passed","sc":2,"o":"Есть содержательное представление: Егор Кузьмин — создаёт ИИ-контент, преподаёт в XR School, опыт с 2023 года, кейсы с артистами, архитектурное и графическое прошлое","w":"","r":"","src":["H","P","C"],"ideal":"Содержательное представление: кто вы, чем занимаетесь, какое отношение имеете к продукту. Имени и логотипа недостаточно.","val":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","q":"Занимался ручной графикой: мои рисунки выставлялись в Казани на разных выставках. Я сделал проект реставрации Макарьевской церкви"},{"id":"5.2","b":5,"t":"Объяснены порядок работы или способ использования продукта","s":"partial","sc":1,"o":"Описана часть этапов (Написать кодовое слово в директ, Получить приглашение на эфир / урок / промпт, Перейти по ссылке на пробную неделю XR School)","w":"Не объяснён переход: Что входит в пробную неделю XR School и как проходит само обучение после регистрации по ссылке","r":"","src":["H","C","P"],"ideal":"Описаны этапы: что произойдёт после обращения, в каком порядке, что потребуется от покупателя. Без пропусков вроде «что после оплаты».","val":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","q":"Пиши слово ВИЛКА и я пришлю тебе приглашение 👇"},{"id":"6.1","b":6,"t":"Представлены материалы, подкрепляющие опыт или заявления о продукте","s":"passed","sc":2,"o":"Найдены материалы, подкрепляющие опыт (7): кейс, свидетельство опыта, пример работы","w":"","r":"","src":["P","C","H"],"ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («120 проектов»). Одного достаточно.","val":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","q":"Люди продают 1 минуту сгенерированного видео за 3750 рублей, а моя ученица получила 200 000 рублей за 15 секунд видео"},{"id":"6.2","b":6,"t":"В результатных кейсах описана исходная задача","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","val":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанной исходной задачей","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.3","b":6,"t":"В результатных кейсах описаны выполненные действия","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","val":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанными действиями","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.4","b":6,"t":"В результатных кейсах конкретизирован итог","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («выручка выросла на 20% за три месяца к прошлому году») либо наблюдаемое изменение.","val":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с конкретизированным итогом","a":1,"b":1,"p":100.0,"u":0}]},{"id":"7.1","b":7,"t":"В контенте прослеживается связь с предложением и задачами покупателей","s":"passed","sc":2,"o":"Связь с предложением прослеживается в 7 материалах 7 разных дат.","w":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","r":"","src":["C"],"ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","val":"Чтобы лента готовила к покупке. Контент, не связанный с предложением, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","m":[{"n":"Связанных материалов из разобранных","a":7,"b":20,"p":35.0,"u":0},{"n":"Функция «объяснение продукта»","a":5,"b":7,"p":71.4,"u":0},{"n":"Функция «задача аудитории»","a":3,"b":7,"p":42.9,"u":0},{"n":"Функция «демонстрация»","a":1,"b":7,"p":14.3,"u":0}]},{"id":"7.2","b":7,"t":"Покрытие предполагаемых вопросов покупателя","s":"insufficient_data","sc":null,"o":"По разобранным материалам: ни один из 7 заданных вопросов не раскрыт даже частично. Ещё 2 вопросов о цене или составе учтены в блоке 10.","w":"","r":"Отсутствие не подтверждено: Stories — не входит в объём анализа. Сведения могли быть размещены в этих источниках.","src":["P","C","H","S","M"],"ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","val":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","checks":[{"text":"Это сделано с использованием Blender?","status":"не раскрыт","cls":"none","missing":""},{"text":"Голос в ролике клонирован в ElevenLabs?","status":"не раскрыт","cls":"none","missing":""},{"text":"Что за голос на закадровом тексте?","status":"не раскрыт","cls":"none","missing":""},{"text":"Какой шрифт использован в субтитрах?","status":"не раскрыт","cls":"none","missing":""},{"text":"Можно ли посмотреть запись вебинара от 03.09?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как посмотреть вебинар от 03.09, если не было связи?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как в Китае с интернетом, нормально ли работает Telegram с VPN?","status":"не раскрыт","cls":"none","missing":""}],"m":[{"n":"Вопросов с полным ответом","a":0,"b":7,"p":0.0,"u":0}]},{"id":"8.1","b":8,"t":"Предложение встроено в понятный контекст серии","s":"partial","sc":1,"o":"Связь прослеживается в 4 из 5 серий.","w":"Не раскрыто: Не сказано, какую задачу аудитории решает эфир и что на нём будет: только дата и кодовое слово.","r":"","src":["C","S","H"],"ideal":"Перед предложением идёт серия материалов, связанных одной задачей: сначала проблема, потом подход, потом предложение как её решение. Связь видна, а не домыслена.","val":"Готовность купить в момент предложения. Без контекста предложение приходит к человеку, который ещё не признал проблему, и читается как навязывание.","q":"Три поста 14–15 августа с одинаковым приглашением на один и тот же эфир 15 августа в 17:00 по проверке новых функций Seedance 2.5 — общее предложение и прямо названная дата кампании.","m":[{"n":"Серий со связью задачи и предложения","a":4,"b":5,"p":80.0,"u":0}]},{"id":"8.2","b":8,"t":"Предусмотрен способ получить обратную связь","s":"insufficient_data","sc":null,"o":"","w":"","r":"В разобранных сериях не видно, что автор ждёт ответа от аудитории, поэтому оценивать механику ответа не на чем.","src":["C","S","H"],"ideal":"Внутри серии есть механика ответа: вопрос, опрос, приглашение написать. Не только вещание.","val":"Понимание, с чем аудитория не согласна. Без обратной связи возражения остаются невысказанными и проявляются как молчание на продающем посте."},{"id":"10.1","b":10,"t":"Объяснена ожидаемая польза продукта","s":"failed","sc":0,"o":"Ожидаемая польза продукта в доступных материалах не описана.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Названо конкретное изменение: что человек сможет делать после, чего перестанет. Не «станет лучше».","val":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю»."},{"id":"10.2","b":10,"t":"Раскрыто содержание покупки","s":"insufficient_data","sc":null,"o":"","w":"","r":"Перечень сведений о составе для этого типа продукта не сформирован — оценивать заполненность нечему.","src":["P","C","H"],"ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки. Состав, а не обещание результата.","val":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене."},{"id":"10.3","b":10,"t":"Указана цена или способ узнать стоимость","s":"failed","sc":0,"o":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","val":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными."},{"id":"10.4","b":10,"t":"Понятно, как купить, записаться или обратиться","s":"failed","sc":0,"o":"Ни целевого действия по продукту, ни канала обращения в доступных материалах не найдено.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","val":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение."}]},{"id":"materials_dm","name":"Промпты, уроки и разборы по Seedance 2.5 в директ","benefit":"Получить рабочий промпт и уроки: разбор Seedance 2.5, ТВ-реклама, совмещение нейросетей с реальной съёмкой, разбор проекта для Pharaoh","action":"Написать кодовое слово в директ","price":"","format":"Урок/файл/ссылка, присылаются в личные сообщения","kind":"Бесплатные материалы (лид-магниты)","note":"","tot":{"full_count":13,"partial_count":2,"failed_count":3,"unknown_count":3,"not_applicable_count":4,"evaluated_count":18,"earned_points":28,"available_points":36,"score_percent":77.8,"fully_met_percent":72.2,"coverage_percent":85.7,"diagnosis":"По проверенным пунктам: полностью выполнено 13 из 18, частично — 2, не выполнено — 3. Ещё 3 пункта проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 4."},"bt":{"1":{"e":6,"a":6,"n":3},"2":{"e":4,"a":4,"n":2},"3":{"e":2,"a":2,"n":1},"4":{"e":2,"a":2,"n":1},"5":{"e":3,"a":4,"n":2},"6":{"e":8,"a":8,"n":4},"7":{"e":2,"a":2,"n":1},"8":{"e":1,"a":2,"n":1},"10":{"e":0,"a":6,"n":3}},"crit":[{"id":"1.1","b":1,"t":"Понятно, кому предназначено предложение","s":"passed","sc":2,"o":"Адресат определён через задачу или ситуацию, а не только через категорию: 3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","w":"","r":"","src":["P","C","H"],"ideal":"Названа не только категория («дизайнерам»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","val":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"1.2","b":1,"t":"Обозначены потребности аудитории, с которыми работает блог","s":"passed","sc":2,"o":"Названа конкретная задача аудитории: Научиться продавать работы в нейросетях дороже / понять ценообразование; Перестать генерить в стол и выйти на доход 200 000 ₽ в месяц; Получать видео в Seedance 2.5 с первого раза с помощью промпта","w":"","r":"","src":["P","C","H","M"],"ideal":"Проблема названа словами самой аудитории: «одну работу продают и за 5 000, и за 100 000, непонятно почему». Не «помогаю расти», а что именно болит.","val":"Узнавание проблемы. Покупатель платит за выход из своей ситуации; если ситуация не названа, цена сравнивается не с болью, а с другими расходами.","q":"В нейросетях нет понятной вилки цен. Одну и ту же работу можно продать и за 5 000, и за 100 000. Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Конкретных потребностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"1.3","b":1,"t":"Основные смыслы изложены понятным языком","s":"passed","sc":2,"o":"Суть и существенные части понятны без догадок о ключевых терминах. Уровень подготовки аудитории не установлен, поэтому профессиональная лексика недостатком не считалась.","w":"","r":"","src":["P","C","H"],"ideal":"Суть ясна с первого прочтения тому, кто только входит в тему. Термин допустим, если рядом расшифровка или он очевиден из контекста.","val":"Скорость понимания. Непонятный термин на первом экране не гуглят — уходят, и потеря выглядит как «плохой трафик».","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году"},{"id":"2.1","b":2,"t":"Названы конкретные особенности эксперта, бренда или предложения","s":"passed","sc":2,"o":"Названа конкретная особенность: Обучение созданию креативного контента с помощью ИИ в собственной школе; Формат пробной недели в школе; Опыт в теме нейросетей больше 3 лет, с DALL·E","w":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","r":"","src":["P","C","H"],"ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","val":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно вас.","q":"Создаю креативный контент с помощью ИИ и обучаю этому в @xr_school","m":[{"n":"Раскрытых особенностей из названных","a":6,"b":7,"p":85.7,"u":0}]},{"id":"2.2","b":2,"t":"Объяснено, какую пользу покупателю дают эти особенности","s":"passed","sc":2,"o":"Объяснено, как особенность помогает покупателю: Разбор подачи себя и выбора клиента вместо ориентации на хронометраж → Продавать ту же работу дороже, выйти на 200 000 ₽ в месяц","w":"","r":"","src":["P","C","H"],"ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","val":"Перевод вашего языка в язык покупателя. Особенность без последствия для него — факт о вас, а не причина купить.","q":"Всё решает не хронометраж, а то, кто ваш клиент и как вы себя подаёте","m":[{"n":"Особенностей с объяснённой пользой","a":1,"b":6,"p":16.7,"u":0}]},{"id":"3.1","b":3,"t":"На первом экране понятно, кто представлен и что предлагает","s":"passed","sc":2,"o":"По шапке определяются оба элемента: кто представлен и что предлагается.","w":"","r":"","src":["P"],"ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","val":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","q":"Егор Кузьмин | Нейросети"},{"id":"3.2","b":3,"t":"Объяснена польза подписки","s":"not_applicable","sc":null,"o":"Шапка работает на продажу, а не на подписку.","w":"","r":"В шапке нет ни приглашения подписаться, ни обещания регулярного контента, поэтому пользу подписки обещать не за что.","src":["P"],"ideal":"В описании сказано, что подписчик будет получать: «разборы ИИ-видео каждую неделю». Обещание, а не призыв.","val":"Превращение случайного визита в подписку. «Подписывайтесь» — просьба; названная польза — сделка, которую читатель может принять."},{"id":"4.1","b":4,"t":"Назначение ссылки соответствует странице перехода","s":"not_applicable","sc":null,"o":"Назначение заявлено названием: «Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ».","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Рядом со ссылкой сказано, куда она ведёт и что там будет, и страница это выполняет: обещали пробную неделю — открывается пробная неделя, а не общий каталог.","val":"Сохранность доверия на переходе. Расхождение обещания и страницы человек читает как обман и назад уже не возвращается.","manual":true},{"id":"4.2","b":4,"t":"После перехода обозначен следующий шаг","s":"not_applicable","sc":null,"o":"","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["R"],"ideal":"На странице перехода есть одно понятное действие и способ его выполнить: кнопка, форма, инструкция. Не только описание.","val":"Чтобы интерес не угас. Человек пришёл готовым, и если не видит, что делать, уходит в состоянии «потом» — а «потом» не наступает.","manual":true},{"id":"4.3","b":4,"t":"При нескольких ссылках понятны их назначения и приоритет","s":"passed","sc":2,"o":"Назначения всех ссылок различимы по названиям, основная выделена.","w":"","r":"","src":["P"],"ideal":"У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","val":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","q":"«Тест-драйв XR SCHOOL»; «МОЙ TELEGRAM КАНАЛ»","m":[{"n":"Ссылок с различимым назначением","a":2,"b":2,"p":100.0,"u":0}]},{"id":"4.4","b":4,"t":"Выбранный путь можно пройти без тупиков","s":"not_applicable","sc":null,"o":"Маршрут начинается с 2 ссылок в профиле.","w":"","r":"Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.","src":["P","R"],"ideal":"Маршрут от шапки до заявки проходится без сломанных ссылок, пустых страниц и шагов, требующих того, чего у покупателя нет.","val":"Сохранность уже купленного трафика. Тупик на середине обнуляет всю работу до него, и в статистике это не видно — человек просто не доходит.","manual":true},{"id":"5.1","b":5,"t":"Доступна информация об авторе или компании","s":"passed","sc":2,"o":"Есть содержательное представление: Егор Кузьмин — создаёт ИИ-контент, преподаёт в XR School, опыт с 2023 года, кейсы с артистами, архитектурное и графическое прошлое","w":"","r":"","src":["H","P","C"],"ideal":"Содержательное представление: кто вы, чем занимаетесь, какое отношение имеете к продукту. Имени и логотипа недостаточно.","val":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","q":"Занимался ручной графикой: мои рисунки выставлялись в Казани на разных выставках. Я сделал проект реставрации Макарьевской церкви"},{"id":"5.2","b":5,"t":"Объяснены порядок работы или способ использования продукта","s":"partial","sc":1,"o":"Описана часть этапов (Написать кодовое слово в директ, Получить приглашение на эфир / урок / промпт, Перейти по ссылке на пробную неделю XR School)","w":"Не объяснён переход: Что входит в пробную неделю XR School и как проходит само обучение после регистрации по ссылке","r":"","src":["H","C","P"],"ideal":"Описаны этапы: что произойдёт после обращения, в каком порядке, что потребуется от покупателя. Без пропусков вроде «что после оплаты».","val":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","q":"Пиши слово ВИЛКА и я пришлю тебе приглашение 👇"},{"id":"6.1","b":6,"t":"Представлены материалы, подкрепляющие опыт или заявления о продукте","s":"passed","sc":2,"o":"Найдены материалы, подкрепляющие опыт (7): кейс, свидетельство опыта, пример работы","w":"","r":"","src":["P","C","H"],"ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («120 проектов»). Одного достаточно.","val":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","q":"Люди продают 1 минуту сгенерированного видео за 3750 рублей, а моя ученица получила 200 000 рублей за 15 секунд видео"},{"id":"6.2","b":6,"t":"В результатных кейсах описана исходная задача","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","val":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанной исходной задачей","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.3","b":6,"t":"В результатных кейсах описаны выполненные действия","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","val":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с описанными действиями","a":1,"b":1,"p":100.0,"u":0}]},{"id":"6.4","b":6,"t":"В результатных кейсах конкретизирован итог","s":"passed","sc":2,"o":"Признак описан во всех разобранных кейсах: 1 из 1. Один кейс — вывода о систематичности нет.","w":"","r":"","src":["C","H"],"ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («выручка выросла на 20% за три месяца к прошлому году») либо наблюдаемое изменение.","val":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","q":"короткие AI-ролики > > которые органически набрали сотни тысяч просмотров на нулевом аккаунте и привлекли внимание к мероприятию без затрат на съёмку и классический продакшн","m":[{"n":"Кейсы с конкретизированным итогом","a":1,"b":1,"p":100.0,"u":0}]},{"id":"7.1","b":7,"t":"В контенте прослеживается связь с предложением и задачами покупателей","s":"passed","sc":2,"o":"Связь с предложением прослеживается в 7 материалах 7 разных дат.","w":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","r":"","src":["C"],"ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","val":"Чтобы лента готовила к покупке. Контент, не связанный с предложением, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","q":"3 сентября проведу большой эфир: как перестать генерить в стол и выйти на 200 000 ₽ в месяц в AI в 2026 году","m":[{"n":"Связанных материалов из разобранных","a":7,"b":20,"p":35.0,"u":0},{"n":"Функция «объяснение продукта»","a":5,"b":7,"p":71.4,"u":0},{"n":"Функция «задача аудитории»","a":3,"b":7,"p":42.9,"u":0},{"n":"Функция «демонстрация»","a":1,"b":7,"p":14.3,"u":0}]},{"id":"7.2","b":7,"t":"Покрытие предполагаемых вопросов покупателя","s":"insufficient_data","sc":null,"o":"По разобранным материалам: ни один из 7 заданных вопросов не раскрыт даже частично. Ещё 2 вопросов о цене или составе учтены в блоке 10.","w":"","r":"Отсутствие не подтверждено: Stories — не входит в объём анализа. Сведения могли быть размещены в этих источниках.","src":["P","C","H","S","M"],"ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","val":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","checks":[{"text":"Это сделано с использованием Blender?","status":"не раскрыт","cls":"none","missing":""},{"text":"Голос в ролике клонирован в ElevenLabs?","status":"не раскрыт","cls":"none","missing":""},{"text":"Что за голос на закадровом тексте?","status":"не раскрыт","cls":"none","missing":""},{"text":"Какой шрифт использован в субтитрах?","status":"не раскрыт","cls":"none","missing":""},{"text":"Можно ли посмотреть запись вебинара от 03.09?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как посмотреть вебинар от 03.09, если не было связи?","status":"не раскрыт","cls":"none","missing":""},{"text":"Как в Китае с интернетом, нормально ли работает Telegram с VPN?","status":"не раскрыт","cls":"none","missing":""}],"m":[{"n":"Вопросов с полным ответом","a":0,"b":7,"p":0.0,"u":0}]},{"id":"8.1","b":8,"t":"Предложение встроено в понятный контекст серии","s":"partial","sc":1,"o":"Связь прослеживается в 4 из 5 серий.","w":"Не раскрыто: Не сказано, какую задачу аудитории решает эфир и что на нём будет: только дата и кодовое слово.","r":"","src":["C","S","H"],"ideal":"Перед предложением идёт серия материалов, связанных одной задачей: сначала проблема, потом подход, потом предложение как её решение. Связь видна, а не домыслена.","val":"Готовность купить в момент предложения. Без контекста предложение приходит к человеку, который ещё не признал проблему, и читается как навязывание.","q":"Три поста 14–15 августа с одинаковым приглашением на один и тот же эфир 15 августа в 17:00 по проверке новых функций Seedance 2.5 — общее предложение и прямо названная дата кампании.","m":[{"n":"Серий со связью задачи и предложения","a":4,"b":5,"p":80.0,"u":0}]},{"id":"8.2","b":8,"t":"Предусмотрен способ получить обратную связь","s":"insufficient_data","sc":null,"o":"","w":"","r":"В разобранных сериях не видно, что автор ждёт ответа от аудитории, поэтому оценивать механику ответа не на чем.","src":["C","S","H"],"ideal":"Внутри серии есть механика ответа: вопрос, опрос, приглашение написать. Не только вещание.","val":"Понимание, с чем аудитория не согласна. Без обратной связи возражения остаются невысказанными и проявляются как молчание на продающем посте."},{"id":"10.1","b":10,"t":"Объяснена ожидаемая польза продукта","s":"failed","sc":0,"o":"Ожидаемая польза продукта в доступных материалах не описана.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Названо конкретное изменение: что человек сможет делать после, чего перестанет. Не «станет лучше».","val":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю»."},{"id":"10.2","b":10,"t":"Раскрыто содержание покупки","s":"insufficient_data","sc":null,"o":"","w":"","r":"Перечень сведений о составе для этого типа продукта не сформирован — оценивать заполненность нечему.","src":["P","C","H"],"ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки. Состав, а не обещание результата.","val":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене."},{"id":"10.3","b":10,"t":"Указана цена или способ узнать стоимость","s":"failed","sc":0,"o":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","val":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными."},{"id":"10.4","b":10,"t":"Понятно, как купить, записаться или обратиться","s":"failed","sc":0,"o":"Ни целевого действия по продукту, ни канала обращения в доступных материалах не найдено.","w":"","r":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 501.","src":["P","C","H"],"ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","val":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение."}]}]};
+
+const ST = {
+  passed:{ru:"выполнено",mk:"2"}, partial:{ru:"частично",mk:"1"},
+  failed:{ru:"не выполнено",mk:"0"}, insufficient_data:{ru:"не проверено",mk:"?"},
+  not_applicable:{ru:"неприменимо",mk:"–"}
+};
+const AV = {fetched:["получено","got"],partial:["получено частично","part"],
+  confirmed_absent:["подтверждённо отсутствует",""],unavailable:["недоступно",""],
+  unrecognized:["не распознано",""],out_of_scope:["вне объёма проверки",""]};
+const SRC = {P:"шапка профиля",C:"публикации",H:"актуальные",S:"Stories",
+  M:"комментарии",R:"переходы в Instagram"};
+/* Приоритет разбора: шапка — первый экран, без неё не работает ничего дальше;
+   продажная ясность — последний шаг покупателя. */
+const PRIO = {3:0,10:1,1:2,2:3,6:4,5:5,7:6,8:7,4:8};
+
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = v => v==null ? "Не рассчитано"
+  : (Math.round(v*10)/10).toString().replace(".",",")+"%";
+const er = v => v==null ? "—" : (Math.round(v*100)/100).toString().replace(".",",")+"%";
+const plural = (n,a,b,c) => n%10===1&&n%100!==11 ? a
+  : (n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14) ? b : c);
+const nfmt = n => n==null ? "неизвестно" : n.toLocaleString("ru-RU");
+
+let filter = "all";
+
+function scoreCard(o){
+  const t = o.tot, N = 25;
+  const seg = (n,c) => n ? `<i class="${c}" style="flex:${n} 0 0"></i>` : "";
+  const leg = [["f","выполнено",t.full_count],["p","частично",t.partial_count],
+    ["n","не выполнено",t.failed_count],["u","не проверено",t.unknown_count],
+    ["a","неприменимо",t.not_applicable_count]]
+    .filter(x=>x[2]>0)
+    .map(([c,ru,n])=>`<span><b class="bar-${c}" style="background:${
+      c==="f"?"var(--full)":c==="p"?"var(--part)":c==="n"?"var(--none)":
+      c==="u"?"var(--unchecked)":"var(--na)"};${
+      c==="u"?"opacity:.55":c==="a"?"opacity:.45":""}"></b>${ru} ${n}</span>`).join("");
+  return `<div class="score">
+    <div class="pct">${esc(pct(t.score_percent))}<small>${t.earned_points} из ${t.available_points}</small></div>
+    <div class="cap">доступных баллов по проверенным пунктам</div>
+    <div class="bar">${seg(t.full_count,"f")}${seg(t.partial_count,"p")}${seg(t.failed_count,"n")}${seg(t.unknown_count,"u")}${seg(t.not_applicable_count,"a")}</div>
+    <div class="legend">${leg}</div>
+    <div class="two">
+      <div><div class="v">${esc(pct(t.fully_met_percent))}</div>
+        <div class="l">полностью выполнено<br>${t.full_count} из ${t.evaluated_count}</div></div>
+      <div><div class="v">${esc(pct(t.coverage_percent))}</div>
+        <div class="l">покрытие проверки<br>${t.evaluated_count} из ${t.evaluated_count+t.unknown_count} ${plural(t.evaluated_count+t.unknown_count,"пункта","пунктов","пунктов")}</div></div>
+    </div>
+    <div class="diag">${esc(t.diagnosis)}</div>
+  </div>`;
+}
+
+/* Пункты вне автоматического разбора в списке проверок не показываются:
+   клиенту незачем читать строки о том, чего разбор не делает. Они собраны
+   в предложение дополнительного разбора внизу. */
+const shown = o => (o.crit||[]).filter(c=>!c.manual);
+
+function matrix(o){
+  const by = {};
+  shown(o).forEach(c=>{(by[c.b]=by[c.b]||[]).push(c);});
+  const rows = Object.keys(D.blocks).map(Number).sort((a,b)=>a-b).map(b=>{
+    const cs = (by[b]||[]).sort((x,y)=>x.id.localeCompare(y.id,"ru",{numeric:true}));
+    return `<div class="mrow"><span class="nm">${b}. ${esc(D.blocks[b])}</span>
+      <span class="cells">${cs.map(c=>`<button class="cell ${c.s}" data-go="${esc(c.id)}"
+        title="${esc(c.id)} · ${ST[c.s].ru}" aria-label="${esc(c.id)} ${esc(c.t)}: ${ST[c.s].ru}"
+        >${ST[c.s].mk}</button>`).join("")}</span></div>`;
+  }).join("");
+  return `<h2>Все ${shown(o).length} проверок</h2><div class="matrix">${rows}</div>`;
+}
+
+function critHTML(c){
+  const meas = (c.m||[]).map(m=>{
+    const w = m.b ? Math.round(m.a/m.b*100) : 0;
+    return `<div><span class="trk"><i style="width:${w}%"></i></span>
+      <span>${esc(m.n)}: ${m.a} из ${m.b}${m.u?`, недоступно ${m.u}`:""}</span></div>`;
+  }).join("");
+  return `<div class="crit" data-id="${esc(c.id)}" data-st="${c.s}">
+    <div class="top"><span class="mk ${c.s}">${ST[c.s].mk}</span>
+      <span class="ttl">${esc(c.t)}</span><span class="id">${esc(c.id)}</span></div>
+    ${c.o?`<p>${esc(c.o)}</p>`:""}
+    ${c.r?`<p class="rsn">${esc(c.r)}</p>`:""}
+    ${c.w?`<p class="why">${esc(c.w)}</p>`:""}
+    ${meas?`<div class="meas">${meas}</div>`:""}
+    ${(c.checks&&c.checks.length)?`<ul class="qlist">${c.checks.map(q=>
+      `<li><span class="qs ${q.cls}">${esc(q.status)}</span>
+        <span class="qt">${esc(q.text)}${
+          q.missing?`<em>не хватает: ${esc(q.missing)}</em>`:""}</span></li>`).join("")}</ul>`:""}
+    ${c.q?`<blockquote>${esc(c.q)}</blockquote>`:""}
+    ${(c.ideal||c.val)?`<details class="more"><summary>Как должно быть</summary>
+      <div class="inner">
+        ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+        ${(c.ideal&&c.val)?`<div class="sep"></div>`:""}
+        ${c.val?`<div class="lb">За что отвечает</div><p>${esc(c.val)}</p>`:""}
+      </div></details>`:""}
+    <div class="srcs">${(c.src||[]).map(s=>`<b>${esc(SRC[s]||s)}</b>`).join("")}</div>
+  </div>`;
+}
+
+function blocks(o, oi){
+  const by = {};
+  shown(o).forEach(c=>{(by[c.b]=by[c.b]||[]).push(c);});
+  const out = Object.keys(D.blocks).map(Number).sort((a,b)=>a-b).map(b=>{
+    const cs = (by[b]||[]).sort((x,y)=>x.id.localeCompare(y.id,"ru",{numeric:true}));
+    if(!cs.length) return "";
+    // Итог блока пересчитывается по показанным пунктам: в блоке 4 из четырёх
+    // критериев автоматически разбирается один, и чужие нули там ни при чём.
+    const bt = cs.reduce((a,c)=>({e:a.e+(c.sc||0),
+      a:a.a+(c.sc!=null?2:0), n:a.n+(c.sc!=null?1:0)}),{e:0,a:0,n:0});
+    const issues = cs.some(c=>c.s==="failed"||c.s==="partial");
+    return `<details class="blk" data-b="${b}"${issues?" open":""}>
+      <summary><span class="n">${b}</span><span class="t">${esc(D.blocks[b])}</span>
+        <span class="sc">${bt.n?`${bt.e}/${bt.a}`:"—"}</span>
+        <svg class="cv" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="body">${cs.map(critHTML).join("")}</div></details>`;
+  }).join("");
+  return `<h2>Результаты по блокам</h2>
+    <div class="chips" role="group" aria-label="Фильтр проверок">
+      <button data-f="all" aria-pressed="true">Все ${shown(o).length}</button>
+      <button data-f="gap" aria-pressed="false">Требует внимания</button>
+      <button data-f="unk" aria-pressed="false">Не проверено</button>
+    </div>
+    <div class="bl" data-oi="${oi}">${out}<div class="none" hidden></div></div>`;
+}
+
+function applyFilter(){
+  const keep = s => filter==="all" ? true
+    : filter==="gap" ? (s==="failed"||s==="partial")
+    : (s==="insufficient_data"||s==="not_applicable");
+  let shown = 0;
+  document.querySelectorAll(".bl details.blk").forEach(d=>{
+    let n = 0;
+    d.querySelectorAll(".crit").forEach(c=>{
+      const ok = keep(c.dataset.st);
+      c.hidden = !ok; if(ok) n++;
+    });
+    d.hidden = n===0; shown += n;
+    if(filter!=="all" && n) d.open = true;
+  });
+  document.querySelectorAll(".bl").forEach(wrap=>{
+    const e = wrap.querySelector(".none");
+    const vis = wrap.querySelectorAll("details.blk:not([hidden])").length;
+    if(e){
+      e.hidden = vis>0;
+      e.textContent = filter==="gap"
+        ? "Ни одной проверки с пробелом — всё проверенное выполнено."
+        : "Непроверенных пунктов нет.";
+    }
+  });
+}
+
+function renderChecks(){
+  // Каждое предложение проверяется своим набором пунктов, поэтому разделы
+  // идут подряд, а не прячутся за переключателем: что продаётся — отдельным
+  // блоком выше.
+  document.getElementById("pane").innerHTML = D.offers.map((o,i)=>
+    (D.offers.length>1 ? `<h2>Проверка · ${esc(o.name)}</h2>`
+                       : "<h2>Проверка по чек-листу</h2>")
+    + scoreCard(o) + matrix(o) + blocks(o,i)).join("");
+  applyFilter();
+}
+
+function renderStatic(){
+  const p = D.profile;
+  document.getElementById("av").textContent = (p.u||"?")[0].toUpperCase();
+  document.getElementById("h").textContent = "@"+p.u;
+  document.getElementById("sub").textContent =
+    [p.name, nfmt(p.followers)+" подписчиков", nfmt(p.posts)+" публикаций"]
+      .filter(Boolean).join(" · ");
+
+  document.getElementById("prods").innerHTML = D.offers.map(o=>{
+    const rows = [["Что это", o.kind], ["Формат", o.format],
+                  ["Польза", o.benefit], ["Цена", o.price],
+                  ["Как купить", o.action]]
+      .filter(([,v]) => v && String(v).trim())
+      .map(([k,v]) => `<div class="kv"><b>${k}</b><span>${esc(v)}</span></div>`).join("");
+    return `<div class="offer"><h3>${esc(o.name)}</h3>
+      ${o.note?`<p class="note">${esc(o.note)}</p>`:""}${rows}</div>`;
+  }).join("");
+
+  const c = D.ctx;
+  document.getElementById("ctx").innerHTML =
+    [["Кто это",c.author],["Ниша",c.niche],["Кому адресован",c.audience]]
+      .filter(([,f])=>f && f.value)
+      .map(([k,f])=>`<div class="kv"><div class="k">${k}</div>
+        <div class="v">${esc(f.value)}</div>
+        ${f.quote?`<div class="q">${esc(f.quote)}</div>`:""}</div>`).join("")
+    + (c.tasks && c.tasks.length ? `<div class="kv"><div class="k">Задачи аудитории</div>
+        <div class="v">${c.tasks.map(esc).join("<br>")}</div></div>` : "");
+
+  document.getElementById("lines").innerHTML = (c.lines||[])
+    .slice().sort((a,b)=>b.p-a.p).map(s=>{
+      const w = Math.max(0,Math.min(100,s.p));
+      return `<div class="ln"><div class="hd"><b>${esc(s.n)}</b><span>${w}%</span></div>
+        <div class="ds">${esc(s.d)}</div>
+        <div class="trk"><i style="width:${w}%"></i></div></div>`;
+    }).join("");
+
+  document.getElementById("pp").innerHTML = `<ul class="pp">${
+    D.passport.map(s=>{
+      const [ru,cls] = AV[s.st] || [s.st,""];
+      return `<li><div class="hd"><b>${esc(SRC[s.t]||s.t)}</b>
+        <span class="st ${cls}">${esc(ru)}</span></div>
+        <div class="num">найдено <em>${nfmt(s.d)}</em> · получено <em>${nfmt(s.f)}</em>${
+          s.why?` — ${esc(s.why)}`:""}</div></li>`;
+    }).join("")}</ul>`;
+
+  const warm = D.diag && D.diag.warmups;
+  const wEl = document.getElementById("warm");
+  if(!warm || !warm.available){
+    wEl.innerHTML = `<div class="card"><p class="note" style="margin:0">${
+      esc((warm&&warm.reason)||"Разметка прогревов не выполнялась.")}</p></div>`;
+  } else {
+    wEl.innerHTML = `<div class="warm">
+        ${warm.intro?`<p class="sm" style="color:var(--muted)">${esc(warm.intro)}</p>`:""}
+        <p class="sm">${esc(warm.summary)}</p></div>
+      <div class="warm">${warm.types.map(t=>`<div class="wrow">
+        <span class="dot ${t.count?"on":"off"}">${t.count?t.count:"0"}</span>
+        <span class="tx">
+          <span class="hd"><b>Прогрев ${esc(t.name)}</b>${
+            t.count?`<span>${t.share}% материалов</span>`:""}</span>
+          <span class="qq">${esc(t.question)}</span>
+          ${t.cover?`<span class="cover">${esc(t.cover)}</span>`:""}
+          ${t.gap?`<span class="gap">${esc(t.gap)}</span>`:""}
+          ${(t.items&&t.items[0]&&t.items[0].quote)
+            ?`<blockquote>${esc(t.items[0].quote)}</blockquote>`:""}
+        </span></div>`).join("")}</div>`;
+  }
+
+  const ln = D.diag && D.diag.lines;
+  const lEl = document.getElementById("lines");
+  if(!ln || !ln.available){
+    lEl.innerHTML = `<p class="note" style="margin:0">${
+      esc((ln&&ln.reason)||"Привязка материалов к линиям не выполнялась.")}</p>`;
+  } else {
+    const top = Math.max(...ln.rows.map(r=>r.share), 1);
+    const head = `${ln.intro?`<p class="intro">${esc(ln.intro)}</p>`:""}
+      <p class="intro mut">Разобрано ${ln.total} ${
+        plural(ln.total,"материал","материала","материалов")}${
+        ln.period?` ${esc(ln.period)}`:""}.</p>
+      <p class="intro em">${esc(ln.summary)}</p>`;
+    lEl.innerHTML = head + ln.rows.map(r=>{
+      const e = r.er;
+      return `<div class="lrow">
+        <div class="hd"><b>${esc(r.name)}</b><span>${r.share}% · ${r.count} ${
+          plural(r.count,"материал","материала","материалов")}</span></div>
+        ${r.description?`<div class="ds">${esc(r.description)}</div>`:""}
+        <div class="trk"><i style="width:${Math.round(r.share/top*100)}%"></i></div>
+        <div class="mt">
+          <span>призыв к действию <em>${r.cta_share==null?"—":r.cta_share+"%"}</em></span>
+          <span>лид-магнит <em>${r.lead_magnet_share==null?"—":r.lead_magnet_share+"%"}</em></span>
+          ${e?`<span>вовлечённость <em>${er(e.min)}–${er(e.max)}</em>, медиана <em>${er(e.med)}</em></span>`:""}
+          ${r.linked?`<span>ведёт к предложению <em>${r.linked} из ${r.count}</em></span>`:""}
+          ${r.warmups&&r.warmups.length?`<span>греет <em>${r.warmups.map(esc).join(", ")}</em></span>`:""}
+        </div></div>`;
+    }).join("") + `<p class="note">${esc(ln.note)}</p>`;
+  }
+
+  document.getElementById("manual").innerHTML = man.length ? `
+    <div class="k">Разбираем отдельно, по запросу</div>
+    <p>Что ещё можно узнать про блог — это требует прохождения маршрута
+       и доступа к материалам за пределами профиля:</p>
+    <ul class="mlist">${man.map(m=>`<li><b>${esc(m.n)}</b>
+      <span>${esc(m.w)}</span><em>${esc(m.y)}</em></li>`).join("")}</ul>` : "";
+
+  document.getElementById("foot").innerHTML =
+    `Собрано ${esc(D.collected)} · чек-лист версии ${esc(D.version)} · объём: ${esc(D.scope)}<br><br>
+     Доля баллов не является вероятностью продаж или процентом готовности бизнеса.
+     Проценты разных версий чек-листа между собой не сравниваются.`;
+}
+
+document.addEventListener("click", e=>{
+  const chip = e.target.closest(".chips button");
+  if(chip){
+    filter = chip.dataset.f;
+    document.querySelectorAll(".chips button").forEach(b=>
+      b.setAttribute("aria-pressed", b.dataset.f===filter));
+    applyFilter();
+    return;
+  }
+  const go = e.target.closest("[data-go]");
+  if(go){
+    const id = go.dataset.go;
+    if(filter!=="all"){
+      filter = "all";
+      document.querySelectorAll(".chips button").forEach(b=>
+        b.setAttribute("aria-pressed", b.dataset.f==="all"));
+      applyFilter();
+    }
+    const el = document.querySelector(`.crit[data-id="${id}"]`);
+    if(el){
+      const d = el.closest("details"); if(d) d.open = true;
+      el.scrollIntoView({behavior:"smooth",block:"center"});
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+    }
+  }
+});
+
+renderStatic();
+renderChecks();
+</script>
