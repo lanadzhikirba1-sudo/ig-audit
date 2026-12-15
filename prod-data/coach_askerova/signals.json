@@ -1,0 +1,1808 @@
+{
+  "profile": {
+    "who_element": {
+      "found": true,
+      "quote": "Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова",
+      "source_id": "profile_bio"
+    },
+    "offer_element": {
+      "found": true,
+      "quote": "Сопровождаю в мир карьерного и профессионального роста свободно и легко.",
+      "source_id": "profile_bio"
+    },
+    "subscription_invited": false,
+    "content_function_claimed": false,
+    "service_page": false,
+    "promise": {
+      "found": false,
+      "quote": "",
+      "source_id": ""
+    },
+    "offer_in_bio": true,
+    "bio_numeric_claims": [],
+    "contradiction": "",
+    "links": [
+      {
+        "url": "https://coachaskerova.ru/",
+        "title": "Сайт",
+        "purpose": "переход на сайт автора",
+        "purpose_clear": true,
+        "is_primary": true
+      }
+    ],
+    "primary_goal_stated": true
+  },
+  "page": {
+    "addressee": {
+      "designated": true,
+      "only_everyone": false,
+      "category": {
+        "found": true,
+        "quote": "Срочно ищу человека, который хочет зарабатывать 200 тысяч плюс в месяц.",
+        "source_id": "Dc-_7rpMGHy"
+      },
+      "situation_or_task": {
+        "found": true,
+        "quote": "А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.",
+        "source_id": "DemeekTsPu5"
+      }
+    },
+    "audience_tasks": [
+      {
+        "value": "найти вакансии не только на HH, через телеграм-каналы",
+        "specificity": "concrete",
+        "quote": "Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее.",
+        "source_id": "De9gBSSsuaG"
+      },
+      {
+        "value": "понять, почему резюме не приводит к приглашениям",
+        "specificity": "concrete",
+        "quote": "Почему ваше резюме НЕ РАБОТАЕТ? 5 типичных ошибок, из-за которых HR пролистывают кандидатов",
+        "source_id": "18106646443658513"
+      },
+      {
+        "value": "не попадаться на фейковые вакансии",
+        "specificity": "concrete",
+        "quote": "Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».",
+        "source_id": "DcyHWV9MvCx"
+      },
+      {
+        "value": "выйти на зарплату от 200 тысяч и подготовиться к трудоустройству",
+        "specificity": "concrete",
+        "quote": "Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.",
+        "source_id": "Dc-_7rpMGHy"
+      },
+      {
+        "value": "получать больше откликов при поиске работы",
+        "specificity": "concrete",
+        "quote": "Можно отправить сотни откликов и остаться без ответа. А можно правильно выстроить поиск и быстро выйти на контакт с нужным работодателем.",
+        "source_id": "DcsvThOMBaq"
+      },
+      {
+        "value": "распознать выгорание на ранних признаках",
+        "specificity": "concrete",
+        "quote": "Как понять, что выгорание уже наступило? Первые сигналы часто маскируются под «обычную усталость»",
+        "source_id": "18105514360645662"
+      },
+      {
+        "value": "остановить текучку персонала в компании",
+        "specificity": "concrete",
+        "quote": "ТЕКУЧКА ПЕРСОНАЛА как остановить и кто в ней виноват?",
+        "source_id": "18071622020057247"
+      },
+      {
+        "value": "карьерный и профессиональный рост",
+        "specificity": "generic",
+        "quote": "Сопровождаю в мир карьерного и профессионального роста свободно и легко.",
+        "source_id": "profile_bio"
+      }
+    ],
+    "trust_materials": [
+      {
+        "kind": "case",
+        "summary": "клиентка нашла работу через ТГ-каналы",
+        "quote": "Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы.",
+        "source_id": "De9gBSSsuaG",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "опыт разбора резюме приходящих клиентов",
+        "quote": "Что я вижу? У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию.",
+        "source_id": "DeZY8XaslL5",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "руководитель подбора, HRD, HRBP, управляющая консалтингом",
+        "quote": "Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD,  и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.",
+        "source_id": "DWWy7MgDHNa",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "второе высшее по общей психологии",
+        "quote": "Получить второе высшее образование в университете по специальности «Общая психология».  И вот я выпускница. Диплом на руках.",
+        "source_id": "DWWy7MgDHNa",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "1 место в конкурсе, сложные проекты",
+        "quote": "Первые успехи: 1место в конкурсе, проект с супер-сложными вводными. И еще проект. И еще.",
+        "source_id": "DWWy7MgDHNa",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "HR с опытом управленческого консалтинга",
+        "quote": "Мнение HR с опытом управленческого консалтинга @HR_PONIMAET",
+        "source_id": "17918651709099098",
+        "relevant_to_offer": true
+      }
+    ],
+    "features": [
+      {
+        "value": "сочетание HR-экспертизы и психологии",
+        "specificity": "concrete",
+        "quote": "Соединяю людей и бизнес через понимание. HR, который говорит языком психологии и результата",
+        "source_id": "17910885159146956"
+      },
+      {
+        "value": "карьерный коуч, консультант, бизнес-коуч",
+        "specificity": "concrete",
+        "quote": "Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "взгляд со стороны HR/нанимателя на резюме",
+        "specificity": "concrete",
+        "quote": "5 типичных ошибок, из-за которых HR пролистывают кандидатов",
+        "source_id": "18106646443658513"
+      },
+      {
+        "value": "сопровождение легко и свободно",
+        "specificity": "generic",
+        "quote": "Сопровождаю в мир карьерного и профессионального роста свободно и легко.",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "отбор только подписчиков в программу",
+        "specificity": "concrete",
+        "quote": "Но есть нюанс, рассматривать будем только подписчиков.",
+        "source_id": "Dc-_7rpMGHy"
+      }
+    ],
+    "features_unknown": false,
+    "feature_benefit_pairs": [
+      {
+        "feature": "подборка 4 телеграм-каналов по нишам",
+        "benefit": "находить вакансии интереснее, чем на HH",
+        "link_explained": true,
+        "quote": "Поэтому уловите 4 телеграм-канала, которые стоит мониторить. Первый. Вакансии SMM и Digital. Много предложений для маркетологов, SMM-специалистов и других диджитал-профессий, в том числе и удаленка.",
+        "source_id": "De9gBSSsuaG"
+      },
+      {
+        "feature": "разбор резюме взглядом HR",
+        "benefit": "понять, что отталкивает работодателя, и получать больше откликов",
+        "link_explained": false,
+        "quote": "Хочешь понять, что именно в твоём резюме отталкивает работодателя — напиши «РЕЗЮМЕ» в комментариях.",
+        "source_id": "DcvdNS4M94H"
+      },
+      {
+        "feature": "помощь в поиске работы и подготовке к трудоустройству",
+        "benefit": "зарплата от 200 тысяч",
+        "link_explained": false,
+        "quote": "Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.",
+        "source_id": "Dc-_7rpMGHy"
+      }
+    ],
+    "author_presentation": {
+      "level": "substantive",
+      "value": "Татьяна Аскерова — карьерный коуч и консультант, HR с психологическим образованием, прошла путь от руководителя отдела подбора до HRD и HRBP, управляла консалтинговой компанией",
+      "quote": "Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD,  и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.   Пройдя и этот путь, я решила делиться своим опытом здесь.",
+      "source_id": "DWWy7MgDHNa"
+    },
+    "process": {
+      "level": "absent",
+      "steps": [],
+      "missing_transition": "",
+      "quote": "Если эта возможность вам интересна, пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать.",
+      "source_id": "Dc-_7rpMGHy"
+    }
+  },
+  "offers": {
+    "offers": [
+      {
+        "offer_id": "tg_channels_list",
+        "benefit": {
+          "level": "concrete",
+          "value": "Найти вакансии вне HH.ru — через 4 телеграм-канала по направлениям (SMM/Digital, IT, продажи, юристы), в том числе удалёнку",
+          "quote": "Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее.",
+          "source_id": "De9gBSSsuaG",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "Напиши «КАНАЛ» в комментариях — пришлю.",
+          "source_id": "De9gBSSsuaG"
+        },
+        "channel": {
+          "found": true,
+          "quote": "пишите в комментариях слово «канал», отправлю в личное сообщение",
+          "source_id": "De9gBSSsuaG"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Количество каналов в подборке",
+              "reason": "Для подборки ссылок объём — ключевая характеристика того, что получает человек"
+            },
+            {
+              "element": "Тематика/направления каналов",
+              "reason": "Покупатель должен понимать, подходят ли каналы под его профессию"
+            },
+            {
+              "element": "Формат передачи материала (ссылки, файл, сообщение)",
+              "reason": "Нужно понимать, в каком виде придёт подборка"
+            },
+            {
+              "element": "Критерий отбора каналов / что внутри каналов",
+              "reason": "Показывает ценность и качество подборки"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Количество каналов в подборке",
+              "quote": "уловите 4 телеграм-канала, которые стоит мониторить",
+              "source_id": "De9gBSSsuaG"
+            },
+            {
+              "element": "Тематика/направления каналов",
+              "quote": "Первый. Вакансии SMM и Digital... Второй. Jobs to be loved. Для тех, кто в IT... Работа в продажах... Канал для юристов.",
+              "source_id": "De9gBSSsuaG"
+            },
+            {
+              "element": "Формат передачи материала (ссылки, файл, сообщение)",
+              "quote": "Если вам актуальны эти ссылки, пишите в комментариях слово «канал», отправлю в личное сообщение.",
+              "source_id": "De9gBSSsuaG"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "критерии отбора каналов, характер и объём вакансий внутри каналов (пример наполнения)"
+        },
+        "cta": [
+          {
+            "quote": "Напиши «КАНАЛ» в комментариях — пришлю.",
+            "source_id": "De9gBSSsuaG",
+            "action": "написать слово «КАНАЛ» в комментариях, чтобы получить подборку каналов",
+            "channel": "комментарии под постом, далее личные сообщения",
+            "types": [
+              "interaction",
+              "lead_magnet"
+            ]
+          },
+          {
+            "quote": "Если вам актуальны эти ссылки, пишите в комментариях слово «канал», отправлю в личное сообщение.",
+            "source_id": "De9gBSSsuaG",
+            "action": "написать «канал» в комментариях для получения ссылок в директ",
+            "channel": "комментарии / личные сообщения",
+            "types": [
+              "interaction",
+              "lead_magnet"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "resume_review",
+        "benefit": {
+          "level": "concrete",
+          "value": "Понять, что именно в резюме не так и что отталкивает работодателя, чтобы получать больше откликов и приглашений",
+          "quote": "Хочешь понять, что именно в твоём резюме отталкивает работодателя — напиши «РЕЗЮМЕ» в комментариях.",
+          "source_id": "DcvdNS4M94H",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "Если хотите узнать, что не так с вашим резюме именно сейчас, напишите в комментариях «Резюме разберу».",
+          "source_id": "DeZY8XaslL5"
+        },
+        "channel": {
+          "found": true,
+          "quote": "напиши в комментариях резюме, посмотрим в чем проблема",
+          "source_id": "DemeekTsPu5"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат разбора (письменно, созвон, видео)",
+              "reason": "Покупатель должен понимать, как именно будет проходить диагностика резюме"
+            },
+            {
+              "element": "Что именно проверяется в резюме (критерии/пункты анализа)",
+              "reason": "Определяет содержание услуги разбора"
+            },
+            {
+              "element": "Что получает клиент на выходе (правки, рекомендации, переписанное резюме)",
+              "reason": "Результирующий артефакт — ключевая часть состава услуги"
+            },
+            {
+              "element": "Сроки или примеры сроков разбора",
+              "reason": "Клиенту важно понимать, когда получит обратную связь"
+            },
+            {
+              "element": "Что нужно прислать от клиента",
+              "reason": "Условие старта работы, часть процесса"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Что именно проверяется в резюме (критерии/пункты анализа)",
+              "quote": "У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию. Нет ни одной цифры, ни результата.",
+              "source_id": "DeZY8XaslL5"
+            },
+            {
+              "element": "Что нужно прислать от клиента",
+              "quote": "А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.",
+              "source_id": "DemeekTsPu5"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "формат разбора (переписка, созвон или видео), что клиент получает на выходе (рекомендации, правки или готовое резюме), сроки или примеры сроков"
+        },
+        "cta": [
+          {
+            "quote": "Если хотите узнать, что не так с вашим резюме именно сейчас, напишите в комментариях «Резюме разберу».",
+            "source_id": "DeZY8XaslL5",
+            "action": "написать «Резюме разберу» в комментариях",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.",
+            "source_id": "DemeekTsPu5",
+            "action": "написать «резюме» в комментариях",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "А если у тебя проблемы в резюме, напиши в комментариях слово «резюме», посмотрим что не так.",
+            "source_id": "DdEY5xLMX5m",
+            "action": "написать «резюме» в комментариях",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "Хочешь понять, что именно в твоём резюме отталкивает работодателя — напиши «РЕЗЮМЕ» в комментариях.",
+            "source_id": "DcvdNS4M94H",
+            "action": "написать «РЕЗЮМЕ» в комментариях",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "Хочешь больше откликов? Пиши «РЕЗЮМЕ» в комментариях.",
+            "source_id": "DcsvThOMBaq",
+            "action": "написать «РЕЗЮМЕ» в комментариях",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "fake_vacancy_guide",
+        "benefit": {
+          "level": "concrete",
+          "value": "Не попадаться на фейковые и мошеннические вакансии, распознавать красные флаги",
+          "quote": "Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».",
+          "source_id": "DcyHWV9MvCx",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "пиши в комментариях слово «гайд»",
+          "source_id": "DcyHWV9MvCx"
+        },
+        "channel": {
+          "found": true,
+          "quote": "пиши в комментариях слово «гайд»",
+          "source_id": "DcyHWV9MvCx"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат гайда (PDF, пост, файл) и объём или пример объёма",
+              "reason": "Для лид-магнита важно понимать, что именно получит человек"
+            },
+            {
+              "element": "Содержание гайда (разделы, список признаков фейковых вакансий)",
+              "reason": "Основная ценность гайда — его наполнение"
+            },
+            {
+              "element": "Способ получения материала",
+              "reason": "Нужно понимать, куда и как придёт гайд"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Содержание гайда (разделы, список признаков фейковых вакансий)",
+              "quote": "огромная зарплата, мутные обязанности и просьба перейти в сторонний мессенджер – это красные флаги",
+              "source_id": "DcyHWV9MvCx"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "формат гайда (файл, PDF или сообщение), объём или пример объёма, перечень разделов, способ и место получения"
+        },
+        "cta": [
+          {
+            "quote": "Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».",
+            "source_id": "DcyHWV9MvCx",
+            "action": "написать «гайд» в комментариях, чтобы получить гайд",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "lead_magnet"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "job_200k_program",
+        "benefit": {
+          "level": "concrete",
+          "value": "Найти работу с зарплатой от 200 тысяч рублей и подготовиться к трудоустройству",
+          "quote": "Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.",
+          "source_id": "Dc-_7rpMGHy",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать",
+          "source_id": "Dc-_7rpMGHy"
+        },
+        "channel": {
+          "found": true,
+          "quote": "пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать",
+          "source_id": "Dc-_7rpMGHy"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат сопровождения (созвоны, переписка, количество встреч или пример)",
+              "reason": "Для сопровождения ключевое — как именно идёт работа с коучем"
+            },
+            {
+              "element": "Этапы и состав работы (что делается: резюме, отклики, подготовка к собеседованиям)",
+              "reason": "Определяет, за что платит/что получает участник"
+            },
+            {
+              "element": "Длительность или примеры сроков сопровождения",
+              "reason": "Клиенту важно понимать горизонт работы"
+            },
+            {
+              "element": "Условия участия и критерии отбора кандидатов",
+              "reason": "Заявлен отбор — важно знать, кто подходит"
+            },
+            {
+              "element": "Количество мест / формат набора",
+              "reason": "Отбор предполагает ограниченность участия"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Этапы и состав работы (что делается: резюме, отклики, подготовка к собеседованиям)",
+              "quote": "помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству",
+              "source_id": "Dc-_7rpMGHy"
+            },
+            {
+              "element": "Условия участия и критерии отбора кандидатов",
+              "quote": "Но есть нюанс, рассматривать будем только подписчиков.",
+              "source_id": "Dc-_7rpMGHy"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "формат работы (созвоны или переписка), число встреч или пример, этапы подготовки к трудоустройству, сроки или примеры сроков"
+        },
+        "cta": [
+          {
+            "quote": "Если эта возможность вам интересна, пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать.",
+            "source_id": "Dc-_7rpMGHy",
+            "action": "написать в комментариях текущую должность, зарплату и желаемый доход",
+            "channel": "комментарии под постом",
+            "types": [
+              "interaction",
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "Есть одно условие — ты должен быть подписчиком ☝️",
+            "source_id": "Dc-_7rpMGHy",
+            "action": "подписаться на профиль как условие участия",
+            "channel": "Instagram-профиль",
+            "types": [
+              "subscription"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "career_consulting",
+        "benefit": {
+          "level": "generic",
+          "value": "Карьерный и профессиональный рост, помощь в карьерных вопросах; в ролике — клиент работает по своему графику и зарабатывает 180 тысяч",
+          "quote": "Сопровождаю в мир карьерного и профессионального роста свободно и легко.",
+          "source_id": "profile_bio",
+          "gap": "Не названа конкретная решаемая задача и итог консультирования: только метафоры «сопровождаю в мир роста» и «я наконец зажила»; нет описания, с каким запросом приходят и что меняется"
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "channel": {
+          "found": true,
+          "quote": "Больше про карьерный потенциал на  сайте ↓",
+          "source_id": "profile_bio"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат работы (онлайн/офлайн, созвон, длительность сессии)",
+              "reason": "Для коучинга/консультации формат и длительность встречи — основа услуги"
+            },
+            {
+              "element": "Количество сессий или пример количества",
+              "reason": "Определяет объём сотрудничества"
+            },
+            {
+              "element": "Темы и запросы, с которыми работает коуч",
+              "reason": "Клиент должен понимать, по каким вопросам можно прийти"
+            },
+            {
+              "element": "Что входит в работу между сессиями (задания, поддержка, материалы)",
+              "reason": "Часть состава услуги коучинга"
+            },
+            {
+              "element": "Сроки или примеры сроков сопровождения",
+              "reason": "Нужно понимать горизонт программы"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Темы и запросы, с которыми работает коуч",
+              "quote": "Карьерный коуч, консультант.",
+              "source_id": "profile_bio"
+            }
+          ],
+          "any_description": false,
+          "missing_essential": "формат и длительность встреч, число сессий или пример, перечень запросов и этапов работы, сроки или примеры сроков"
+        },
+        "cta": [
+          {
+            "quote": "Больше про карьерный потенциал на  сайте ↓",
+            "source_id": "profile_bio",
+            "action": "перейти на сайт за информацией",
+            "channel": "ссылка в шапке профиля https://coachaskerova.ru/",
+            "types": [
+              "product_enquiry"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "content": {
+    "items": [
+      {
+        "source_id": "De9gBSSsuaG",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task",
+          "product_explanation",
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы. Поэтому уловите 4 телеграм-канала, которые стоит мониторить.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Если вы ищете работу только на Хэхэру, у меня для вас плохие новости.",
+            "target": ""
+          },
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Первый. Вакансии SMM и Digital. Много предложений для маркетологов, SMM-специалистов и других диджитал-профессий, в том числе и удаленка. Второй. Jobs to be loved. Для тех, кто в IT.",
+            "target": "lead_magnet"
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": true,
+          "whose": "client",
+          "point_a": false,
+          "actions": false,
+          "outcome": true,
+          "outcome_concrete": false,
+          "quote": "Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы."
+        }
+      },
+      {
+        "source_id": "DezI5mlsTB0",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "300 тысяч на работе, которую ненавидишь, или 150 тысяч на работе мечты?",
+            "target": ""
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dew0YI5MrhO",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "И ошибка любого работодателя мотивирует всех одинаково.",
+            "target": ""
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DeuFcvOtAUe",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Почему одних зовут на собеседования, а других игнорируют?",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Я ищу работу, пока не найдется хоть что-нибудь. А я сначала определяю, какую работу хочу найти.",
+            "target": ""
+          }
+        ],
+        "line": "Резюме и прохождение отбора",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DerhudcsEsv",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Я сама решаю, когда работать. Заработок 180 тысяч... Вот что значит вовремя посетить карьерного консультанта.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Веду 5 проектов, снимаю релсы, получаю 40 тысяч рублей, а клиенты всегда говорят, где деньги и продажи.",
+            "target": ""
+          },
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Вот что значит вовремя посетить карьерного консультанта.",
+            "target": "paid_product"
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Deovbg-MTnx",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Взгляд HR и руководителя на сотрудников",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DemeekTsPu5",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Хэхэру Очень плохо Суперджоп Среднее можно что-нибудь найти Яндекс.Работа Плохо-мало вакансий",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Deb7UoysTup",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Хэхэру. Там даже дворника не найдешь.",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DeZY8XaslL5",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task",
+          "objection_answer"
+        ],
+        "duplicate_of": "",
+        "quote": "Если хотите узнать, что не так с вашим резюме именно сейчас, напишите в комментариях «Резюме разберу».",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Рынок труда обвалился на 18% в год. Суперджоп только что подтвердил, вакансий стало на 18% меньше.",
+            "target": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Что я вижу? У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию.",
+            "target": ""
+          }
+        ],
+        "line": "Резюме и прохождение отбора",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DeQ1sipsV5j",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Что у вас? Постоянно получаю отказы. Переделай резюме.",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DeOXiadsfqh",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Взгляд HR и руководителя на сотрудников",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DdHCmvDswhO",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DdEY5xLMX5m",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "DemeekTsPu5",
+        "quote": "А если у тебя проблемы в резюме, напиши в комментариях слово «резюме», посмотрим что не так.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "6 площадок для поиска работы. Но нормальные вакансии есть далеко не везде",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DdBlz6SsLo4",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "DezI5mlsTB0",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Иногда высокая зарплата — это просто высокая цена за твоё время, нервы и жизнь.",
+            "target": ""
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dc-_7rpMGHy",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation"
+        ],
+        "duplicate_of": "",
+        "quote": "Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству. Если эта возможность вам интересна, пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать.",
+            "target": "paid_product"
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dc8caqwsP_r",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Первая неделя это еще не отдых. Вы только адаптируетесь. В голове продолжают крутиться рабочие задачи, дедлайны, проблемы, а организм продолжает находиться в состоянии напряжения.",
+            "target": ""
+          }
+        ],
+        "line": "Выгорание, отдых и психология личности",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dc5-sM_Mwpk",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "DdHCmvDswhO",
+        "quote": "",
+        "warmups": [],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dc2-hl6sSK6",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Взгляд HR и руководителя на сотрудников",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Dc0axPxsn8Z",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "То есть я работаю полный день, выполняю реальные задачи, но бесплатно? Зато получите бесценный опыт.",
+            "target": ""
+          }
+        ],
+        "line": "Деньги, мотивация и цена работы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DcyHWV9MvCx",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "А вот мошенники действительно могут выманивать деньги или персональные данные. Поэтому огромная зарплата, мутные обязанности и просьба перейти в сторонний мессенджер – это красные флаги.",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DcvdNS4M94H",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Хочешь понять, что именно в твоём резюме отталкивает работодателя — напиши «РЕЗЮМЕ» в комментариях.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Работодатель не обязан верить, что ты «ответственный и целеустремлённый». Покажи ему цифры, результаты и реальные задачи.",
+            "target": ""
+          }
+        ],
+        "line": "Резюме и прохождение отбора",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DcsvThOMBaq",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Можно отправить сотни откликов и остаться без ответа. А можно правильно выстроить поиск и быстро выйти на контакт с нужным работодателем.",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Но дело далеко не всегда в том, где ты ищешь работу. Важнее — как именно ты это делаешь.",
+            "target": ""
+          }
+        ],
+        "line": "Поиск работы и площадки с вакансиями",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DcoJfueMM0L",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "«Жертва», «я всегда прав» и «мне все должны» — три типа людей, с которыми я бы не стала строить команду.",
+            "target": ""
+          }
+        ],
+        "line": "Взгляд HR и руководителя на сотрудников",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DaS9o6gDAwM",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Наш внутренний ребенок требует внимания. Так мы себе говорим, когда испытываем усталость, упадок сил, выгорание.",
+            "target": ""
+          }
+        ],
+        "line": "Выгорание, отдых и психология личности",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DXwN5sSDAEu",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Горы и общение с их обитателями дарят состояние единения и счастья.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DXMQDPRjAZv",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Профессия HR - это полная самоотдача. Поэтому так важно то, чем мы наполнены.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DXJorZFjJl1",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Разбавлю Московские виды зарисовками из отпуска.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DWWy7MgDHNa",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD, и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DWD2_7sjLpx",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Я вот тут инсайт словила: как все всегда происходит вовремя… в нужное время и нужном месте.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DV06B_uDJKt",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Спустя год я потеряла квалификацию бухгалтера. Еще через год - связи и знакомства в этой среде.",
+            "target": ""
+          }
+        ],
+        "line": "Личный путь автора в профессию",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Где платят 150 тысяч?",
+        "origin_quote": "Где платят 150???",
+        "origin_source_id": "DezI5mlsTB0",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      },
+      {
+        "text": "Это где такие зарплаты?",
+        "origin_quote": "Это где такие зарплаты?",
+        "origin_source_id": "DezI5mlsTB0",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      },
+      {
+        "text": "Авито лучше HH.ru?",
+        "origin_quote": "Авито лучше ХХру??? 🤣🤣🤣🤣",
+        "origin_source_id": "DemeekTsPu5",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "Хэхэру Очень плохо ... Авита Достойный вариант",
+        "answer_source_id": "DemeekTsPu5",
+        "missing_parts": "Нет обоснования оценки площадок, по каким критериям и для каких профессий Авито лучше HH"
+      },
+      {
+        "text": "Откуда такая экспертиза? Вы искали дворников?",
+        "origin_quote": "Дворника не надо на хх искать , это слишком дорого 😂  Откуда такая экспертиза ? Вы искали дворников ?",
+        "origin_source_id": "Deb7UoysTup",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD,  и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.",
+        "answer_source_id": "DWWy7MgDHNa",
+        "missing_parts": "Нет прямого ответа про опыт подбора конкретных позиций и источники оценки площадок"
+      },
+      {
+        "text": "Где размещать резюме?",
+        "origin_quote": "Ок, тогда с обратная сторона… где размещать резюме ?",
+        "origin_source_id": "Deb7UoysTup",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "Линкендин Хорошо для айтишников Хаббр Достойный вариант",
+        "answer_source_id": "DdEY5xLMX5m",
+        "missing_parts": "Нет ответа именно про размещение резюме (а не поиск вакансий) и про выбор площадки под конкретную профессию/регион"
+      },
+      {
+        "text": "В каком году снимали ролик?",
+        "origin_quote": "В каком году снимали ролик. Вы не профессионал это факт",
+        "origin_source_id": "Deb7UoysTup",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      },
+      {
+        "text": "Какого числа будет ответ по прошлому посту?",
+        "origin_quote": "Добрый вечер, скажите какого числа будет ответ по прошлому посту?",
+        "origin_source_id": "DdBlz6SsLo4",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      },
+      {
+        "text": "Можно гайд?",
+        "origin_quote": "Добрый день! а можно гайд, пожалуйста",
+        "origin_source_id": "Dc-_7rpMGHy",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».",
+        "answer_source_id": "DcyHWV9MvCx",
+        "missing_parts": "Не сказано, что именно внутри гайда и как его получить в этом посте"
+      },
+      {
+        "text": "А сейчас говорят: а работать кто будет?",
+        "origin_quote": "А сейчас говорят а работать кто будет ? В МТС делили один отпуск 14  дней, и два по 7 дней",
+        "origin_source_id": "Dc8caqwsP_r",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "раньше в СССР отпуск длился 28 календарных дней. И его, как правило, не дробили на несколько частей. Почему? Потому что организму действительно нужно время для того, чтобы переключиться с рабочего режима на отдых.",
+        "answer_source_id": "Dc8caqwsP_r",
+        "missing_parts": "Нет ответа, как договориться с работодателем о длинном недробленом отпуске"
+      }
+    ]
+  },
+  "highlights": {
+    "folders": [
+      {
+        "id": "17918651709099098",
+        "title": "Кризис для HR",
+        "summary": "Рассуждение о том, какие компании выдерживают кризис: что экономия на людях, ожидание «героев» и отсутствие управления подсвечиваются кризисом, а выстоят те, у кого есть система и ясные правила.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "ВСЕ ГОВОРЯТ: «КРИЗИС»\nНО ВЕДУТ СЕБЯ\nКАК В ТИХИЕ ВРЕМЕНА\n\nРешения откладываются\nОтветственность размывается\nОжидание: «само наладится»",
+            "belief": "Было: в кризис надо переждать, само наладится → Стало: бездействие в кризисе обходится дороже, чем действия",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "niche",
+            "subtype": "desire_change",
+            "quote": "КРИЗИС ПОКАЗЫВАЕТ,\nЧТО ЕСТЬ НА САМОМ ДЕЛЕ\n\nГде решения - там рост\nГде хаос - там текучка и выгорали",
+            "belief": "Было: проблемы в компании вызваны кризисом → Стало: кризис лишь подсвечивает отсутствие управления, и нужно выстраивать систему",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "В КРИЗИС ПЫТАЮТСЯ\nЭКОНОМИТЬ НА ЛЮДЯХ\n\nЗаморозка найма\nПерегруз оставшихся\nОжидание «пусть потерпят»\n\nНо люди - не расходник\nПотеря ключевых обходится дороже любой экономии",
+            "belief": "Было: в кризис логично сократить расходы на персонал → Стало: экономия на людях дороже, потеря ключевых сотрудников перекрывает выгоду",
+            "strength": "explicit",
+            "doubt": "В кризис надо резать расходы на людей и замораживать найм — это разумная мера",
+            "answer": "Текст возражает: перегруз и заморозка приводят к потере ключевых сотрудников, что стоит дороже сэкономленного",
+            "object": "problem"
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "КАКИЕ КОМПАНИИ\nВЫДЕРЖАТ КРИЗИС\nМнение HR с опытом управленческого консалтинга",
+            "belief": "Было: это просто чьё-то мнение о кризисе → Стало: это позиция HR с опытом управленческого консалтинга",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17910885159146956",
+        "title": "Руководитель",
+        "summary": "О токсичном руководителе как факторе выгорания, ошибок и увольнений, с переводом в Telegram-канал, где разобраны признаки токсичного начальника.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "ЧАСТО СОТРУДНИКИ ДУМАЮТ: «СО МНОЙ ЧТО-ТО НЕ ТАК»\n\nХотя проблема не в компетенции, а в среде и поведении руководителя",
+            "belief": "Было: если мне тяжело на работе — это моя некомпетентность → Стало: дело может быть в токсичной среде и поведении руководителя",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "ТОКСИЧНЫЙ НАЧАЛЬНИК – ЭТО НЕ «СТРОГИЙ СТИЛЬ УПРАВЛЕНИЯ»\n\nЭто фактор, который ускоряет выгорание, ошибки и увольнения",
+            "belief": "Было: жёсткое поведение начальника — нормальный строгий стиль управления → Стало: это токсичность, которая подавляет людей и ведёт к потерям",
+            "strength": "explicit",
+            "doubt": "Может, это не токсичность, а просто строгий руководитель, и терпеть нормально",
+            "answer": "Текст разводит строгость и токсичность: последняя не мотивирует, а подавляет — люди перестают предлагать идеи и говорить честно, растут выгорание и увольнения",
+            "object": "problem"
+          },
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "В СВОЁМ TELEGRAM-КАНАЛЕ Я РАЗОБРАЛА ПРИЗНАКИ ТОКСИЧНОГО РУКОВОДИТЕЛЯ\n\nИ как понять, с чем можно работать, а от чего лучше уходить",
+            "belief": "Было: непонятно, что делать с токсичным начальником → Стало: есть разбор признаков и критерий, когда работать, а когда уходить — он в канале автора",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18106646443658513",
+        "title": "Резюме",
+        "summary": "Разбор пяти типичных ошибок в резюме (общие фразы, отсутствие структуры, лишняя информация, копирование должностных инструкций, безликость) с рекомендациями, как их исправить.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "Почему ваше резюме НЕ РАБОТАЕТ?\n5 типичных ошибок, из-за которых HR пролистывают кандидатов",
+            "belief": "Было: откликов нет по непонятным причинам / рынок виноват → Стало: причина в конкретных ошибках моего резюме, которые видит HR",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "method",
+            "quote": "ОШИБКА №1\n«Пустые общие фразы»\n\n\"Ответственный, стрессоустойчивый, коммуникабельный\" - это не информация, а шум...\n\nРасскажите, какие проекты вы реализовали, какие задачи решали и какого результата достигли",
+            "belief": "Было: в резюме надо описывать себя качествами и обязанностями → Стало: работает конкретика — проекты, личные задачи и результаты",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "method",
+            "quote": "ОШИБКА №2\n«Отсутствие структуры»\n\nЕсли HR нужно «выкапывать» важное из сплошного текста - резюме закрывают быстрее всех\nРезюме должно быть логичным и понятным с первого взгляда: отдельные блоки для опыта, навыков, образования и контактов",
+            "belief": "Было: главное — чтобы весь опыт был перечислен → Стало: решает структура и скорость считывания информации HR-ом",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18105514360645662",
+        "title": "Выгорание",
+        "summary": "О причинах выгорания и его ранних признаках: падение вовлечённости и эмоциональный ноль — с призывом заметить сигналы раньше, чем придётся долго восстанавливаться.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "Признак 1: падает вовлечённость\n\nДела, которые раньше давались легко, теперь требуют усилий\nПоявляется сопротивление даже к простым задачам\n\n«Хочу, но не могу» превращается в норму",
+            "belief": "Было: я просто устал, это обычная усталость и лень → Стало: это ранние признаки выгорания, которые я у себя узнаю",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "niche",
+            "subtype": "desire_change",
+            "quote": "Выгорание начинается тихо\n\nЕсли ловите себя на снижении вовлечённости и эмоциональном «пусто» - это повод притормозить. Ранние признаки заметить легче, чем потом восстанавливаться\n\nЧем раньше признали - тем быстрее вернёте ресурс",
+            "belief": "Было: можно дотерпеть и работать дальше → Стало: чем раньше признать и притормозить, тем быстрее вернётся ресурс",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "Выгорание - это не слабость\n\nИногда это всего лишь знак:\n• Ты слишком долго был(а) сильным(ой) в одиночку\n\n• Твои ресурсы не бесконечны",
+            "belief": "Было: признать выгорание — значит признать себя слабым → Стало: выгорание не слабость, а следствие долгой нагрузки в одиночку",
+            "strength": "explicit",
+            "doubt": "Если я признаю выгорание, это выставит меня слабым и несостоятельным",
+            "answer": "Текст переопределяет выгорание как сигнал исчерпанных ресурсов и длительной опоры только на себя, а не как дефект характера, и нормализует потребность в поддержке",
+            "object": "problem"
+          }
+        ]
+      },
+      {
+        "id": "18112045159580323",
+        "title": "Страхи",
+        "summary": "О происхождении страхов и самосомнений у компетентных специалистов: корни в воспитании через критику, боязнь ошибок и зависимость одобрения от результата.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "Почему даже взрослые и компетентные специалисты продолжают сомневаться в себе?\n\nМы растём, получаем опыт, навыки, результаты...\n\nНо внутри всё равно появляется голос:\n«А вдруг я не справлюсь?»",
+            "belief": "Было: мои сомнения — личный недостаток и случайность → Стало: это распространённая закономерность, у которой есть причины",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "Откуда растут наши страхи?\n\n— Нас учили стремиться только к высокой оценке\n— Нас приучали бояться ошибок\n— Нас редко поддерживали, но часто критиковали\n\nВсе это формирует внутренний страх \"быть недостаточным\"",
+            "belief": "Было: я не уверен в себе, потому что реально недостаточно хорош → Стало: страх «быть недостаточным» сформирован опытом оценки и критики, а не реальной некомпетентностью",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18071622020057247",
+        "title": "Текучка кадров",
+        "summary": "Разбор причин текучки персонала: дело не в людях и не в зарплате, а в системе — процессах, коммуникации и ответственности руководителя.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "problem_awareness",
+            "quote": "ПРОБЛЕМА НЕ В ЛЮДЯХ\nСотрудники редко уходят просто так\nОбычно они уходят от хаоса и неопределённости\nЕсли люди не держатся — значит, системе нечем их держать",
+            "belief": "Было: текучка — это проблема «неправильных» сотрудников → Стало: люди уходят от хаоса, причина в системе компании",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "И НЕ В ЗАРПЛАТЕ\nПовышение выплат даёт эффект на короткое время\nНо оно не лечит причины\nЛюди остаются там, где понятные правила и стабильность",
+            "belief": "Было: чтобы удержать людей, достаточно поднять зарплату → Стало: деньги дают краткосрочный эффект, удерживают понятные правила и стабильность",
+            "strength": "explicit",
+            "doubt": "Текучку можно решить деньгами — поднять зарплату, и люди останутся",
+            "answer": "Текст указывает, что повышение выплат действует недолго и не устраняет причины ухода, тогда как удерживают предсказуемые правила и стабильность среды",
+            "object": "problem"
+          },
+          {
+            "type": "niche",
+            "subtype": "desire_change",
+            "quote": "СТРОЙТЕ СТРУКТУРУ, А НЕ ИЩИТЕ ВИНОВАТЫХ\nУдержание — следствие здоровой управленческой системы\nИсправляя среду, вы стабилизируете команду\nВсё начинается с ответственности руководителя",
+            "belief": "Было: с текучкой ничего не сделать / виноваты другие → Стало: среду можно исправить, и это зона ответственности руководителя",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      }
+    ]
+  }
+}

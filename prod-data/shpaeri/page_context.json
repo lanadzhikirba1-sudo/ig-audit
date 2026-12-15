@@ -1,0 +1,388 @@
+{
+  "author_type": "person",
+  "author": {
+    "value": "Александра Шпаер — совладелица нескольких бизнесов в Португалии (производство премиального льда, томатная ферма, квесты, event-агентство), переводчик (английский/китайский), организатор мероприятий и «local expert» в Алгарве/Лиссабоне",
+    "basis": "stated",
+    "quote": "Co owner, interpreter, experience creator, local expert & more",
+    "source_ids": [
+      "profile_bio",
+      "DY-ktqKNzlG",
+      "DQNYjJ2CEQH",
+      "DO18TEGjIa5"
+    ]
+  },
+  "niche": {
+    "value": "Гостеприимство и события в Португалии: организация мероприятий, впечатления для гостей, продукты/услуги для HoReCa (премиальный лёд, ферма, квесты) + личный опыт переезда и предпринимательства за рубежом",
+    "basis": "inferred",
+    "quote": "",
+    "source_ids": [
+      "DbUeAYXiLnU",
+      "DY-ktqKNzlG",
+      "DQNYjJ2CEQH",
+      "DH5Sl4Moe60",
+      "CaZvpwjMWyJ"
+    ]
+  },
+  "audience": {
+    "value": "Русско- и англоязычная аудитория, связанная с Португалией: гости и жители Лиссабона/Алгарве, ищущие впечатления и мероприятия, а также представители HoReCa-индустрии и те, кто думает о переезде и запуске дела за границей",
+    "basis": "inferred",
+    "quote": "",
+    "source_ids": [
+      "DQNYjJ2CEQH",
+      "DNRicjEou_b",
+      "DH5Sl4Moe60",
+      "CaZvpwjMWyJ",
+      "CXbfewoI5k3"
+    ]
+  },
+  "audience_tasks": [
+    {
+      "value": "Организовать запоминающееся мероприятие или праздник, где всё продумано до мелочей",
+      "basis": "stated",
+      "quote": "every great event is built on hundreds of small details and the people who quietly make them happen",
+      "source_ids": [
+        "DbUeAYXiLnU",
+        "DF08LZaoGke",
+        "DZ3p2YYIqQ2"
+      ]
+    },
+    {
+      "value": "Найти интересные форматы досуга и впечатлений в Алгарве/Лиссабоне",
+      "basis": "stated",
+      "quote": "Welcome to Algarve Mystery Quest, a new way to explore the Algarve",
+      "source_ids": [
+        "DQNYjJ2CEQH",
+        "DO18TEGjIa5",
+        "DZ3p2YYIqQ2"
+      ]
+    },
+    {
+      "value": "Барам, ресторанам и организаторам — обеспечить качество сервиса и подачи (премиальный прозрачный лёд, ледяные инсталляции)",
+      "basis": "stated",
+      "quote": "At @iceology.pt we believe every cube should elevate the experience, because in hospitality quality is not optional, it is everything",
+      "source_ids": [
+        "DNRicjEou_b",
+        "DY-ktqKNzlG"
+      ]
+    },
+    {
+      "value": "Войти в индустрию и завести полезные связи: нетворкинг, партнёрства, новые возможности в hospitality",
+      "basis": "stated",
+      "quote": "Real networking – Not just small talk, but actual business conversations",
+      "source_ids": [
+        "DH5Sl4Moe60",
+        "DHN08TFIRBk"
+      ]
+    },
+    {
+      "value": "Решиться на переезд и начать зарабатывать на новом рынке, преодолев страх неизвестности",
+      "basis": "stated",
+      "quote": "В связи с частичным переездом, появляется паника, а как найти клиентов?",
+      "source_ids": [
+        "CaZvpwjMWyJ",
+        "CXbfewoI5k3",
+        "CXZ126LooKs"
+      ]
+    }
+  ],
+  "story_lines": [
+    {
+      "name": "Закулисье мероприятий",
+      "description": "Как изнутри устроены события — от Ferrari-ивента и театрального фестиваля до TEDx и частных дней рождения.",
+      "share_pct": 30,
+      "source_ids": [
+        "DbUeAYXiLnU",
+        "DJChceIou9X",
+        "DHN08TFIRBk",
+        "DF08LZaoGke"
+      ]
+    },
+    {
+      "name": "Свои проекты в Португалии",
+      "description": "Запуски и работа бизнесов: премиальный лёд, томатная ферма, квесты по Алгарве.",
+      "share_pct": 20,
+      "source_ids": [
+        "DY-ktqKNzlG",
+        "DQNYjJ2CEQH",
+        "DO18TEGjIa5",
+        "DNRicjEou_b"
+      ]
+    },
+    {
+      "name": "Впечатления и жизнь в Алгарве/Лиссабоне",
+      "description": "Локации, прогулки у океана, нестандартные праздники и идея, что впечатления важнее вещей.",
+      "share_pct": 15,
+      "source_ids": [
+        "DZ3p2YYIqQ2",
+        "C9imLNPIkDE",
+        "CtU2NSeIPQf"
+      ]
+    },
+    {
+      "name": "Переезд и построение дела за границей",
+      "description": "Личный путь релокации в Португалию, анализ рынка, поиск клиентов и пустых ниш.",
+      "share_pct": 15,
+      "source_ids": [
+        "CsSSUK9IxsA",
+        "CaZvpwjMWyJ",
+        "CXbfewoI5k3"
+      ]
+    },
+    {
+      "name": "Мышление, мотивация и страхи",
+      "description": "Рассуждения о страхе неизвестности, прокрастинации, целях и решительности с опорой на примеры и книги.",
+      "share_pct": 10,
+      "source_ids": [
+        "CXZ126LooKs",
+        "CX9kx5Oob8H",
+        "CaPRnd-AHIP"
+      ]
+    },
+    {
+      "name": "Языки и профессия переводчика",
+      "description": "Опыт изучения китайского и английского, заработок на переводах и сопровождении бизнеса.",
+      "share_pct": 10,
+      "source_ids": [
+        "CUim49wIahX",
+        "CaZvpwjMWyJ"
+      ]
+    }
+  ],
+  "no_offer_found": false,
+  "notes": "Явный платный оффер с ценой нигде не назван: продаются услуги связанных бизнесов (iceology.pt — лёд для HoReCa, Algarve Mystery Quest — квесты, kingtomatoes — ферма, event_algarve — организация мероприятий), о чём говорят шапка и посты-запуски; призывы ограничиваются 'DM me if you want the location' и приглашениями приехать. Часть ранних публикаций (2021–2022) — на русском, с мотивационно-предпринимательским уклоном; поздние — на английском и про hospitality. Даты некоторых постов указаны будущим годом (2026) — взято как есть из материалов.",
+  "offers": [
+    {
+      "offer_id": "algarve_mystery_quest",
+      "name": "Algarve Mystery Quest",
+      "product_type": "Квест-экскурсия (туристический опыт) в Алгарве",
+      "benefit": {
+        "value": "Простой и увлекательный способ исследовать Алгарве, провести яркий беззаботный день",
+        "basis": "stated",
+        "quote": "Our quests make traveling easy and fun. Simple, engaging, and full of emotion. The perfect way to spend a bright, carefree day.",
+        "source_ids": [
+          "DQNYjJ2CEQH"
+        ]
+      },
+      "format": {
+        "value": "Квест-прогулка по Алгарве (офлайн-активность)",
+        "basis": "stated",
+        "quote": "Welcome to Algarve Mystery Quest, a new way to explore the Algarve",
+        "source_ids": [
+          "DQNYjJ2CEQH"
+        ]
+      },
+      "price": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "target_action": {
+        "value": "Прийти на квест / перейти в аккаунт @algarve_quest",
+        "basis": "inferred",
+        "quote": "",
+        "source_ids": [
+          "DQNYjJ2CEQH"
+        ]
+      },
+      "obvious_use": false,
+      "kind": "unknown",
+      "kind_basis": "unknown",
+      "kind_quote": "",
+      "entry_points": [
+        "аккаунт @algarve_quest в шапке профиля",
+        "актуальное/публикация о запуске квеста"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    },
+    {
+      "offer_id": "iceology_ice",
+      "name": "Iceology — премиальный лёд для баров и мероприятий",
+      "product_type": "Товар/поставка (премиальный прозрачный лёд, ледяные инсталляции)",
+      "benefit": {
+        "value": "Качественный лёд, который «поднимает» уровень напитка и гостевого опыта; кастомные ледяные инсталляции для мероприятий",
+        "basis": "stated",
+        "quote": "At @iceology.pt we believe every cube should elevate the experience, because in hospitality quality is not optional, it is everything",
+        "source_ids": [
+          "DNRicjEou_b",
+          "DY-ktqKNzlG"
+        ]
+      },
+      "format": {
+        "value": "Поставка линейки премиальных ледяных продуктов и ледяных блоков/инсталляций в Лиссабоне и Алгарве",
+        "basis": "stated",
+        "quote": "we showcased our range of premium ice products and unveiled a unique ice installation — the Infinite Margarita ice block",
+        "source_ids": [
+          "DY-ktqKNzlG",
+          "DNRicjEou_b"
+        ]
+      },
+      "price": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "target_action": {
+        "value": "Обратиться к @iceology.pt за льдом для заведения/мероприятия",
+        "basis": "inferred",
+        "quote": "",
+        "source_ids": [
+          "DNRicjEou_b",
+          "DY-ktqKNzlG"
+        ]
+      },
+      "obvious_use": true,
+      "kind": "unknown",
+      "kind_basis": "unknown",
+      "kind_quote": "",
+      "entry_points": [
+        "аккаунт @iceology.pt в шапке профиля",
+        "актуальное"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    },
+    {
+      "offer_id": "kingtomatoes_farm",
+      "name": "Ферма томатов (King Tomatoes) — сбор томатов с поля",
+      "product_type": "Товар/агротуризм: свежие томаты и возможность собрать их самому",
+      "benefit": {
+        "value": "Свежие сочные томаты прямо с поля и приятный день на плантации",
+        "basis": "stated",
+        "quote": "Our plantation is full of fresh, juicy tomatoes. Come over, enjoy the day and pick your own straight from the field",
+        "source_ids": [
+          "DO18TEGjIa5"
+        ]
+      },
+      "format": {
+        "value": "Посещение плантации, самостоятельный сбор томатов",
+        "basis": "stated",
+        "quote": "you are always welcome to join us to pick up straight from the field. Join us!",
+        "source_ids": [
+          "DO18TEGjIa5"
+        ]
+      },
+      "price": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "target_action": {
+        "value": "Приехать на плантацию и собрать томаты",
+        "basis": "stated",
+        "quote": "Come over, enjoy the day and pick your own straight from the field",
+        "source_ids": [
+          "DO18TEGjIa5"
+        ]
+      },
+      "obvious_use": true,
+      "kind": "unknown",
+      "kind_basis": "unknown",
+      "kind_quote": "",
+      "entry_points": [
+        "аккаунт @kingtomatoes.ecopt в шапке профиля",
+        "актуальное"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    },
+    {
+      "offer_id": "event_organization",
+      "name": "Организация мероприятий и праздников (event creation)",
+      "product_type": "Услуга организации событий (дни рождения, фестивали, корпоративные/отраслевые мероприятия)",
+      "benefit": {
+        "value": "Мероприятие, которое запоминается как эмоциональный опыт и история, с продуманными деталями закулисья",
+        "basis": "stated",
+        "quote": "Maybe the best birthdays aren’t the most expensive ones. They’re the ones that become stories.",
+        "source_ids": [
+          "DZ3p2YYIqQ2",
+          "DF08LZaoGke",
+          "DbUeAYXiLnU"
+        ]
+      },
+      "format": {
+        "value": "Офлайн-организация события под ключ: локация, декор, кейтеринг, развлекательная программа",
+        "basis": "inferred",
+        "quote": "",
+        "source_ids": [
+          "DF08LZaoGke",
+          "DJChceIou9X",
+          "DbUeAYXiLnU"
+        ]
+      },
+      "price": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "target_action": {
+        "value": "Написать в директ (например, чтобы узнать локацию / обсудить мероприятие)",
+        "basis": "stated",
+        "quote": "DM me if you want the location.",
+        "source_ids": [
+          "DZ3p2YYIqQ2"
+        ]
+      },
+      "obvious_use": false,
+      "kind": "unknown",
+      "kind_basis": "unknown",
+      "kind_quote": "",
+      "entry_points": [
+        "директ («DM me if you want the location»)",
+        "аккаунт @event_algarve в шапке профиля",
+        "актуальное EVENTS"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    },
+    {
+      "offer_id": "china_market_services",
+      "name": "Услуги, связанные с китайским языком и рынком (перевод, сопровождение, консультации)",
+      "product_type": "Услуга: переводы, сопровождение бизнеса, консультации, экскурсии на китайском",
+      "benefit": {
+        "value": "Помощь бизнесу и туристам в работе с китайским языком и партнёрами: переводы, защита от обмана, сопровождение сделок",
+        "basis": "stated",
+        "quote": "Консультации «чтобы бизнесмена/ магазин не кинули» от 15к Дальнейшее сопровождение от 100-150к/мес",
+        "source_ids": [
+          "CUim49wIahX"
+        ]
+      },
+      "format": {
+        "value": "Перевод рекламы/витрин/программ оборудования, экскурсии, консультации, сопровождение, помощь в организации выставки",
+        "basis": "stated",
+        "quote": "перевод реклам/ витрин Туристы 10к за экскурсию + 10к чай ... Помощь в организации выставки",
+        "source_ids": [
+          "CUim49wIahX"
+        ]
+      },
+      "price": {
+        "value": "Названы суммы в контексте заработка: экскурсия 10к, консультации от 15к, сопровождение 100–150к/мес",
+        "basis": "stated",
+        "quote": "Туристы 10к за экскурсию + 10к чай Консультации «чтобы бизнесмена/ магазин не кинули» от 15к Дальнейшее сопровождение от 100-150к/мес",
+        "source_ids": [
+          "CUim49wIahX"
+        ]
+      },
+      "target_action": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "obvious_use": false,
+      "kind": "paid_product",
+      "kind_basis": "stated",
+      "kind_quote": "Консультации «чтобы бизнесмена/ магазин не кинули» от 15к",
+      "entry_points": [
+        "публикация о китайском языке",
+        "актуальное"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    }
+  ]
+}

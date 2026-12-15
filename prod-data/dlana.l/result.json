@@ -1,0 +1,1554 @@
+{
+  "run_id": "dlana.l-20261119-145351",
+  "profile_id": "dlana.l",
+  "profile_url": "https://www.instagram.com/dlana.l/",
+  "snapshot_id": "2026-11-19T14:52:57.141439+00:00",
+  "collected_at": "2026-11-19T14:52:57.141439+00:00",
+  "checklist_version": "1.2",
+  "prompt_version": null,
+  "model_version": "claude-opus-5",
+  "scope": "2 публикаций, 0 актуальных",
+  "passport": {
+    "availability": [
+      {
+        "source_type": "P",
+        "availability_status": "fetched",
+        "discovered_count": 1,
+        "fetched_count": 1,
+        "processed_count": 1,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "C",
+        "availability_status": "fetched",
+        "discovered_count": 2,
+        "fetched_count": 2,
+        "processed_count": 2,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "H",
+        "availability_status": "confirmed_absent",
+        "discovered_count": 0,
+        "fetched_count": 0,
+        "processed_count": 0,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "S",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "Stories не входят в объём первой версии",
+        "truncation_kind": null
+      },
+      {
+        "source_type": "M",
+        "availability_status": "partial",
+        "discovered_count": null,
+        "fetched_count": 9,
+        "processed_count": 9,
+        "truncation_reason": "актор отдаёт до 15 комментариев на публикацию, общее число неизвестно",
+        "truncation_kind": "scope"
+      },
+      {
+        "source_type": "R",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "переходы внутри Instagram не выполняются: сообщения, заявки и платежи не отправляются",
+        "truncation_kind": null
+      }
+    ],
+    "units": [
+      {
+        "source_id": "P:profile",
+        "source_type": "P",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": "https://www.instagram.com/dlana.l/",
+        "text": "Lana Djikirba SMM IT AI automation\nBusiness analyst, Tinkoff, Doctis, PwC\nautomation for blogs and businesses",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:B-5OdEkFddt",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2020-04-12T20:25:42.000Z",
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": "https://www.instagram.com/p/B-5OdEkFddt/",
+        "text": "Crowd #genoves",
+        "ocr": "Bders EXPORT\ngenovés\n18\nХуан Геновес\nТечение. 2018\nХолст, акрил\nJuan Genoves\nFlow. 2018\nFlujo\nAcrylic on canvas",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:B4Ir-2alZu7",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2019-10-27T20:52:34.000Z",
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": "https://www.instagram.com/p/B4Ir-2alZu7/",
+        "text": "Где-то недалеко от Велигамы, 15 августа ‘19, 15:01",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B-5OdEkFddt:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "💋💋❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "Моя красивая❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "Вот набросала тебе пару строк для подписи😂\n\nСчастье я вижу в свободе,\nДушу свою ловлю я в полете!\nПеред взором раскрыты просторы,\nИ сердцу приятны свободы узоры!",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "Красивый мой человек",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "💘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "👍🏻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B4Ir-2alZu7:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T14:52:57.141439+00:00",
+        "permalink": null,
+        "text": "Тут прекрасно все😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "offer_none",
+      "name": "Продукт не найден",
+      "niche": "Автоматизация процессов для блогов и бизнеса с помощью IT/AI, SMM-направление; бизнес-анализ",
+      "audience": "Владельцы блогов и бизнесов, которым нужна автоматизация",
+      "benefit": null,
+      "target_action": null,
+      "inference_notes": "В доступных материалах продукт не найден. Проверки продукта не выполнены.",
+      "criteria": [
+        {
+          "criterion_id": "1.1",
+          "offer_id": "offer_none",
+          "block": 1,
+          "title": "Понятно ли, для кого продукт?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Назван круг адресатов, но без задачи или ситуации, по которой покупатель поймёт, относится ли продукт к нему: automation for blogs and businesses",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "automation for blogs and businesses"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "audience",
+            "audience_features"
+          ],
+          "evaluation_method": "Модель выделяет признаки адресата и цитаты; код применяет рубрику к подтверждённым полям.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "1.2",
+          "offer_id": "offer_none",
+          "block": 1,
+          "title": "Называет ли блог задачи и проблемы аудитории?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Потребности названы только обобщениями без предмета: автоматизация для блогов и бизнеса",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "automation for blogs and businesses"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7",
+            "M:B-5OdEkFddt:0",
+            "M:B4Ir-2alZu7:0",
+            "M:B4Ir-2alZu7:1",
+            "M:B4Ir-2alZu7:2",
+            "M:B4Ir-2alZu7:3",
+            "M:B4Ir-2alZu7:4",
+            "M:B4Ir-2alZu7:5",
+            "M:B4Ir-2alZu7:6",
+            "M:B4Ir-2alZu7:7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "1.2",
+              "metric_name": "Конкретных потребностей из названных",
+              "matched_count": 0,
+              "evaluated_count": 1,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [
+                "автоматизация для блогов и бизнеса"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "M"
+          ],
+          "extraction_fields": [
+            "audience_tasks",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель выделяет названные задачи и уровень конкретности; обязательна цитата.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.1",
+          "offer_id": "offer_none",
+          "block": 2,
+          "title": "Сказано ли, чем автор или продукт отличается от других?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названа конкретная особенность: SMM, IT, AI-автоматизация; опыт бизнес-аналитика в известных компаниях",
+          "why": "Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Lana Djikirba SMM IT AI automation"
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "Business analyst, Tinkoff, Doctis, PwC"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.1",
+              "metric_name": "Раскрытых особенностей из названных",
+              "matched_count": 2,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [
+                "SMM, IT, AI-автоматизация",
+                "опыт бизнес-аналитика в известных компаниях"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "features",
+            "generic_epithets"
+          ],
+          "evaluation_method": "Модель извлекает особенности и отделяет общие эпитеты от раскрытых признаков.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.2",
+          "offer_id": "offer_none",
+          "block": 2,
+          "title": "Объяснено ли, что эти отличия дают клиенту?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Для названных конкретных особенностей польза покупателю не объяснена.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.2",
+              "metric_name": "Особенностей с объяснённой пользой",
+              "matched_count": 0,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "feature_benefit_pairs"
+          ],
+          "evaluation_method": "Модель находит пары «особенность — польза»; код проверяет зависимость от 2.1.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.1",
+          "offer_id": "offer_none",
+          "block": 3,
+          "title": "Понятно ли по шапке, кто автор и что он продаёт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "По шапке определяются оба элемента: кто представлен и что продаётся.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Lana Djikirba SMM IT AI automation\nBusiness analyst, Tinkoff, Doctis, PwC"
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "automation for blogs and businesses"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "who_element",
+            "offer_element"
+          ],
+          "evaluation_method": "Модель извлекает два элемента первого экрана; код считает заполненные элементы.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.2",
+          "offer_id": "offer_none",
+          "block": 3,
+          "title": "Говорит ли шапка, что человек получит от подписки или покупки?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "promise",
+            "applicability"
+          ],
+          "evaluation_method": "Модель находит в шапке обещание пользы: что получит подписчик или покупатель.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.1",
+          "offer_id": "offer_none",
+          "block": 4,
+          "title": "Ведёт ли ссылка туда, куда обещает подпись?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "link_purpose",
+            "destination_content"
+          ],
+          "evaluation_method": "Модель сравнивает назначение и содержание; код проверяет наличие реального источника перехода.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.2",
+          "offer_id": "offer_none",
+          "block": 4,
+          "title": "Понятен ли следующий шаг после перехода?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "R"
+          ],
+          "extraction_fields": [
+            "next_action",
+            "execution_means"
+          ],
+          "evaluation_method": "Вне объёма автоматической проверки: единственный источник — материалы после перехода. Дополнительный анализ воронки проводится вручную по запросу.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.3",
+          "offer_id": "offer_none",
+          "block": 4,
+          "title": "Есть ли понятная ссылка на запись или контакт?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В профиле нет ни одной ссылки. Нужна хотя бы одна — основная, которая ведёт на запись или контакт.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "link_titles",
+            "link_purposes",
+            "primary_goal"
+          ],
+          "evaluation_method": "Код считает ссылки, модель различает назначения по их названиям в профиле. Страницы перехода не открываются.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.4",
+          "offer_id": "offer_none",
+          "block": 4,
+          "title": "Можно ли пройти путь до записи без тупиков?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "required_steps",
+            "step_availability"
+          ],
+          "evaluation_method": "Код/адаптер фиксирует доступность шагов; модель интерпретирует маршрут. Ошибки сборщика отделены.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.1",
+          "offer_id": "offer_none",
+          "block": 5,
+          "title": "Рассказано ли в профиле, кто автор?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Описаны деятельность или роль, но не раскрыто, кто стоит за продуктом и чем занимается.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Lana Djikirba SMM IT AI automation\nBusiness analyst, Tinkoff, Doctis, PwC"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "P",
+            "C"
+          ],
+          "extraction_fields": [
+            "author_presentation",
+            "activity"
+          ],
+          "evaluation_method": "Модель извлекает представление автора/компании и деятельность; название актуального само по себе недостаточно.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.2",
+          "offer_id": "offer_none",
+          "block": 5,
+          "title": "Объяснено ли, как проходит работа или как пользоваться продуктом?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Порядок взаимодействия или способ использования продукта не описан.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7",
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "C",
+            "P"
+          ],
+          "extraction_fields": [
+            "process_steps",
+            "missing_transitions"
+          ],
+          "evaluation_method": "Модель извлекает содержание работы и фиксирует конкретные пропуски. Призывы и способы получения («напиши слово», «забери», ссылка на бота) этапом не считаются — это доступ, а не продукт.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.3",
+          "offer_id": "offer_none",
+          "block": 5,
+          "title": "Есть ли в актуальных отзывы клиентов?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В профиле нет актуальных.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "reviews"
+          ],
+          "evaluation_method": "Модель читает содержимое папок и отмечает отзывы: слова клиента о работе с автором. Название папки само по себе недостаточно. Истории результата клиента — это кейсы, они разбираются в блоке «Кейсы» (6.2–6.4).",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.4",
+          "offer_id": "offer_none",
+          "block": 5,
+          "title": "Проводят ли актуальные через все 5 этапов прогрева?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В профиле нет актуальных.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "warmup_types"
+          ],
+          "evaluation_method": "Модель размечает содержимое папок по пяти блокам архитектуры прогрева, код сводит, сколько блоков из пяти закрыто.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.1",
+          "offer_id": "offer_none",
+          "block": 6,
+          "title": "Подтверждён ли чем-то опыт автора?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Ни релевантных материалов, подкрепляющих опыт, ни конкретной цифры опыта или результата в био не найдено.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "trust_materials",
+            "bio_numeric_claims"
+          ],
+          "evaluation_method": "Код извлекает кандидаты чисел из био; модель определяет их смысл и релевантность, а также иные основания доверия; код начисляет 0/2.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.2",
+          "offer_id": "offer_none",
+          "block": 6,
+          "title": "Сказано ли в кейсах, с чем пришёл клиент?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_initial_task"
+          ],
+          "evaluation_method": "Модель объединяет материалы в кейсы и размечает исходную задачу; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.3",
+          "offer_id": "offer_none",
+          "block": 6,
+          "title": "Сказано ли в кейсах, что делали?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_actions"
+          ],
+          "evaluation_method": "Модель размечает действия в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.4",
+          "offer_id": "offer_none",
+          "block": 6,
+          "title": "Можно ли проверить итог в кейсах?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_concrete_outcome"
+          ],
+          "evaluation_method": "Модель размечает конкретность итога в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.1",
+          "offer_id": "offer_none",
+          "block": 7,
+          "title": "Ведут ли публикации к продукту и задачам покупателей?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В разобранной выборке из 2 материалов содержательно связанных с продуктом нет.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Связанных материалов из разобранных",
+              "matched_count": 0,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "related_items",
+            "item_dates",
+            "content_functions"
+          ],
+          "evaluation_method": "Модель размечает связь и функции контента; код удаляет дубли, считает даты и доли.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.2",
+          "offer_id": "offer_none",
+          "block": 7,
+          "title": "Есть ли в публикациях ответы на вопросы из комментариев?",
+          "status": "insufficient_data",
+          "score": null,
+          "applicability_reason": null,
+          "limitation": "Вопросов покупателей в разобранных комментариях не найдено.",
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7",
+            "M:B-5OdEkFddt:0",
+            "M:B4Ir-2alZu7:0",
+            "M:B4Ir-2alZu7:1",
+            "M:B4Ir-2alZu7:2",
+            "M:B4Ir-2alZu7:3",
+            "M:B4Ir-2alZu7:4",
+            "M:B4Ir-2alZu7:5",
+            "M:B4Ir-2alZu7:6",
+            "M:B4Ir-2alZu7:7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "S",
+            "M"
+          ],
+          "extraction_fields": [
+            "questions",
+            "answer_status"
+          ],
+          "evaluation_method": "Модель формирует и фиксирует вопросы, затем ищет ответы; код применяет рубрику и считает покрытие.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.3",
+          "offer_id": "offer_none",
+          "block": 7,
+          "title": "Выходят ли публикации хотя бы раз в неделю?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "За последние 8 недель ни одной публикации; последняя — 12.04.2020.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.3",
+              "metric_name": "Недели с публикациями за последние 8 недель",
+              "matched_count": 0,
+              "evaluated_count": 8,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "item_dates"
+          ],
+          "evaluation_method": "Код делит последние 8 недель до даты сбора на недели и считает, в скольких из них вышла хотя бы одна публикация — карусель, Reels или фото; если выборка короче, — за период, который она покрывает.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.1",
+          "offer_id": "offer_none",
+          "block": 10,
+          "title": "Понятно ли, что даст продукт?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Продукт в профиле не найден: не названо, что продаётся и как это купить.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "benefit",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель извлекает пользу и уровень конкретности.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.2",
+          "offer_id": "offer_none",
+          "block": 10,
+          "title": "Понятно ли, что входит в продукт?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Продукт в профиле не найден: не названо, что продаётся и как это купить.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "composition_checklist",
+            "found_elements"
+          ],
+          "evaluation_method": "Модель фиксирует нужные элементы состава, затем ищет их; код проверяет заполненность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.3",
+          "offer_id": "offer_none",
+          "block": 10,
+          "title": "Указана ли цена или как её узнать?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Продукт в профиле не найден: не названо, что продаётся и как это купить.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "price",
+            "price_request_instruction"
+          ],
+          "evaluation_method": "Модель извлекает цену или инструкцию расчёта; код применяет рубрику.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.4",
+          "offer_id": "offer_none",
+          "block": 10,
+          "title": "Понятно ли, как купить или записаться?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Продукт в профиле не найден: не названо, что продаётся и как это купить.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:B-5OdEkFddt",
+            "C:B4Ir-2alZu7"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "target_action",
+            "channel",
+            "cta_types"
+          ],
+          "evaluation_method": "Модель извлекает действие и канал с типом CTA; код проверяет комплектность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        }
+      ],
+      "totals": {
+        "full_count": 2,
+        "partial_count": 3,
+        "failed_count": 13,
+        "unknown_count": 1,
+        "not_applicable_count": 6,
+        "evaluated_count": 18,
+        "earned_points": 7,
+        "available_points": 36,
+        "score_percent": 19.4,
+        "fully_met_percent": 11.1,
+        "coverage_percent": 94.7,
+        "captions": {
+          "score": "Набрано 19,4% доступных баллов: 7 из 36",
+          "fully_met": "Полностью выполнено 11,1% требований: 2 из 18",
+          "coverage": "Проверено 18 из 19 пунктов, требующих проверки: 94,7%"
+        },
+        "diagnosis": "По проверенным пунктам: полностью выполнено 2 из 18, частично — 3, не выполнено — 13. Ещё 1 пункт проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 6."
+      },
+      "block_totals": {
+        "1": {
+          "full_count": 0,
+          "partial_count": 2,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "2": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "3": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "4": {
+          "full_count": 0,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 0,
+          "available_points": 2,
+          "score_percent": 0.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 0% доступных баллов: 0 из 2",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "5": {
+          "full_count": 0,
+          "partial_count": 1,
+          "failed_count": 3,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 1,
+          "available_points": 8,
+          "score_percent": 12.5,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 12,5% доступных баллов: 1 из 8",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        },
+        "6": {
+          "full_count": 0,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 0,
+          "available_points": 2,
+          "score_percent": 0.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 0% доступных баллов: 0 из 2",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "7": {
+          "full_count": 0,
+          "partial_count": 0,
+          "failed_count": 2,
+          "unknown_count": 1,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 0,
+          "available_points": 4,
+          "score_percent": 0.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 66.7,
+          "captions": {
+            "score": "Набрано 0% доступных баллов: 0 из 4",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 2",
+            "coverage": "Проверено 2 из 3 пунктов, требующих проверки: 66,7%"
+          }
+        },
+        "10": {
+          "full_count": 0,
+          "partial_count": 0,
+          "failed_count": 4,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 0,
+          "available_points": 8,
+          "score_percent": 0.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 0% доступных баллов: 0 из 8",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": {
+    "warmups": {
+      "available": true,
+      "intro": "Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.",
+      "paid_note": "",
+      "types": [
+        {
+          "id": "niche",
+          "name": "на нишу",
+          "question": "Мне это вообще зачем?",
+          "cover": "Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.",
+          "gap": "Аудитория не признала проблему — продукт воспринимается как навязывание.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "expert",
+          "name": "на эксперта",
+          "question": "Почему именно он?",
+          "cover": "Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.",
+          "gap": "Продукт может быть нужен, но доверия к автору нет.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "product",
+          "name": "на продукт",
+          "question": "Что я получу и как это работает?",
+          "cover": "Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.",
+          "gap": "Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "objection",
+          "name": "на возражения",
+          "question": "Дорого, не сработает, нет времени",
+          "cover": "Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.",
+          "gap": "Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        }
+      ],
+      "folders_total": 0,
+      "feed_total": 2,
+      "pinned_known": false,
+      "pinned_note": "Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.",
+      "summary": "В актуальных не закрыт ни один тип прогрева — новый посетитель не получает ответа ни на один вопрос. Нигде не найдено: на нишу, на эксперта, на продукт, на возражения.",
+      "scope": ""
+    },
+    "cases": {
+      "available": true,
+      "intro": "Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.",
+      "total": 0,
+      "client": 0,
+      "author": 0,
+      "unknown": 0,
+      "parts_client": [
+        {
+          "id": "point_a",
+          "name": "Исходная задача",
+          "what": "с чем пришёл клиент, что не получалось",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "path",
+          "name": "Что делали",
+          "what": "шаги и решения, а не «мы помогли»",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "point_b",
+          "name": "Конкретный итог",
+          "what": "проверяемый результат: число с единицами и периодом либо наблюдаемое изменение",
+          "n": 0,
+          "total": 0
+        }
+      ],
+      "rows": [],
+      "trust": [],
+      "summary": "Историй с результатом в разобранных материалах не найдено. Оснований доверия в материалах тоже не найдено.",
+      "scope": ""
+    },
+    "lines": {
+      "available": true,
+      "total": 2,
+      "unassigned": 0,
+      "collected": 2,
+      "dropped": 0,
+      "dropped_why": "",
+      "period": "с 27 октября 2019 по 12 апреля 2020",
+      "sample": 2,
+      "scope": "",
+      "rows": [
+        {
+          "name": "Искусство и выставки",
+          "description": "Публикации с работами художников и фрагментами экспозиций (например, холст Хуана Геновеса).",
+          "count": 1,
+          "share": 50.0,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2020-04-12",
+          "last": "2020-04-12",
+          "items": [
+            {
+              "id": "C:B-5OdEkFddt",
+              "date": "2020-04-12",
+              "url": "https://www.instagram.com/p/B-5OdEkFddt/",
+              "text": "Crowd #genoves · Bders EXPORT genovés 18 Хуан Геновес Течение. 2018 Холст, акрил Juan Genoves Flow. 2018 Flujo Acrylic on canvas",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 6.99
+            }
+          ],
+          "er": {
+            "min": 6.99,
+            "max": 6.99,
+            "med": 6.99,
+            "avg": 6.99,
+            "n": 1
+          },
+          "likes": {
+            "avg": 54,
+            "med": 54,
+            "n": 1
+          },
+          "comments": {
+            "avg": 1,
+            "med": 1,
+            "n": 1
+          },
+          "views": null
+        },
+        {
+          "name": "Путешествия и личные кадры",
+          "description": "Личные снимки с указанием места и времени, вроде побережья рядом с Велигамой.",
+          "count": 1,
+          "share": 50.0,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2019-10-27",
+          "last": "2019-10-27",
+          "items": [
+            {
+              "id": "C:B4Ir-2alZu7",
+              "date": "2019-10-27",
+              "url": "https://www.instagram.com/p/B4Ir-2alZu7/",
+              "text": "Где-то недалеко от Велигамы, 15 августа ‘19, 15:01",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 17.66
+            }
+          ],
+          "er": {
+            "min": 17.66,
+            "max": 17.66,
+            "med": 17.66,
+            "avg": 17.66,
+            "n": 1
+          },
+          "likes": {
+            "avg": 126,
+            "med": 126,
+            "n": 1
+          },
+          "comments": {
+            "avg": 13,
+            "med": 13,
+            "n": 1
+          },
+          "views": null
+        }
+      ],
+      "summary": "2 материалов распределились по 2 линиям. Лид-магнит есть в 0.0% материалов.",
+      "intro": "Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.",
+      "note": "Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."
+    },
+    "feed_warmups": {
+      "available": true,
+      "total": 2,
+      "rows": [
+        {
+          "key": "niche",
+          "name": "Ниша и проблема",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "expert",
+          "name": "Эксперт",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "personality",
+          "name": "Личность",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "product",
+          "name": "Продукт",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "objection",
+          "name": "Возражения",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "none": 2,
+      "lm_only": 0,
+      "summary": "Из 2 публикаций ленты: ниша и проблема — 0, эксперт — 0, личность — 0, продукт — 0, возражения — 0. Не прогревают ни одну строку: 2. Без единой публикации: ниша и проблема, эксперт, личность, продукт, возражения.",
+      "note": "Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается."
+    }
+  }
+}

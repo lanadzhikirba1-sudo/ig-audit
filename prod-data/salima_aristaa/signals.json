@@ -1,0 +1,1113 @@
+{
+  "profile": {
+    "who_element": {
+      "found": true,
+      "quote": "Салима | английский язык онлайн",
+      "source_id": "profile_bio"
+    },
+    "offer_element": {
+      "found": true,
+      "quote": "английский язык онлайн",
+      "source_id": "profile_bio"
+    },
+    "subscription_invited": false,
+    "content_function_claimed": false,
+    "service_page": false,
+    "promise": {
+      "found": false,
+      "quote": "",
+      "source_id": ""
+    },
+    "offer_in_bio": true,
+    "bio_numeric_claims": [],
+    "contradiction": "",
+    "links": [
+      {
+        "url": "https://tinyurl.com/mrz4ty44",
+        "title": "Запишись на пробный урок",
+        "purpose": "Запись на пробный урок английского",
+        "purpose_clear": true,
+        "is_primary": true
+      }
+    ],
+    "primary_goal_stated": true
+  },
+  "page": {
+    "addressee": {
+      "designated": true,
+      "only_everyone": false,
+      "category": {
+        "found": true,
+        "quote": "Делюсь бесплатным полезным ресурсом для изучающих языки",
+        "source_id": "18126337174350276"
+      },
+      "situation_or_task": {
+        "found": true,
+        "quote": "Возраст: 14+",
+        "source_id": "18126337174350276"
+      }
+    },
+    "audience_tasks": [
+      {
+        "value": "изучение английского языка онлайн",
+        "specificity": "concrete",
+        "quote": "Салима | английский язык онлайн",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "освоить базовые темы, которые не давались со школы",
+        "specificity": "concrete",
+        "quote": "У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен.",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "научиться обходиться без переводчика в профессиональных текстах",
+        "specificity": "concrete",
+        "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "разобраться в разговорных и сленговых выражениях",
+        "specificity": "concrete",
+        "quote": "Как сказать по-английски «подвези меня»? Give me a lift.",
+        "source_id": "Df69DsANVXR"
+      },
+      {
+        "value": "понимать вежливые, но токсичные английские фразы",
+        "specificity": "concrete",
+        "quote": "Фразы на английском, которые звучат вежливо, однако токсичны.",
+        "source_id": "DfUbgWypE6B"
+      }
+    ],
+    "trust_materials": [
+      {
+        "kind": "review",
+        "summary": "отзыв ученицы о прогрессе за полгода",
+        "quote": "★5 София Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен.",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "развёрнутый отзыв ученика о преподавании",
+        "quote": "★5 Алексей Если тезисно: Салима — один из самых профессиональных, грамотных и ответственных преподавателей, которых я встречал.",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "сообщения учеников о прогрессе и уроках",
+        "quote": "Я чувствую заметный прогресс в обучении! С вами становлюсь лучше",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "отзыв ученицы-врача об отсутствии нужды в переводчике",
+        "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "долгое онлайн-обучение ученицы",
+        "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "demonstration",
+        "summary": "разбор фраз о поездке на английском",
+        "quote": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to. Высади меня. Drop me off.",
+        "source_id": "Df69DsANVXR",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "demonstration",
+        "summary": "разбор вежливых, но токсичных фраз",
+        "quote": "Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание.",
+        "source_id": "DfUbgWypE6B",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "work_example",
+        "summary": "подготовка уроков, асинхронов, проверка домашки",
+        "quote": "уроки подготовила асинхроны выслала домашку проверила",
+        "source_id": "18126337174350276",
+        "relevant_to_offer": true
+      }
+    ],
+    "features": [
+      {
+        "value": "онлайн-формат занятий английским",
+        "specificity": "concrete",
+        "quote": "Салима | английский язык онлайн",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "асинхронные задания в дополнение к урокам",
+        "specificity": "concrete",
+        "quote": "уроки подготовила асинхроны выслала домашку проверила",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "работа на платформе ProgressMe с вводным уроком",
+        "specificity": "concrete",
+        "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct NEW.PROGRESSME.RU",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "обучение с 14 лет",
+        "specificity": "concrete",
+        "quote": "Возраст: 14+",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "включение современного сленга в занятия",
+        "specificity": "concrete",
+        "quote": "Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует.",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "необычные задания на уроках",
+        "specificity": "concrete",
+        "quote": "Спасибо за вдохновение и необычные задания - учиться у вас кайф!",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "рекомендация ресурса для самостоятельной практики",
+        "specificity": "concrete",
+        "quote": "Делюсь бесплатным полезным ресурсом для изучающих языки ANYLANG.NET Здесь удобно читать книги и статьи в оригинале, смотреть видео, общаться с AI учителем",
+        "source_id": "18126337174350276"
+      },
+      {
+        "value": "индивидуальный подход",
+        "specificity": "generic",
+        "quote": "Индивидуальный подход, искренняя вовлечённость и желание не просто провести урок, а действительно научить.",
+        "source_id": "18126337174350276"
+      }
+    ],
+    "features_unknown": false,
+    "feature_benefit_pairs": [
+      {
+        "feature": "включение современного сленга в занятия",
+        "benefit": "мотивация учиться",
+        "link_explained": true,
+        "quote": "Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует.",
+        "source_id": "18126337174350276"
+      },
+      {
+        "feature": "атмосфера уюта и комфорта на занятиях",
+        "benefit": "не боишься ошибаться и задавать вопросы",
+        "link_explained": true,
+        "quote": "Салима умеет создать ощущение уюта и комфорта, когда совершенно не боишься ошибаться или задавать глупые вопросы",
+        "source_id": "18126337174350276"
+      },
+      {
+        "feature": "терпение и повторные объяснения",
+        "benefit": "освоение тем, не дававшихся со школы",
+        "link_explained": true,
+        "quote": "Особенно хочу отметить терпение преподавателя, объяснять одно и тоже по многу раз.",
+        "source_id": "18126337174350276"
+      },
+      {
+        "feature": "ресурс ANYLANG.NET с выбором уровня сложности",
+        "benefit": "удобное чтение и просмотр в оригинале",
+        "link_explained": true,
+        "quote": "Здесь удобно читать книги и статьи в оригинале, смотреть видео, общаться с AI учителем ... Контент можно выбирать по уровню сложности",
+        "source_id": "18126337174350276"
+      }
+    ],
+    "author_presentation": {
+      "level": "substantive",
+      "value": "Салима — преподаватель английского языка онлайн, ведёт уроки, асинхронные задания и проверку домашних работ, работает на платформе ProgressMe",
+      "quote": "Салима | английский язык онлайн ➡️ Запись на занятия",
+      "source_id": "profile_bio"
+    },
+    "process": {
+      "level": "partial",
+      "steps": [
+        "вводный пробный урок по заявке",
+        "уроки с преподавателем онлайн",
+        "асинхронные задания",
+        "домашние задания с проверкой преподавателем"
+      ],
+      "missing_transition": "не объяснено, как строится само обучение после вводного урока: длительность и частота занятий, программа по уровням, из чего состоит урок",
+      "quote": "уроки подготовила асинхроны выслала домашку проверила",
+      "source_id": "18126337174350276"
+    }
+  },
+  "offers": {
+    "offers": [
+      {
+        "offer_id": "offer_1",
+        "benefit": {
+          "level": "generic",
+          "value": "Обучение английскому онлайн: по отзывам — освоение основных тем, прогресс в обучении, разговорные фразы и сленг; конкретный измеримый результат самим автором не заявлен",
+          "quote": "Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен.",
+          "source_id": "18126337174350276",
+          "gap": "Нет описания от автора, какой уровень/навык достигается, за какой срок и какие задачи решает курс (экзамен, разговор, работа); польза подана только через эмоциональные отзывы учеников"
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": true,
+          "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct",
+          "source_id": "18126337174350276"
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "А по этой ссылке можно записаться на пробное занятие",
+          "source_id": "18126337174350276"
+        },
+        "channel": {
+          "found": true,
+          "quote": "Также вы можете связаться мной в direct",
+          "source_id": "18126337174350276"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат занятий (индивидуально/группа, онлайн-платформа)",
+              "reason": "Покупатель урока должен понимать, как именно проходит обучение и где"
+            },
+            {
+              "element": "Длительность и периодичность занятий",
+              "reason": "Объём услуги обучения измеряется временем урока и частотой в неделю"
+            },
+            {
+              "element": "Уровни или целевая программа обучения (с нуля, разговорный, экзамены)",
+              "reason": "Для языковых занятий важно, подходит ли программа уровню ученика"
+            },
+            {
+              "element": "Что входит в пакет: домашние задания, проверка, дополнительные материалы",
+              "reason": "Определяет реальное наполнение услуги помимо самого урока"
+            },
+            {
+              "element": "Наличие и условия пробного/вводного урока",
+              "reason": "Вводный урок — отдельный элемент состава, влияющий на старт обучения"
+            },
+            {
+              "element": "Сроки или примеры длительности курса",
+              "reason": "Ученику нужен ориентир, сколько продлится обучение"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Формат занятий (онлайн, платформа)",
+              "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн",
+              "source_id": "18126337174350276"
+            },
+            {
+              "element": "Что входит: асинхронные уроки, домашние задания с проверкой",
+              "quote": "уроки подготовила асинхроны выслала домашку проверила",
+              "source_id": "18126337174350276"
+            },
+            {
+              "element": "Наличие пробного/вводного урока",
+              "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct",
+              "source_id": "18126337174350276"
+            },
+            {
+              "element": "Ограничение по возрасту учеников",
+              "quote": "Возраст: 14+",
+              "source_id": "18126337174350276"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "длительность и периодичность занятий, уровни и программа обучения, сроки или пример длительности курса, состав пакета материалов"
+        },
+        "cta": [
+          {
+            "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct",
+            "source_id": "18126337174350276",
+            "action": "Оставить заявку на вводный урок / узнать подробнее",
+            "channel": "Платформа по ссылке, Direct",
+            "types": [
+              "product_enquiry",
+              "purchase_or_booking"
+            ]
+          },
+          {
+            "quote": "А по этой ссылке можно записаться на пробное занятие",
+            "source_id": "18126337174350276",
+            "action": "Записаться на пробное занятие",
+            "channel": "Ссылка (PROGRESSME.RU)",
+            "types": [
+              "purchase_or_booking"
+            ]
+          },
+          {
+            "quote": "Также вы можете связаться мной в direct",
+            "source_id": "18126337174350276",
+            "action": "Связаться с автором",
+            "channel": "Direct",
+            "types": [
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "➡️ Запись на занятия",
+            "source_id": "profile_bio",
+            "action": "Записаться на занятия по ссылке в шапке",
+            "channel": "Ссылка в профиле",
+            "types": [
+              "purchase_or_booking"
+            ]
+          },
+          {
+            "quote": "Открыт донабор на 2025г",
+            "source_id": "18126337174350276",
+            "action": "Записаться в рамках донабора",
+            "channel": "Не указан",
+            "types": [
+              "purchase_or_booking"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "content": {
+    "items": [
+      {
+        "source_id": "Df69DsANVXR",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration",
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to.",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Высади меня. Drop me off. Забери меня откуда-то. Pick me up. И просто ехать будет drive.",
+            "target": ""
+          }
+        ],
+        "line": "Разговорные фразы английского",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DfzkS9qp_Zt",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Разговорные фразы английского",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DfZr33jp85T",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Танцы и латина",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DfUbgWypE6B",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration",
+          "audience_task"
+        ],
+        "duplicate_of": "",
+        "quote": "Фразы на английском, которые звучат вежливо, однако токсичны. Поехали.",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание.",
+            "target": ""
+          }
+        ],
+        "line": "Разговорные фразы английского",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DfIlD_hyOcO",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Поп-культура и образы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DfIjuadFps7",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Поп-культура и образы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DZa01A5DYMC",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DZayY3KNxkq",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DQz1DU2jWfM",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Городские зарисовки и повседневность",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DQzoINLjU6k",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DL2JB7RIsxZ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DLvTuhzof5k",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DLm8fAys9Go",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DJyFiO4oDXu",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DJxX3cWIsZQ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DHBYDxUoKyU",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Городские зарисовки и повседневность",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DAOvxzZIino",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C8ltqNfIlUo",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C8kkONSIHQE",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CvNmlDpImMQ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CQuEacNFJWH",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Личная жизнь и путешествия",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "B7WR0qyCiwa",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Танцы и латина",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "ByS2GaECAF7",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Городские зарисовки и повседневность",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "BjCMuZ-BWeN",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Танцы и латина",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "9rKljAxMSD",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Танцы и латина",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "5h3-HdRMfZ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Почему «молодец» (good for you) — это обидное? Разве good for you не переводится как «тебе повезло»?",
+        "origin_quote": "Почему молодец это обидное? И насколько я помню good for you - тебе повезло",
+        "origin_source_id": "DfUbgWypE6B",
+        "about_price_or_composition": false,
+        "answer_status": "partial",
+        "answer_quote": "Третья. Good for you. Молодец.",
+        "answer_source_id": "DfUbgWypE6B",
+        "missing_parts": "Не объяснено, в каком контексте фраза звучит токсично и почему, а также не разобран вариант перевода «тебе повезло»"
+      },
+      {
+        "text": "Где находится это место (такая красота)?",
+        "origin_quote": "😍😍😍😍 Ну где такая красота?",
+        "origin_source_id": "DQz1DU2jWfM",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      }
+    ]
+  },
+  "highlights": {
+    "folders": [
+      {
+        "id": "18265634251054516",
+        "title": "latino❤️‍🔥",
+        "summary": "Личные истории автора о танцах: бачата, поиск новой школы после закрытия старой, занятия латиной с конкретными преподавателями и планы танцевать в старости.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Сегодня попробовала бачату\nНашла новую школу после закрытия старой\nВ планах танцевать и в старости 🖤",
+            "belief": "Салима — просто преподаватель английского → у неё есть своя жизнь и увлечение танцами, которое она ведёт годами",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "в поисках сольной латины в Москве пересматриваю веселые сухумские занятия с @IAM_ALEXPEREZZ",
+            "belief": "автор далёкий человек → автор сама продолжает учиться и искать занятия, делится личным поиском",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ],
+        "topics": [
+          "other"
+        ]
+      },
+      {
+        "id": "18221501878344340",
+        "title": ".",
+        "summary": "Разрозненные личные кадры с датами: воспоминание 2019 года о мечте об автомобиле, поход к парикмахеру, такси — бытовая хроника без темы обучения.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "4 ИЮНЯ 2019 Г.\nюная автомобилистка мечтает о белой мбв",
+            "belief": "об авторе ничего не известно вне работы → у автора есть личная история, мечты и быт, которыми она делится",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ],
+        "topics": [
+          "other"
+        ]
+      },
+      {
+        "id": "18126337174350276",
+        "title": "teacher",
+        "summary": "Рабочие будни преподавателя английского: подготовка уроков, бесплатный ресурс для изучения языков, лексика, встреча с ученицей, набор на занятия и подборка отзывов учеников.",
+        "reviews": [
+          {
+            "kind": "review",
+            "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗 (на фоне статьи FIBROIDS AND INFERTILITY)",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": true
+          },
+          {
+            "kind": "review",
+            "quote": "I have started the lesson tired, but at the end of the lesson I get full of energy. Thnx!))) 💗🌸",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Спасибо за вдохновение и необычные задания - учиться у вас кайф!\nУрок — огонь!\n\nвы лучшая учительница ❤️",
+            "point_a": false,
+            "actions": false,
+            "outcome": false,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Я чувствую заметный прогресс в обучении!\nС вами становлюсь лучше",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Любые трудности - не помеха, если вы рядом ❤️ 14:54\nС вами — нестрашно",
+            "point_a": false,
+            "actions": false,
+            "outcome": false,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "I am glad to learn English with you 💗🌺🌸🌼",
+            "point_a": false,
+            "actions": false,
+            "outcome": false,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "София: Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен. Особенно хочу отметить терпение преподавателя, объяснять одно и тоже по многу раз... Всем рекомендую, очень комфортно и все понятно на занятиях.",
+            "point_a": true,
+            "actions": true,
+            "outcome": true,
+            "outcome_concrete": true
+          },
+          {
+            "kind": "review",
+            "quote": "Алексей: Салима — один из самых профессиональных, грамотных и ответственных преподавателей, которых я встречал... Индивидуальный подход, искренняя вовлечённость и желание не просто провести урок, а действительно научить... Однозначно 11/10",
+            "point_a": false,
+            "actions": true,
+            "outcome": false,
+            "outcome_concrete": false
+          }
+        ],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "к началу новой рабочей недели готова\n\nуроки подготовила\nасинхроны выслала\nдомашку проверила",
+            "belief": "преподаватель просто проводит уроки → за занятиями стоит системная подготовка: асинхронные задания, проверка домашней работы",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн ⭐",
+            "belief": "онлайн-занятия поверхностны и кратковременны → с преподавателем занимаются подолгу, вплоть до личных встреч",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "Открыт донабор на 2025г\n\nУзнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct\n\nNEW.PROGRESSME.RU",
+            "belief": "непонятно, как начать заниматься → есть платформа, вводный урок и понятный способ оставить заявку",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "method",
+            "quote": "Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует",
+            "belief": "занятия — это скучная школьная программа → в уроках есть живой современный язык и нестандартные задания, что мотивирует продолжать",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ],
+        "topics": [
+          "about"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Без viewport телефон рисует страницу шириной 980 px и сжимает её:
+     в Telegram и мобильном браузере отчёт выглядел мелким (28.10.2026). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Отчёт по блогу</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка, три вкладки, нижняя панель навигации.
+   Экран «Проверки» уходит в карточку элемента и возвращается назад. */
+:root{
+  /* Палитра Instagram: нейтральные поверхности приложения плюс фирменный
+     градиент. Градиент — только акцент: кольцо аватара, активная вкладка,
+     карточка первого шага. На тексте он не используется, иначе читать
+     отчёт на несколько экранов невозможно. */
+  --bg:#fafafa; --card:#fff; --soft:#f7f7f7;
+  /* У Instagram вторичный серый #8e8e8e — на белом это 3,3 к 1, ниже нормы
+     читаемости. Отчёт читают, а не листают, поэтому затемнён до 5,3. */
+  --ink:#262626; --body:#3c3c43; --muted:#6e6e6e; --faint:#b0b0b0;
+  --line:#dbdbdb; --line-soft:#efefef;
+  --brand:#c13584; --brand-soft:#fdeef5;
+  --grad:linear-gradient(135deg,#405de6 0%,#833ab4 28%,#c13584 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  /* Оранжевый взят из самого градиента: внимание и бренд говорят одним
+     языком. Зелёный подобран к пурпурному, у Instagram своего нет. */
+  --warn:#c2410c; --warn-bg:#fff1e8; --ok:#00795c; --ok-bg:#e2f4ef;
+  --unk:#8e8e8e; --unk-bg:#f0f0f0;
+  --f:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+/* Базовый размер иконки. Без него инлайновый svg без width/height
+   растягивается до размера контейнера — стрелка «первого шага» занимала
+   пол-экрана. */
+svg{width:18px;height:18px;flex:0 0 auto}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.5 var(--f);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:0 16px 92px;min-height:100%}
+
+h1{font:700 25px/1.2 var(--f);color:var(--ink);margin:0;letter-spacing:-.02em}
+h2{font:700 19px/1.25 var(--f);color:var(--ink);margin:0 0 12px;
+  letter-spacing:-.01em}
+h3{font:600 15.5px/1.3 var(--f);color:var(--ink);margin:0}
+
+/* ── шапка ── */
+.top{display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 16px;gap:12px}
+.acct{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+/* Кольцо вокруг аватара — как у истории в Instagram. */
+.ava{width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:grid;
+  place-items:center;background:var(--grad);padding:2.5px;
+  font:700 16px/1 var(--f);letter-spacing:.02em;color:var(--brand)}
+.ava > span{width:100%;height:100%;border-radius:50%;background:var(--card);
+  display:grid;place-items:center}
+.acct .u{font:600 16px/1.3 var(--f);color:var(--ink)}
+.acct .c{font:400 13px/1.4 var(--f);color:var(--muted);margin-top:2px}
+
+/* ── вкладки ── */
+.tabs{display:flex;gap:6px;background:var(--line-soft);border-radius:12px;
+  padding:4px;margin-bottom:18px}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:transparent;
+  cursor:pointer;font:600 13.5px/1 var(--f);color:var(--muted);padding:10px 8px;
+  border-radius:9px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.tabs button[aria-selected=true]::after{content:"";display:block;height:2.5px;
+  border-radius:2px;background:var(--grad);margin:7px 10px -3px}
+.tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ── карточки ── */
+.card{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:5px 10px;font:600 11.5px/1 var(--f)}
+.pill svg{width:13px;height:13px;flex:0 0 13px}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.unknown,.pill.muted{background:var(--unk-bg);color:var(--unk)}
+.pill.soft{background:var(--brand-soft);color:var(--brand)}
+.pill.file{background:var(--brand-soft);color:var(--brand)}
+
+.lead{font:700 18px/1.35 var(--f);color:var(--ink);margin:12px 0 0;
+  letter-spacing:-.01em}
+.sub{font:400 14px/1.5 var(--f);color:var(--muted);margin:7px 0 0}
+
+/* ── сетка элементов ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;display:flex;flex-direction:column;
+  gap:9px;min-width:0}
+.tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tile .th{display:flex;align-items:center;gap:8px;min-width:0}
+.tile .th svg{width:17px;height:17px;flex:0 0 17px;color:var(--muted)}
+/* Название переносится, а не обрезается: «Доказательс…» не читается. */
+.tile .th b{font:600 14.5px/1.3 var(--f);color:var(--ink);min-width:0;
+  overflow-wrap:anywhere}
+.tile .th{align-items:flex-start}
+.tile .th svg,.tile .th .ch{margin-top:1px}
+.tile .th .ch{margin-left:auto;color:var(--faint);flex:0 0 auto}
+
+
+/* ── список проверок ── */
+.row{display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:14px;padding:15px 16px;
+  margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;
+  color:inherit}
+.row .num{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;
+  place-items:center;background:var(--brand-soft);color:var(--brand);
+  font:700 12.5px/1 var(--f)}
+.row .tx{min-width:0;flex:1 1 auto}
+.row .tx b{display:block;font:600 15px/1.3 var(--f);color:var(--ink)}
+.row .tx span{display:block;font:400 13px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.row .ch{color:var(--faint);flex:0 0 auto}
+
+/* ── детальный экран ── */
+.back{display:inline-flex;align-items:center;gap:7px;border:0;background:0;
+  cursor:pointer;color:var(--muted);font:600 13.5px/1 var(--f);padding:6px 0;
+  margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.info{display:flex;gap:11px;background:var(--brand-soft);border-radius:14px;
+  padding:14px 15px;margin-bottom:16px}
+.info svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.info b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink)}
+.info span{display:block;font:400 13.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px}
+
+.crit{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:15px 16px;margin-bottom:10px}
+.crit .ch{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.crit p{margin:9px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.crit p.why{color:var(--muted);font-size:13.5px}
+.crit details{margin-top:11px}
+.crit summary{font:600 12.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.crit summary::-webkit-details-marker{display:none}
+.crit summary::after{content:"+"}
+.crit details[open] summary::after{content:"–"}
+.crit .inner{margin-top:9px;padding:12px;background:var(--soft);
+  border-radius:10px}
+.crit .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em}
+.crit .inner p{margin:5px 0 0;font-size:13.5px}
+.crit .sep{height:1px;background:var(--line);margin:11px 0}
+.offers{margin:10px 0 0;padding:0;list-style:none}
+.offers li{padding:8px 0;border-top:1px solid var(--line-soft)}
+/* ── Архитектура прогрева: раскрывашка с инфографикой ──
+   Слева шкала «температуры» от холодного к горячему, справа пять аспектов
+   по порядку и в конце целевое действие. Без картинки: вёрстка
+   перестраивается под ширину телефона и тему. */
+.arch{margin:11px 0 0;border:1px solid var(--line-soft);border-radius:14px;
+  background:var(--card)}
+.arch > summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:9px;padding:13px 14px;font:600 14px/1.3 var(--f);color:var(--ink)}
+.arch > summary::-webkit-details-marker{display:none}
+.arch > summary svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.arch > summary::after{margin-left:auto;color:var(--brand);font-weight:600}
+.arch .ab{padding:0 14px 14px}
+.arch .def{margin:0;font:400 13.5px/1.55 var(--f);color:var(--body)}
+.ag{display:grid;grid-template-columns:30px 1fr;column-gap:12px;margin-top:14px}
+.ag .therm{grid-row:1 / span 7;width:8px;margin:0 auto;border-radius:6px;
+  background:linear-gradient(180deg,#5b8def 0%,#8f6be8 30%,#c13584 62%,#f77737 100%)}
+.ag .end{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;padding:2px 0 8px}
+.ag .st{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;
+  margin-bottom:7px;border-radius:11px;background:var(--soft)}
+.ag .st .n{flex:0 0 22px;height:22px;border-radius:50%;display:grid;
+  place-items:center;background:var(--grad);color:#fff;font:700 11px/1 var(--f)}
+.ag .st b{display:block;font:650 13.5px/1.3 var(--f);color:var(--ink)}
+.ag .st .t{font:600 10.5px/1 var(--f);color:var(--muted);text-transform:uppercase;
+  letter-spacing:.05em;margin-left:6px}
+.ag .st span.s{display:block;margin-top:3px;font:400 12.5px/1.45 var(--f);
+  color:var(--muted)}
+.ag .goal{display:flex;gap:10px;align-items:center;padding:11px 12px;
+  border-radius:11px;background:var(--grad);color:#fff}
+.ag .goal svg{flex:0 0 18px;width:18px;height:18px}
+.ag .goal b{display:block;font:700 13.5px/1.3 var(--f)}
+.ag .goal span{display:block;font:400 12px/1.35 var(--f);opacity:.9}
+.searched{display:flex;gap:6px;align-items:flex-start;margin:9px 0 0;
+  font:400 12.5px/1.45 var(--f);color:var(--faint)}
+.searched svg{flex:none;margin-top:1px;color:var(--faint)}
+/* Откуда вывод: цитата и ссылка на материал под каждым пунктом. */
+.src{margin-top:11px}
+.src ul{list-style:none;margin:0;padding:0}
+.src li{padding:9px 0;border-top:1px solid var(--line)}
+.src li:first-child{border-top:0;padding-top:4px}
+.src q{display:block;font:400 13px/1.5 var(--f);color:var(--body);
+  quotes:"«" "»"}
+.src a,.src .nolink{display:inline-block;margin-top:5px;
+  font:500 11.5px/1 var(--f);color:var(--brand);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .nolink{color:var(--faint)}
+.qlist{list-style:none;margin:11px 0 0;padding:0}
+.qlist li{display:flex;gap:10px;padding:9px 0;
+  border-top:1px solid var(--line-soft)}
+.qmark{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;
+  place-items:center;font:700 10px/1 var(--f);margin-top:1px}
+.qmark.on{background:var(--ok-bg);color:var(--ok)}
+.qmark.off{background:var(--warn-bg);color:var(--warn)}
+.qtx{min-width:0}
+.qtx b{display:block;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.where2 a{color:var(--brand);text-decoration:none}
+.where2 a:hover{text-decoration:underline}
+.where2{display:block;font:500 11.5px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.ev{display:block;font:400 12.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px;padding-left:9px;border-left:2px solid var(--line-soft)}
+.bio{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  padding:15px 16px;margin-bottom:16px}
+.bio .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:12px}
+.bio .bh{display:flex;align-items:center;gap:12px}
+.bio .bh b{display:block;font:600 14.5px/1.3 var(--f);color:var(--ink)}
+.ava.sm{width:48px;height:48px;flex:0 0 48px;font-size:14px}
+.bio .bs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;
+  font:400 12.5px/1.3 var(--f);color:var(--muted)}
+.bio .bs i{font-style:normal;font-weight:600;color:var(--ink)}
+.bio .bn{margin-top:12px;font:600 14px/1.4 var(--f);color:var(--ink)}
+.bio .bt{margin-top:2px;font:400 14px/1.45 var(--f);color:var(--body);
+  white-space:pre-line;overflow-wrap:anywhere}
+.bio .bl{display:flex;gap:6px;align-items:flex-start;margin-top:7px;
+  font:600 13.5px/1.35 var(--f);color:#00376b;text-decoration:none;overflow-wrap:anywhere}
+.bio .bl svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+.bio .bl em{font-style:normal;font-weight:400;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bio .bl{color:#e0f1ff}}
+:root[data-theme=dark] .bio .bl{color:#e0f1ff}
+/* ── карточка продукта в «Продуктах» ── */
+.prod{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  margin-bottom:12px}
+.prod > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
+  gap:10px;padding:15px 16px}
+.prod > summary::-webkit-details-marker{display:none}
+.prod > summary .pn{flex:1;min-width:0;font:600 15px/1.35 var(--f);color:var(--ink)}
+.prod > summary::after{content:"+";font:600 16px/1 var(--f);color:var(--brand);
+  margin-top:2px}
+.prod[open] > summary::after{content:"–"}
+.prod .pb{padding:0 16px 14px}
+.prod .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:0 0 4px}
+.prod .kv{margin-bottom:12px}
+.prod .crit{border-radius:12px;background:var(--soft);border-color:transparent}
+.kv{width:100%;border-collapse:collapse;margin-top:6px;
+  font:400 12.5px/1.45 var(--f);border-left:2px solid var(--line-soft)}
+.kv th{width:1%;white-space:nowrap;text-align:left;vertical-align:top;
+  font-weight:600;color:var(--muted);padding:3px 10px 3px 9px}
+.kv td{color:var(--body);padding:3px 0;overflow-wrap:anywhere}
+.kv tr+tr th,.kv tr+tr td{border-top:1px solid var(--line-soft)}
+.miss{display:block;font:500 12px/1.4 var(--f);color:var(--warn);margin-top:3px}
+.num2{font:600 12.5px/1.3 var(--f);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.track{height:5px;border-radius:3px;background:var(--line-soft);margin-top:9px;
+  overflow:hidden}
+.track i{display:block;height:100%;background:var(--grad)}
+.mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px}
+.mt span{font:400 12px/1.4 var(--f);color:var(--muted)}
+.mt b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.posts{margin-top:11px}
+.posts > summary{font:600 12px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.posts > summary::-webkit-details-marker{display:none}
+.posts > summary::after{content:"+"}
+.posts[open] > summary::after{content:"–"}
+.ic{display:inline-flex;align-items:center;gap:3px}
+.ic svg{width:12px;height:12px;flex:0 0 12px;color:var(--brand)}
+.pm a{display:inline-flex;align-items:center;gap:3px}
+.pm a svg{width:11px;height:11px;flex:0 0 11px}
+.wl{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+.wl .wh{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.05em;margin-right:2px}
+.wl .wt{font:500 11.5px/1 var(--f);background:var(--brand-soft);color:var(--brand);
+  border-radius:6px;padding:5px 7px}
+.wl .wt b{font-weight:700}
+.wl .wn{font:400 11.5px/1.3 var(--f);color:var(--faint)}
+.wl.sm{margin-top:6px}
+.wl.sm .wt{font-size:11px;padding:4px 6px}
+.fw{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:10px;
+  align-items:center;padding:6px 0}
+.fw .fn{font:600 13px/1.3 var(--f);color:var(--ink)}
+.fw .track{margin:0}
+.aud .ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.aud .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:14px 0 6px}
+.aud p{margin:0;font:400 14px/1.5 var(--f);color:var(--body)}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;
+  border-top:1px solid var(--line-soft);font:400 13.5px/1.45 var(--f);color:var(--body)}
+.needs li:first-child{border-top:0}
+.needs .tx{flex:1;min-width:0}
+.needs .gen{font:500 11px/1 var(--f);color:var(--warn);white-space:nowrap}
+.needs a{flex:0 0 auto;color:var(--brand);margin-top:2px}
+.needs a svg{width:14px;height:14px}
+.scale{margin-top:11px}
+.scale .sv{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  font:400 13px/1.4 var(--f);color:var(--muted)}
+.scale .sv b{font:700 18px/1 var(--f);color:var(--ink)}
+.scale .sv span{margin-left:auto;font-weight:600;color:var(--ink)}
+.scale .track{margin-top:7px;height:7px}
+.prow{padding:12px 0;border-top:1px solid var(--line-soft);margin-top:10px}
+.prow .chd{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prow .pm{font:500 12px/1.3 var(--f);color:var(--brand);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px}
+.prow .pm svg{width:11px;height:11px}
+.kv td.ok{color:var(--ok)}
+.kv td.no{color:var(--warn)}
+.crit details:not([open]) > summary::after{content:"+"}
+.crit details[open] > summary::after{content:"–"}
+.trust{margin-top:8px}
+.cchecks{margin-top:12px;border-top:1px solid var(--line-soft)}
+.cc{border-bottom:1px solid var(--line-soft)}
+.cc > summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;
+  padding:11px 0}
+.cc > summary::-webkit-details-marker{display:none}
+.cc > summary .ct{flex:1;min-width:0;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.cc > summary::after{content:"+";font:600 15px/1 var(--f);color:var(--brand)}
+.cc[open] > summary::after{content:"–"}
+.cc .cb .crit{margin:0 0 11px;background:var(--soft);border-color:transparent}
+.cc .cb .crit > .ch{display:none}
+/* ── Главное: лид → две группы → примечание ──
+   Иерархия: надпечатка, лид обычного веса, группы на тонированных
+   подложках, текст пунктов во всю ширину, ссылка на раздел — под текстом. */
+.hero{padding:18px 18px 16px}
+.eyebrow{font:700 11.5px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brand)}
+.hlead{margin:10px 0 0;font:600 17px/1.45 var(--f);color:var(--ink);
+  letter-spacing:-.005em;text-wrap:pretty}
+.hsum{margin:10px 0 0;padding:0;list-style:none}
+.hsum > li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:6px 0;
+  font:600 16px/1.4 var(--f);color:var(--ink);text-wrap:pretty}
+.hsum .mk svg{width:18px;height:18px;display:block;margin-top:2px}
+.hsum .ok .mk{color:var(--ok)} .hsum .warn .mk{color:var(--warn)}
+.hsum ul{margin:6px 0 0;padding-left:18px;font:400 14.5px/1.45 var(--f);color:var(--body)}
+.hsum ul li{margin:3px 0}
+.hl{margin-top:14px;border-radius:12px;padding:12px 14px 4px}
+.hl.ok{background:var(--ok-bg)}
+.hl.warn{background:var(--warn-bg)}
+.hl .hh{margin:0 0 4px;font:700 12px/1.2 var(--f);letter-spacing:.05em;
+  text-transform:uppercase}
+.hl.ok .hh{color:var(--ok)}
+.hl.warn .hh{color:var(--warn)}
+.hl ul{list-style:none;margin:0;padding:0}
+.hl li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:9px 0;
+  border-top:1px solid color-mix(in srgb, currentColor 10%, transparent)}
+.hl li:first-child{border-top:0}
+.hl.ok li{color:var(--ok)} .hl.warn li{color:var(--warn)}
+.hl .mk svg{width:18px;height:18px;display:block;margin-top:1px}
+.hl .tx{min-width:0;font:400 14.5px/1.45 var(--f);color:var(--ink);text-wrap:pretty}
+.hl .go{display:block;margin-top:3px;border:0;background:0;padding:0;cursor:pointer;
+  font:600 12.5px/1.3 var(--f);color:var(--brand);text-align:left}
+.hl .go:hover{text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
+  background:#25d366;color:#fff;border-radius:10px;padding:10px 14px;
+  font:600 13.5px/1 var(--f);text-decoration:none}
+.wa svg{width:17px;height:17px;flex:0 0 17px}
+.wa:hover{filter:brightness(.95)}
+.aud .ask{align-items:flex-start}
+.aud .ask .cdl{display:block;margin-top:9px;font:600 13px/1.4 var(--f);color:var(--ink)}
+.aud .ask ul.cd{margin:5px 0 0;padding-left:17px;font:400 13px/1.45 var(--f);color:var(--body)}
+.aud .ask ul.cd li{margin:3px 0}
+.aud .ask ul.cd b{display:inline;margin:0;font:600 13px/1.45 var(--f);color:var(--ink)}
+.cta{margin-top:16px;border-radius:16px;padding:18px;background:var(--grad);color:#fff}
+.cta b{display:block;font:700 17px/1.3 var(--f)}
+.cta span{display:block;margin-top:6px;font:400 14px/1.45 var(--f);opacity:.95}
+.cta .wa{margin-top:13px;background:#fff;color:#128c4b}
+.fhd{display:flex;align-items:center;gap:8px}
+.fhd .fn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--card);font:700 11.5px/1 var(--f)}
+.fix.first{border:1.5px solid var(--brand)}
+.start{font:600 11.5px/1 var(--f);color:var(--brand);background:var(--brand-soft);
+  border-radius:999px;padding:5px 9px}
+.fadd{margin-top:12px;padding:12px 13px;background:var(--soft);border-radius:12px}
+.fadd .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fadd p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--body)}
+.chips b.main{background:var(--ink);color:var(--card)}
+.tofix{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px 16px;
+  cursor:pointer;background:var(--grad);color:#fff;font:700 15px/1.3 var(--f);
+  text-align:left}
+.tofix svg{width:18px;height:18px;flex:0 0 18px}
+.recheck{margin-top:16px;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.recheck a{color:var(--brand)}
+.ffound{margin:6px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.fmore{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+.fmore > summary{list-style:none;cursor:pointer;font:600 13px/1.3 var(--f);
+  color:var(--brand);padding:2px 0}
+.fmore > summary::-webkit-details-marker{display:none}
+.fmore > summary::after{content:" +"}
+.fmore[open] > summary::after{content:" –"}
+.pgh{margin:16px 0 10px;font:700 13px/1.2 var(--f);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em}
+.feed{list-style:none;margin:2px 0 12px;padding:0;border-left:2px solid var(--line-soft)}
+.feed li{padding:5px 0 5px 10px;font:400 13px/1.45 var(--f);color:var(--body)}
+.feed b{display:block;font-weight:600;color:var(--ink)}
+.feed span{display:block;color:var(--muted)}
+.feed em{display:block;font-style:normal;font-size:12px;color:var(--warn)}
+.plist{list-style:none;margin:10px 0 0;padding:0}
+.plist li{display:flex;gap:11px;padding:8px 0;
+  border-top:1px solid var(--line-soft)}
+.pm{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;
+  font:500 11px/1.4 var(--f);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.pm a{color:var(--brand);text-decoration:none}
+.pm a:hover{text-decoration:underline}
+.pe{font-weight:600;color:var(--ink)}
+.pt{min-width:0;font:400 13px/1.5 var(--f);color:var(--body)}
+.where{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pl{flex:1 1 140px;min-width:0;border:1px solid var(--line-soft);
+  border-radius:9px;padding:8px 10px;background:var(--soft)}
+.pl b{display:block;font:600 9.5px/1 var(--f);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint)}
+.pl i{display:block;font:500 12px/1.4 var(--f);font-style:normal;
+  color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.pl.yes{border-color:var(--ok);background:var(--ok-bg)}
+.pl.yes b,.pl.yes i{color:var(--ok)}
+.pl.no i{color:var(--warn)}
+.chd{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.chips b.on{background:var(--ok-bg);color:var(--ok)}
+.chips b{color:var(--warn);background:var(--warn-bg)}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{padding:10px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;flex-direction:column;gap:4px}
+.tlist li:last-child{border-bottom:0}
+.tlist .tx{font:400 14px/1.45 var(--f);color:var(--body);
+  padding-left:15px;position:relative}
+.tlist .tx::before{content:"";position:absolute;left:0;top:8px;width:5px;
+  height:5px;border-radius:50%;background:var(--brand)}
+.tlist summary{font:500 11.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;margin-left:15px}
+.tlist summary::-webkit-details-marker{display:none}
+.q{margin:8px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.offers b{display:block;font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.offers span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:2px}
+
+/* ── доработки ── */
+.fix{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.fix h3{margin:11px 0 0}
+.fix .for{font:400 13.5px/1.4 var(--f);color:var(--muted);margin-top:4px}
+.fline{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.fline:last-of-type{border-bottom:0}
+.fline svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.fline .tx{min-width:0}
+.fline .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fline p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chips b{font:500 12px/1 var(--f);background:var(--soft);color:var(--body);
+  border-radius:7px;padding:6px 9px}
+.fix .q{margin:7px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.ask{display:flex;align-items:center;gap:11px;background:var(--brand-soft);
+  border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.ask svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.ask .lb{font:600 11.5px/1 var(--f);color:var(--brand);
+  text-transform:uppercase;letter-spacing:.06em}
+.ask b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink);margin-top:5px}
+.ask span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:4px}
+
+.note{font:400 12.5px/1.5 var(--f);color:var(--faint);margin:12px 0 0;
+  display:flex;gap:7px}
+.note svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+
+/* ── нижняя панель ── */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);
+  border-top:1px solid var(--line);display:flex;
+  padding:0 0 env(safe-area-inset-bottom,0px);z-index:20}
+.nav button{flex:1 1 0;border:0;background:0;cursor:pointer;padding:9px 4px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font:600 11px/1 var(--f);color:var(--faint)}
+.nav button[aria-selected=true]{color:var(--brand)}
+.nav button[aria-selected=true]::before{content:"";position:absolute;top:0;
+  left:22%;right:22%;height:2.5px;border-radius:0 0 2px 2px;
+  background:var(--grad)}
+.nav button{position:relative}
+.nav button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.nav svg{width:21px;height:21px}
+footer{font:400 12px/1.6 var(--f);color:var(--faint);margin-top:22px;
+  padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <a id="home" href="/" hidden style="display:inline-block;margin-top:16px;
+    font:600 13.5px/1 var(--f);color:var(--muted);text-decoration:none">← Мои проверки</a>
+  <div class="top"><h1 id="title">Отчёт по блогу</h1></div>
+  <div class="acct">
+    <div class="ava" id="ava"></div>
+    <div><div class="u" id="user"></div><div class="c" id="counts"></div></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="view"></div>
+  <footer id="foot"></footer>
+</div>
+<nav class="nav" id="nav"></nav>
+
+<script>
+const D = {"profile":{"u":"svetlana_makarova_style","name":"Светлана Макарова | стилист | контент","initials":"СМ","posts":30,"highlights":5},"headline":{"text":"Блог понятно говорит, кому он и о чём, и показывает опыт автора. Но к покупке не ведёт: платного продукта в профиле не видно, отзывов клиентов нет, цена указана не у всех продуктов.","parts":{"strong":"Блог понятно говорит, кому он и о чём, и показывает опыт автора.","problem":"К покупке не ведёт","reasons":["Платного продукта в профиле не видно","Отзывов клиентов нет","Цена указана не у всех продуктов"]},"good":[{"text":"По шапке сразу ясно, кто автор и что предлагает.","where":"Шапка","el":"bio"},{"text":"Опыт показан на деле: проект «Современная невеста»: креативный директор и стилист.","where":"Актуальные","el":"highlights"},{"text":"12 из 30 публикаций связаны с продуктом.","where":"Лента","el":"content"}],"bad":[{"text":"Все найденные продукты бесплатные или без обозначенной платности, платного продукта не видно.","where":"Что продаёт блог","el":"offer"},{"text":"Нет отзывов клиентов.","where":"Актуальные","el":"highlights"},{"text":"У 3 из 6 продуктов не указана цена или как её узнать.","where":"Что продаёт блог","el":"offer"}]},"audience":{"who":"Женщины, интересующиеся модой и личным стилем, а также эксперты, блогеры и креаторы, которые сами ведут соцсети; плюс бренды как потенциальные заказчики","tasks":[{"text":"собрать гардероб, в котором нравишься себе","generic":false,"quote":"Собираю гардероб, в котором ты себе нравишься","url":"https://www.instagram.com/svetlana_makarova_style/"},{"text":"сделать серию фэшн-кадров без съёмочной команды и бюджета","generic":false,"quote":"В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями. Почти как настоящая fashion-кампания. Только без сметы, от которой начинает дёргаться глаз.","url":"https://www.instagram.com/p/DfFpND9kUIr/"},{"text":"перестать получать от ИИ безликие шаблонные тексты","generic":false,"quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку.","url":"https://www.instagram.com/p/De9J4QtiFv_/"},{"text":"создавать много контента при нехватке времени","generic":false,"quote":"Ребёнок уснул. У меня есть час. Поспать самой или написать статью, собрать пост, проверить «Модную Россию», придумать Reels, написать сценарий, организовать съёмку?","url":"https://www.instagram.com/p/De6pshIiDDR/"},{"text":"одеваться персонализированно, а не «правильно»","generic":false,"quote":"Теперь нужно сделать шаг и начать одеваться персонализировано! Показывать себя Выражать себя","url":"https://www.instagram.com/stories/highlights/17935269597400014/"},{"text":"брендам — рассказывать свои истории покупателю","generic":false,"quote":"Я помогаю брендам рассказывать свои истории на понятном покупателю языке.","url":"https://www.instagram.com/p/De6nXvjiG54/"},{"text":"решить личные вопросы по вещам: посадка юбки, длина джинсов","generic":false,"quote":"как посадить юбку, приталить прямой свитер или укоротить джинсы без отрезания длины","url":"https://www.instagram.com/p/DeokMbXoNFj/"},{"text":"нравиться себе и верить в себя","generic":true,"quote":"Но когда женщина начинает себе нравиться и верить в себя, многое становится возможным.","url":"https://www.instagram.com/p/De6nXvjiG54/"},{"text":"перестать бояться носить то, что нравится","generic":false,"quote":"Но, может, хотя бы перестать бояться вещей, которые тебе на самом деле нравятся?","url":"https://www.instagram.com/p/DeRLqvViMMZ/"}],"status":"passed","label":"В порядке","tone":"ok","searched":""},"custdev":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20CustDev%20%E2%80%94%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8.%20%D0%9C%D0%BE%D0%B9%20%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%3A%20%40svetlana_makarova_style"},"consult":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D1%8E%D1%89%D1%83%D1%8E%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%8E%D1%89%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82%20%D0%BF%D0%BE%20%D0%B8%D1%82%D0%BE%D0%B3%D0%B0%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8%20%40svetlana_makarova_style"},"elements":[{"id":"bio","name":"Шапка","icon":"user","about":"Что видит человек в первые секунды","criteria":[{"id":"3.1","title":"Понятно ли по шапке, кто автор и что он продаёт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"По шапке определяются оба элемента: кто представлен и что продаётся.","why":"","ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","value":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","evidence":[{"quote":"Светлана Макарова | стилист | контент","url":"https://www.instagram.com/svetlana_makarova_style/","where":"шапка профиля"},{"quote":"Собираю гардероб, в котором ты себе нравишься Создаю контент для себя и брендов","url":"https://www.instagram.com/svetlana_makarova_style/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"3.2","title":"Говорит ли шапка, что человек получит от подписки или покупки?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"В шапке сказано, что человек получит.","why":"","ideal":"В описании сказано, что человек получит — подписчик или покупатель: «меню на неделю каждую пятницу», «упражнения для спины за 10 минут», «разборы переговоров». Обещание конкретной пользы, а не призыв.","value":"Превращение случайного визита в действие. «Подписывайтесь» и «ссылка в шапке» — просьбы; названная польза — сделка, которую читатель может принять или отклонить.","evidence":[{"quote":"Собираю гардероб, в котором ты себе нравишься","url":"https://www.instagram.com/svetlana_makarova_style/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"4.3","title":"Есть ли понятная ссылка на запись или контакт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена.","why":"Приоритет не проверялся: без заявленной основной цели сравнивать его не с чем.","ideal":"Есть хотя бы одна ссылка с понятной подписью, которая ведёт к записи. У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","value":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","evidence":[{"quote":"«Проекты, услуги, цены, запись, сотрудничество»; «Смотреть выпуски «Модной России»»","url":"https://www.instagram.com/svetlana_makarova_style/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[],"preview":{"u":"svetlana_makarova_style","name":"Светлана Макарова | стилист | контент","bio":"Автор «Модной России»\nСобираю гардероб, в котором ты себе нравишься\nСоздаю контент для себя и брендов\nРазложу твой контент по полочкам ↓","followers":5816,"follows":1015,"posts":1725,"links":[{"url":"https://taplink.cc/samakarova","title":"Проекты, услуги, цены, запись, сотрудничество"},{"url":"https://youtube.com/playlist?list=PLYtQlFpeTAJUD16wBnlTgPLE2Ju-dx5nB&si=vdaj6zYBEQOYMqwE","title":"Смотреть выпуски «Модной России»"}]}},{"id":"highlights","name":"Актуальные","icon":"circle","about":"Постоянная витрина: её видит каждый новый посетитель","criteria":[{"id":"5.1","title":"Рассказано ли в профиле, кто автор?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Есть содержательное представление: Светлана Макарова — стилист и исследователь моды, автор проекта «Модная Россия», работает в трёх направлениях: бренды, лекции, персональный стиль","why":"","ideal":"Содержательное представление: кто ты, чем занимаешься, какое отношение имеешь к продукту. Имени и логотипа недостаточно.","value":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","evidence":[{"quote":"Я стилист и исследователь моды. Моя работа давно вышла за пределы вопроса «что с чем носить». Сегодня я работаю в трёх основных направлениях.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.2","title":"Объяснено ли, как проходит работа или как пользоваться продуктом?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Основные этапы описаны: Дать ChatGPT контекст: аудитория, голос, история, рубрики, стоп-слова, Дать роль («ты — сильный редактор Instagram-каруселей»), Дать референс и попросить разобрать хук, структуру, приёмы, Держаться структуры 8–10 слайдов по схеме хук → ... → CTA","why":"","ideal":"Описано, из чего состоит работа: в каком формате, в какой последовательности, что делает клиент и что автор, сколько это длится. Для товара — как выбрать, применять, ухаживать («как подобрать размер»). Способ получить лид-магнит этапом работы не считается.","value":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","evidence":[{"quote":"Шаг 1. Сначала дай ChatGPT контекст... Шаг 2. Дай ему роль... Шаг 3. Дай ему референс... Шаг 4 Держись структуры 8–10 слайдов... Шаг 5. Не проси ChatGPT писать ЗА тебя Пусть он пишет С ТОБОЙ.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.4","title":"Проводят ли актуальные через все 5 этапов прогрева?","intro":"","arch":{"title":"Что такое прогрев","definition":"Прежде чем купить, человек проходит пять шагов доверия: понимает, что тема про него, верит, что автор в ней разбирается, узнаёт автора как человека, понимает, как устроен продукт, и снимает свои сомнения. Прогрев — это материалы, которые проводят по каждому шагу.","start":"Холодное знакомство","finish":"Целевое действие","finish_sub":"покупка, регистрация или подписка","rows":[{"n":"1","temp":"Холодный","name":"Ниша и проблема","shift":"«меня это не касается» → «это про меня, и это чего-то стоит»"},{"n":"2","temp":"Холодный","name":"Эксперт","shift":"«ещё один из интернета» → «он правда это умеет»"},{"n":"3","temp":"Тёплый","name":"Личность","shift":"«незнакомый человек» → «я его немного знаю»"},{"n":"4","temp":"Тёплый","name":"Продукт и метод","shift":"«непонятно, что я куплю» → «понятно, как это устроено»"},{"n":"5","temp":"Горячий","name":"Возражения","shift":"«да, но…» → «понятно, это не мой случай»"}]},"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"В актуальных есть все блоки архитектуры прогрева.","why":"","ideal":"В актуальных есть материалы на все 5 этапов прогрева: прогрев к нише/проблеме, к эксперту, к личности, к продукту/методу и работа с возражениями.","value":"Готовность человека к разговору. Убеждение, которое никто не изменил в постоянной витрине, остаётся прежним — и чаще всего это «не сейчас».","evidence":[{"quote":"Разборы образов: что в луке устарело, что заменить и какими аксессуарами и нишевыми брендами «докрутить» образ.","url":"https://www.instagram.com/stories/highlights/17935269597400014/","where":"актуальное"},{"quote":"Авторский проект о российской моде: о чём он, как снимаются выпуски, кто герои и как автор проходила через отказы.","url":"https://www.instagram.com/stories/highlights/18303890314252130/","where":"актуальное"},{"quote":"Портфолио: проект «Современная невеста», роли автора как креативного директора и стилиста, состав услуги по организации съёмки и её стоимость.","url":"https://www.instagram.com/stories/highlights/18114618508521161/","where":"актуальное"}],"searched":"5 актуальных","checks":[{"check":"warmup_block","question":"Прогрев к нише/проблеме","covered":true,"folders":["Личное","Модная Россия","Мои образы","Разборы"],"found":"осознание проблемы — «Неудачный наряд — мелочь» → «Образ, выбранный не из себя, запоминается надолго и бьёт по самоощущению» (косвенно)","found_kv":[["Аспект","осознание проблемы"],["Какое опасение закрывает","«Неудачный наряд — мелочь»"],["Что говорит блог","«Образ, выбранный не из себя, запоминается надолго и бьёт по самоощущению»"],["Подача","косвенно"]],"folder_links":[{"name":"Личное","url":"https://www.instagram.com/stories/highlights/17955827675444870/"},{"name":"Модная Россия","url":"https://www.instagram.com/stories/highlights/18303890314252130/"},{"name":"Мои образы","url":"https://www.instagram.com/stories/highlights/18035565449564553/"},{"name":"Разборы","url":"https://www.instagram.com/stories/highlights/17935269597400014/"}]},{"check":"warmup_block","question":"Прогрев к эксперту","covered":true,"folders":["Модная Россия","Мои образы","Проекты"],"found":"компетентность — «Автор просто блогер о шмотках» → «Автор ведёт содержательный проект об истории моды и делает выпуски с героями индустрии»","found_kv":[["Аспект","компетентность"],["Какое опасение закрывает","«Автор просто блогер о шмотках»"],["Что говорит блог","«Автор ведёт содержательный проект об истории моды и делает выпуски с героями индустрии»"],["Подача","явно"]],"trust":[{"kind":"work_example","text":"серия из 9 ИИ-кадров из одного фото","quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать, свет каждый раз заново не изобретать. В результате получилась серия из 9 кадров"},{"kind":"demonstration","text":"показан промпт и схема создания серии","quote":"Сначала я загрузила в GPT подробный промпт, чтобы создать стартовый кадр."},{"kind":"demonstration","text":"5 шагов работы с ChatGPT в карусели","quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку."},{"kind":"experience_evidence","text":"собственная система создания контента после обучений","quote":"Покупала курсы, тестировала сервисы, оплачивала подписки... И начала собирать собственную систему создания контента."},{"kind":"case","text":"проект «Современная невеста»: креативный директор и стилист","quote":"В данном проекте я выступала в двух ролях: креативного директора и стилиста"},{"kind":"work_example","text":"авторский проект «Модная Россия» с интервью дизайнеров","quote":"МОДНАЯ РОССИЯ проект, в котором мы обсуждаем, как наша великая страна влияла на мировую моду в разные периоды времени"},{"kind":"work_example","text":"разборы образов с конкретными правками","quote":"Первое, что я бы сделала - убрала ремень с жакета. Этот прием устарел Второе - добавить аксессуары"},{"kind":"experience_evidence","text":"результаты клиенток после работы со стилем","quote":"Мои клиентки меняют работу, получают повышения, выходят замуж, становятся мамами."},{"kind":"review","text":"отзыв участницы фэшн-бранча","quote":"Света, спасибо за волшебную встречу наполненную стильным смыслом и женским таинством 🙏🏼😍🌸"},{"kind":"experience_evidence","text":"интервью с дизайнерами на Московской неделе моды","quote":"Поэтому на МНМ я спросила Стаса Лопаткина: «откуда в кутюрном бренде столько иронии — и почему она стала частью его языка?»"},{"kind":"work_example","text":"проведённый фэшн-бранч с лекцией и разбором вопросов","quote":"На первой встрече обсудили глобальные перемены в мире моды и тренды нового сезона, а затем перешли к личным вопросам"}],"folder_links":[{"name":"Модная Россия","url":"https://www.instagram.com/stories/highlights/18303890314252130/"},{"name":"Мои образы","url":"https://www.instagram.com/stories/highlights/18035565449564553/"},{"name":"Проекты","url":"https://www.instagram.com/stories/highlights/18114618508521161/"}]},{"check":"warmup_block","question":"Прогрев к личности","covered":true,"folders":["Личное","Модная Россия"],"found":"личность — «У неё всё легко получается» → «Путь проекта шёл через отказы и упорство — это близкий, живой человек»","found_kv":[["Аспект","личность"],["Какое опасение закрывает","«У неё всё легко получается»"],["Что говорит блог","«Путь проекта шёл через отказы и упорство — это близкий, живой человек»"],["Подача","явно"]],"folder_links":[{"name":"Личное","url":"https://www.instagram.com/stories/highlights/17955827675444870/"},{"name":"Модная Россия","url":"https://www.instagram.com/stories/highlights/18303890314252130/"}]},{"check":"warmup_block","question":"Прогрев к продукту/методу","covered":true,"folders":["Проекты","Разборы"],"found":"конкретный продукт — «Непонятно, что входит в работу со стилистом и сколько это стоит» → «Есть состав услуги, этапы и диапазон цены»","found_kv":[["Аспект","конкретный продукт"],["Какое опасение закрывает","«Непонятно, что входит в работу со стилистом и сколько это стоит»"],["Что говорит блог","«Есть состав услуги, этапы и диапазон цены»"],["Подача","явно"]],"folder_links":[{"name":"Проекты","url":"https://www.instagram.com/stories/highlights/18114618508521161/"},{"name":"Разборы","url":"https://www.instagram.com/stories/highlights/17935269597400014/"}]},{"check":"warmup_block","question":"Работа с возражениями","covered":true,"folders":["Разборы"],"found":"Сомнение: Мне страшно носить заметные аксессуары у лица. Отработка: Предлагает альтернативу — перенести акцент на обувь со съёмными брошами.","found_kv":[["Сомнение","Мне страшно носить заметные аксессуары у лица"],["Отработка","Предлагает альтернативу — перенести акцент на обувь со съёмными брошами"],["О чём","method"],["Подача","явно"]],"folder_links":[{"name":"Разборы","url":"https://www.instagram.com/stories/highlights/17935269597400014/"}]}],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[{"title":"Доказательства","shows":["cases"],"criteria":[{"id":"5.3","title":"Есть ли в актуальных отзывы клиентов?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено.","why":"","ideal":"Есть папка или кадры с отзывами клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","value":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","evidence":[],"searched":"5 актуальных","checks":[],"cases":[]}],"case_checks":[{"id":"6.2","title":"Сказано ли в кейсах, с чем пришёл клиент?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 3 из 5.","why":"","ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","value":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","evidence":[{"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"ОДНА МЫСЛЬ — ДО 30 ЕДИНИЦ КОНТЕНТА. Статья в Дзен, короткий ролик в Instagram, TikTok и Telegram, карусель в VK, Одноклассники, MAX.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"«Когда над моими шутками начали смеяться, даже когда они откровенно несмешные, я поняла две вещи: я босс и с этим нужно что-то делать». Вот такой запрос на шоппинг.","url":"https://www.instagram.com/p/DctypKQCC1v/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных","checks":[],"cases":[]},{"id":"6.3","title":"Сказано ли в кейсах, что делали?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 3 из 5.","why":"","ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","value":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","evidence":[{"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"ОДНА МЫСЛЬ — ДО 30 ЕДИНИЦ КОНТЕНТА. Статья в Дзен, короткий ролик в Instagram, TikTok и Telegram, карусель в VK, Одноклассники, MAX.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"И всё это в кулуарной атмосфере, с новыми знакомствами, улыбками, объятиями и невероятной женской поддержкой.","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных","checks":[],"cases":[]},{"id":"6.4","title":"Можно ли проверить итог в кейсах?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Признак описан в части кейсов: 3 из 5.","why":"","ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («минус 6 кг за 2 месяца», «ребёнок начал читать за месяц», «выручка +20% за квартал») либо наблюдаемое изменение.","value":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","evidence":[{"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"ОДНА МЫСЛЬ — ДО 30 ЕДИНИЦ КОНТЕНТА. Статья в Дзен, короткий ролик в Instagram, TikTok и Telegram, карусель в VK, Одноклассники, MAX.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"нарисовала сама себе свою версию «Алисы в стране чудес», где в главной роли я... Алиса брюнетка, Шляпники красавец, Кролик не белый, а Кот стройный","url":"https://www.instagram.com/p/DewIth3o9ly/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных","checks":[],"cases":[]}],"after":[{"id":"6.1","title":"Подтверждён ли чем-то опыт автора?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Найдены материалы, подкрепляющие опыт (11): кейс, демонстрация, свидетельство опыта, отзыв, пример работы","why":"","ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («8 лет практики», «500 свадебных причёсок», «120 проектов»). Одного достаточно.","value":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","evidence":[{"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать, свет каждый раз заново не изобретать. В результате получилась серия из 9 кадров","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"Сначала я загрузила в GPT подробный промпт, чтобы создать стартовый кадр.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Покупала курсы, тестировала сервисы, оплачивала подписки... И начала собирать собственную систему создания контента.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"В данном проекте я выступала в двух ролях: креативного директора и стилиста","url":"https://www.instagram.com/stories/highlights/18114618508521161/","where":"актуальное"},{"quote":"МОДНАЯ РОССИЯ проект, в котором мы обсуждаем, как наша великая страна влияла на мировую моду в разные периоды времени","url":"https://www.instagram.com/stories/highlights/18303890314252130/","where":"актуальное"},{"quote":"Первое, что я бы сделала - убрала ремень с жакета. Этот прием устарел Второе - добавить аксессуары","url":"https://www.instagram.com/stories/highlights/17935269597400014/","where":"актуальное"},{"quote":"Мои клиентки меняют работу, получают повышения, выходят замуж, становятся мамами.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Света, спасибо за волшебную встречу наполненную стильным смыслом и женским таинством 🙏🏼😍🌸","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"},{"quote":"Поэтому на МНМ я спросила Стаса Лопаткина: «откуда в кутюрном бренде столько иронии — и почему она стала частью его языка?»","url":"https://www.instagram.com/p/Dd3oCLPo77h/","where":"публикация"},{"quote":"На первой встрече обсудили глобальные перемены в мире моды и тренды нового сезона, а затем перешли к личным вопросам","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}]}]},{"id":"content","name":"Лента","icon":"image","about":"О чём лента и ведёт ли она к продуктам","criteria":[{"id":"1.1","title":"Понятно ли, для кого продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Адресат определён через задачу или ситуацию, а не только через категорию: А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».","why":"","ideal":"Названа не только категория («мамам малышей до года», «владельцам кофеен», «дизайнерам на фрилансе»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","value":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","evidence":[{"quote":"А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"7.1","title":"Ведут ли публикации к продукту и задачам покупателей?","intro":"","arch":null,"scale":{"n":12,"total":30,"share":40,"label":"публикаций связаны с продуктом или услугой"},"status":"passed","label":"В порядке","tone":"ok","text":"Связь с продуктом прослеживается в 12 материалах 10 разных дат.","why":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","value":"Чтобы лента готовила к покупке. Контент, не связанный с продуктом, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","evidence":[{"quote":"Показываю, как я превратила один кадр в целую серию изображений... Напиши «Полочки ФОТО» в комментариях — пришлю пошаговую инструкцию с промптами.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку... А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Я перестала гнаться за инструментами и начала собирать собственную систему создания контента. Не под возможности нейросетей, а под себя. Мне нужно было разложить контент по полочкам.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"Сегодня я работаю в трёх основных направлениях. 1. Сотрудничество с брендами... 2. Спикер и исследователь моды... 3. Персональный стилист","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.3","title":"Выходят ли публикации хотя бы раз в неделю?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"За последние 8 недель — 28 публикаций, недель с публикациями — 8 из 8.","why":"","ideal":"За последние 8 недель — публикации в каждой неделе, пропущено не больше двух.","value":"Блог, который молчит неделями, выпадает из ленты подписчиков, а новый человек, зайдя в профиль, видит давние даты и сомневается, что автор ещё работает.","evidence":[{"quote":"На эту фотосессию не явились ни фотограф, ни визажист, ни модель. Потому что фотосессии не было. Был ChatGPT, идея, ф","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"На дворе почти ноябрь. Сегодня Алиса сказала фразу, которую мой мозг все никак не может осознать: «На улице +3, ощущаетс","url":"https://www.instagram.com/p/DfAB79-iGzA/","where":"публикация"},{"quote":"Просить ChatGPT «напиши мне вирусный пост» — это примерно как прийти к стилисту со словами «одень меня красиво». Красив","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Нужно ли идти туда, где уже были все?! Конечно нужно, если речь идет про МХТ и «Кабалу святош». Я не читаю отзывы, меня","url":"https://www.instagram.com/p/De7W26ECBNy/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.2","title":"Есть ли в публикациях ответы на вопросы из комментариев?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1.","why":"Не хватает: Нет объяснения, как создаются именно видео-ролики (ИИ-видео), только инструкция по серии фото","ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","value":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","evidence":[{"quote":"Блази для Шанельда или нет? Да, абсолютно да. Апределенно.","url":"https://www.instagram.com/p/DeZ7FvmoAvp/","where":"публикация"},{"quote":"Напиши «Полочки ФОТО» в комментариях — пришлю пошаговую инструкцию с промптами.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"}],"searched":"97 комментариев, 30 публикаций, 5 актуальных, 1 шапка профиля","checks":[{"check":"buyer_question","text":"Хотелось бы мастер-класс по таким роликам, как создавать такие ИИ-ролики?","status":"раскрыт частично","asked":"Хотелось бы мастер-класс по таким роликам!!! Тоже хочу такие создавать 🔥","missing":"Нет объяснения, как создаются именно видео-ролики (ИИ-видео), только инструкция по серии фото"},{"check":"buyer_question","text":"Почему я не знала об этом мероприятии (фэшн-бранче)?","status":"не раскрыт","asked":"А почему я не знала об этом мероприятии 😍?","missing":"Нет информации, как узнавать о встречах, где регистрироваться и когда следующая"},{"check":"buyer_question","text":"То есть ты считаешь, что Chanel от Блази — это всё-таки Chanel?","status":"раскрыт","asked":"То есть ты считаешь ,что Шанель от блази - это все - таки Шанель ? 😮","missing":""},{"check":"buyer_question","text":"Что за бренд (из примеренной коллекции)?","status":"не раскрыт","asked":"Здравствуйте что за бренд?","missing":"Название бренда в материалах не указано"},{"check":"buyer_question","text":"А где в это время малышка?","status":"не раскрыт","asked":"У меня сейчас один вопрос всегда : а где в это время малышка ?)","missing":"Нет ответа о том, с кем остаётся дочь"}],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":["lines","feedwarm"],"products":[],"groups":[]},{"id":"offer","name":"Что продаёт блог","icon":"tag","about":"Что продаётся и как это купить","criteria":[{"id":"2.1","title":"Сказано ли, чем автор или продукт отличается от других?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названа конкретная особенность: стилист и исследователь моды; работа со стилем через личность, а не по универсальным инструкциям; автор проекта «Модная Россия»","why":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («работаю только с крупными породами», «принимаю только по записи», «беру проекты от …»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","value":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно тебя.","evidence":[{"quote":"Я стилист и исследователь моды. Моя работа давно вышла за пределы вопроса «что с чем носить».","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Именно поэтому я работаю со стилем через личность, а не по универсальным инструкциям.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Автор «Модной России»","url":"https://www.instagram.com/svetlana_makarova_style/","where":"шапка профиля"},{"quote":"Создаю нейрофотографии и ИИ-видео для брендов","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"И начала собирать собственную систему создания контента. Не под возможности нейросетей, а под себя.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"ОДНА МЫСЛЬ — ДО 30 ЕДИНИЦ КОНТЕНТА","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"Провожу лекции и мастер-классы для брендов и компаний. С фактами, иронией и без скучных лекционных штампов.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Он знает мой стиль, мою аудиторию, мои любимые формулировки и даже то, какие слова меня бесят.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"УСЛУГИ|СТОИМОСТЬ 50 000 — 100 000 руб. ОРГАНИЗАЦИЯ И ПРОВЕДЕНИЕ ФОТОСЬЕМКИ","url":"https://www.instagram.com/stories/highlights/18114618508521161/","where":"актуальное"},{"quote":"И всё это в кулуарной атмосфере, с новыми знакомствами, улыбками, объятиями и невероятной женской поддержкой.","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"2.2","title":"Объяснено ли, что эти отличия дают клиенту?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Объяснено, как особенность помогает покупателю: ИИ-съёмка вместо реальной команды → серия фэшн-кадров без бюджета и команды","why":"","ideal":"Для каждой особенности сказано, что она меняет для покупателя: «работаю по методу X, поэтому первый результат на второй неделе, а не через три месяца».","value":"Перевод твоего языка в язык покупателя. Особенность без последствия для него — факт о тебе, а не причина купить.","evidence":[{"quote":"Теперь для реализации идеи уже не обязательно собирать целую съёмочную команду.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"До первого запроса задай ему базу: — кто твоя аудитория — как звучит твой голос... Именно так ИИ перестаёт звучать как ИИ.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Когда задаёшь роль, ответы становятся точнее.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Больше слайдов = больше времени в контенте = больше шансов на охваты.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Но когда женщина начинает себе нравиться и верить в себя, многое становится возможным. Именно поэтому я работаю со стилем через личность","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Одна идея — разные форматы под каждую соцсеть. И не нужно каждый раз начинать с чистого листа.","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"публикация"},{"quote":"Я помогаю брендам рассказывать свои истории на понятном покупателю языке. Чтобы вещь захотелось не только купить, но и носить изо дня в день.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Чем больше визуальных языков я знаю, тем точнее могу собрать свой собственный и тем лучше могу помочь найти и выразить свой стиль вам.","url":"https://www.instagram.com/p/DdontrIDXjm/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[{"id":"offer_1","name":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","kind":"unknown","facts":[["Что это","инструкция/гайд с промптами"],["Вид","Не обозначено"],["Польза","Повторить самостоятельно fashion-серию из 9 кадров из одного фото с помощью нейросети, без съёмочной команды и бюджета"],["Формат","Пошаговая инструкция/схема с промптами, присылается в ответ на кодовое слово"],["Как получить","слово «Полочки ФОТО» в комментариях"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Из одного кадра можно получить серию из 9 фэшн-кадров с разными ракурсами без фотографа, визажиста, модели и бюджета на съёмку","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями. Почти как настоящая fashion-кампания. Только без сметы, от которой начинает дёргаться глаз. И всё это может повторить каждая из вас.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 4 из 5 элементов состава.","why":"Не раскрыто существенное: объём инструкции или пример числа шагов, форма подачи материала (файл, сообщение, видео)","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"пришлю пошаговую инструкцию с промптами","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"Сначала я загрузила в GPT подробный промпт, чтобы создать стартовый кадр.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать, свет каждый раз заново не изобретать.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"Напиши «Полочки ФОТО» в комментариях — пришлю пошаговую схему","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «**Напиши «Полочки ФОТО» в комментариях** — пришлю пошаговую инструкцию с промптами.» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"**Напиши «Полочки ФОТО» в комментариях** — пришлю пошаговую инструкцию с промптами.","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"},{"quote":"Напиши «Полочки ФОТО» в комментариях — пришлю пошаговую схему","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"offer_2","name":"«Карусель» — система создания 6 каруселей за час с ChatGPT","kind":"unknown","facts":[["Что это","обучающий материал/система по созданию контента с ИИ"],["Вид","Не обозначено"],["Польза","Создавать до 6 каруселей меньше чем за час с помощью ChatGPT, без шаблонных идей и «пластикового» текста"],["Как получить","слово «Карусель» в комментариях"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Создавать 6 каруселей меньше чем за час с ChatGPT, без шаблонных текстов, с сохранением своего голоса","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 3 из 5 элементов состава.","why":"Не раскрыто существенное: формат самого материала (гайд, курс, созвон или файл), объём или пример объёма (число уроков, страниц, время прохождения), что именно получает человек после слова «Карусель»","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку.","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"Как я делаю 6 каруселей меньше чем за час с помощью ChatGPT","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"пиши в комментариях «Карусель»","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"А если хочешь создавать 6 каруселей за час, пиши в комментариях «Карусель».","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"},{"quote":"пиши в комментариях «Карусель»","url":"https://www.instagram.com/p/De9J4QtiFv_/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"offer_3","name":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","kind":"unknown","facts":[["Что это","услуги для брендов"],["Вид","Не обозначено"],["Польза","Бренд получает стилизацию съёмок и показов, рекламный контент, видео, UGC, интеграции, AI-фото и видео — истории, которые продают"],["Формат","Стилизация съёмок, показов, создание образов, мастер-классы; видео, Reels, UGC, рекламные интеграции, амбассадорство; визуальные концепции, нейрогенерации, AI-фото и видео; работа моделью"],["Как получить","директ"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Бренд рассказывает свою историю на понятном покупателю языке, чтобы вещь захотелось купить и носить; реализация идей без сбора съёмочной команды","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Я помогаю брендам рассказывать свои истории на понятном покупателю языке. Чтобы вещь захотелось не только купить, но и носить изо дня в день.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 3 из 5 элементов состава.","why":"Не раскрыто существенное: сроки или примеры сроков, объём работ или пример объёма (число публикаций, кадров, интеграций), порядок и этапы работы","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"— Как стилист: стилизация съёмок, показов, создание образов, мастер-классы. — Как блогер: длинные и короткие видео, Reels, UGC, рекламные интеграции, амбассадорство. — Как контент-креатор: визуальные концепции, нейрогенерации, AI-фото и видео.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"В данном проекте я выступала в двух ролях: креативного директора и стилиста А также: • разрабатывала креативную концепцию образов; • прорабатывала с дизайнером аксессуары к каждому образу;","url":"https://www.instagram.com/stories/highlights/18114618508521161/","where":"актуальное"},{"quote":"Создаю нейрофотографии и ИИ-видео для брендов","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цены нет, но есть конкретная инструкция, как узнать стоимость.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «По вопросам сотрудничества пишите в директ.» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"пишите в директ","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"offer_4","name":"Лекции и мастер-классы о моде (спикер и исследователь моды)","kind":"unknown","facts":[["Что это","лекции, мастер-классы, выступления"],["Вид","Не обозначено"],["Польза","Аудитория узнаёт об истории моды, трендах и стилистических приёмах в увлекательной подаче"],["Формат","Лекции, мастер-классы и выступления для брендов, компаний и частных мероприятий"],["Как получить","директ"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Польза названа общими словами: Интересный рассказ о моде: откуда берутся тренды, как меняются представления о красоте, что одежда говорит об обществе","why":"Не названо, какую задачу заказчика решает лекция и что аудитория сможет сделать после неё — польза описана как интерес, без конкретного результата","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Говорю о моде так, что даже вашей бабушке станет интересно. Меня интересует не только то, что сегодня модно, но и почему.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 3 из 5 элементов состава.","why":"Не раскрыто существенное: длительность или пример хронометража, структура выступления и что входит (материалы, разбор, ответы на вопросы), условия организации","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"История моды, современные тренды, стилистические приёмы и мой авторский взгляд.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Провожу лекции, мастер-классы и выступления для брендов, компаний и частных мероприятий.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"Провожу лекции и мастер-классы для брендов и компаний. С фактами, иронией и без скучных лекционных штампов.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цены нет, но есть конкретная инструкция, как узнать стоимость.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «По вопросам сотрудничества пишите в директ.» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"пишите в директ","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"offer_5","name":"Персональный стилист — работа с личным стилем и гардеробом","kind":"unknown","facts":[["Что это","индивидуальная услуга стилиста"],["Вид","Не обозначено"],["Польза","Гардероб, в котором женщина себе нравится; стиль как инструмент влияния и уверенности, работа со стилем через личность"],["Формат","Персональная работа со стилем (в т.ч. запрос на шоппинг) (предположение)"],["Как получить","директ; ссылка в шапке (taplink)"]],"status":"partial","label":"Частично","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Гардероб, в котором нравишься себе; стиль как инструмент влияния и доверия, решение конкретной задачи клиента (какое впечатление производить)","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Помогаю создать гардероб, в котором ты себе нравишься, а мечты становятся явью. Мои клиентки меняют работу, получают повышения, выходят замуж, становятся мамами.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 2 из 5 элементов состава.","why":"Не раскрыто существенное: состав услуги по пунктам (разбор гардероба, шопинг, подбор образов), формат и число встреч или пример, сроки или примеры сроков, что остаётся у клиента по итогу","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"Вот такой запрос на шоппинг. Вот такое знакомство. Работа с персональным стилем — это не купить новые шмоточки.","url":"https://www.instagram.com/p/DctypKQCC1v/","where":"публикация"},{"quote":"Поэтому практически в каждом запросе на работу со стилем для меня есть два уровня.","url":"https://www.instagram.com/p/DctypKQCC1v/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Цены нет, но есть конкретная инструкция, как узнать стоимость.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «По вопросам сотрудничества пишите в директ.» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"По вопросам сотрудничества пишите в директ.","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"},{"quote":"пишите в директ","url":"https://www.instagram.com/p/De6nXvjiG54/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"offer_6","name":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","kind":"unknown","facts":[["Что это","офлайн-мероприятие/встреча"],["Вид","Не обозначено"],["Польза","Узнать о трендах нового сезона и глобальных переменах в моде, получить ответы на личные вопросы по стилю, познакомиться с другими участницами"],["Формат","Очная кулуарная встреча для девушек (бранч) с лекцией и личными вопросами"],["Как получить","комментарии под постом о фэшн-бранче"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Узнать тренды нового сезона и глобальные перемены в моде, получить ответы на личные вопросы по стилю (как посадить юбку, приталить свитер, укоротить джинсы), новые знакомства","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"На первой встрече обсудили глобальные перемены в мире моды и тренды нового сезона, а затем перешли к личным вопросам: как посадить юбку, приталить прямой свитер или укоротить джинсы без отрезания длины.","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 2 из 7 элементов состава.","why":"Не раскрыто существенное: дата и время следующей встречи, место проведения, длительность или пример хронометража, число участников, порядок записи","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"Обстановка кулуарная, поэтому я сначала рассказала про тренда наступающего сезона и про глобальные изменения в мире моды. А затем смогла уделить время каждой для того, чтобы ответить на один-два ее личных вопросов.","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"},{"quote":"Ксюша, спасибо, что собрала нас и привезла новиночки от @_anenburg_","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Есть коммерческий призыв с конкретным каналом обращения.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово КУРС».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Кто хочет на следующий фэшн-бранч?","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"публикация"}],"searched":"30 публикаций, 5 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]}],"groups":[]}],"fixes":[{"id":"5.3","title":"Добавь отзывы клиентов в актуальные","priority":"Важно","tone":"warn","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"В разобранных актуальных (5 папок) отзывов клиентов не найдено.","add":"Есть папка или кадры с отзывами клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","why":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","where":["Актуальные"],"evidence":"","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"В разобранных актуальных (5 папок) отзывов клиентов не найдено."}]},{"id":"10.3","title":"Если это платно — укажи цену или как её узнать","priority":"Важно","tone":"warn","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":false,"found":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","add":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите размеры в директ, посчитаю». «Цена по запросу» без способа запроса не работает.","why":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","where":["Шапка","Публикации","Актуальные"],"evidence":"","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."}]},{"id":"10.1","title":"Объясни, что даст продукт","priority":"Желательно","tone":"soft","offers":["Лекции и мастер-классы о моде (спикер и исследователь моды)"],"all_offers":false,"found":"Польза названа общими словами: Интересный рассказ о моде: откуда берутся тренды, как меняются представления о красоте, что одежда говорит об обществе","add":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","why":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","where":["Шапка","Публикации","Актуальные"],"evidence":"Говорю о моде так, что даже вашей бабушке станет интересно. Меня интересует не только то, что сегодня модно, но и почему.","cases":[]},{"id":"10.2","title":"Распиши, что входит в продукт","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Общее описание есть, раскрыто 4 из 5 элементов состава. Не раскрыто существенное: объём инструкции или пример числа шагов, форма подачи материала (файл, сообщение, видео).","add":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","why":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","where":["Шапка","Публикации","Актуальные"],"evidence":"пришлю пошаговую инструкцию с промптами","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Общее описание есть, раскрыто 4 из 5 элементов состава."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Общее описание есть, раскрыто 3 из 5 элементов состава."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Общее описание есть, раскрыто 3 из 5 элементов состава."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Общее описание есть, раскрыто 3 из 5 элементов состава."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Общее описание есть, раскрыто 2 из 5 элементов состава."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Общее описание есть, раскрыто 2 из 7 элементов состава."}]},{"id":"6.2","title":"В кейсах скажи, с чем пришёл клиент","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Признак описан в части кейсов: 3 из 5.","add":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","why":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","where":["Публикации","Актуальные"],"evidence":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Признак описан в части кейсов: 3 из 5."}]},{"id":"6.3","title":"В кейсах покажи, что делали","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Признак описан в части кейсов: 3 из 5.","add":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","why":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","where":["Публикации","Актуальные"],"evidence":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Признак описан в части кейсов: 3 из 5."}]},{"id":"6.4","title":"В кейсах дай итог, который можно проверить","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Признак описан в части кейсов: 3 из 5.","add":"Итог можно проверить: число с единицами, периодом и базой сравнения («минус 6 кг за 2 месяца», «ребёнок начал читать за месяц», «выручка +20% за квартал») либо наблюдаемое изменение.","why":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","where":["Публикации","Актуальные"],"evidence":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Признак описан в части кейсов: 3 из 5."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Признак описан в части кейсов: 3 из 5."}]},{"id":"7.2","title":"Ответь в публикациях на вопросы из комментариев","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Полностью раскрыто 1 из 5 вопросов, частично — 1.","add":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","why":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","where":["Шапка","Публикации","Актуальные"],"evidence":"Блази для Шанельда или нет? Да, абсолютно да. Апределенно.","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Полностью раскрыто 1 из 5 вопросов, частично — 1."}]},{"id":"4.3","title":"Подпиши ссылки: куда ведёт каждая","priority":"Желательно","tone":"soft","offers":["Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","«Карусель» — система создания 6 каруселей за час с ChatGPT","Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","Лекции и мастер-классы о моде (спикер и исследователь моды)","Персональный стилист — работа с личным стилем и гардеробом","Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля"],"all_offers":true,"found":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена.","add":"Есть хотя бы одна ссылка с понятной подписью, которая ведёт к записи. У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","why":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","where":["Шапка"],"evidence":"«Проекты, услуги, цены, запись, сотрудничество»; «Смотреть выпуски «Модной России»»","cases":[{"offer":"Пошаговая инструкция с промптами: серия ИИ-фото из одного кадра","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."},{"offer":"«Карусель» — система создания 6 каруселей за час с ChatGPT","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."},{"offer":"Сотрудничество с брендами (стилист, блогер, контент-креатор, модель)","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."},{"offer":"Лекции и мастер-классы о моде (спикер и исследователь моды)","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."},{"offer":"Персональный стилист — работа с личным стилем и гардеробом","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."},{"offer":"Фэшн-бранч — офлайн-встреча о трендах и личных вопросах стиля","text":"Назначения всех ссылок различимы по названиям, но основная цель перехода в профиле не обозначена."}]}],"diag":{"warmups":{"available":true,"intro":"Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.","paid_note":"Платного продукта в разобранных материалах нет, поэтому прогрев на продукт ведёт к бесплатным материалам: человек узнаёт, что внутри вебинара, но не что купить.","types":[{"id":"niche","name":"на нишу","question":"Мне это вообще зачем?","cover":"Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.","gap":"Аудитория не признала проблему — продукт воспринимается как навязывание.","in_highlights":true,"folders":["Разборы","Модная Россия","Мои образы","Личное"],"in_feed":9,"feed_share":30.0},{"id":"expert","name":"на эксперта","question":"Почему именно он?","cover":"Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.","gap":"Продукт может быть нужен, но доверия к автору нет.","in_highlights":true,"folders":["Модная Россия","Проекты","Мои образы","Личное"],"in_feed":24,"feed_share":80.0},{"id":"product","name":"на продукт","question":"Что я получу и как это работает?","cover":"Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.","gap":"Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.","in_highlights":true,"folders":["Разборы","Проекты"],"in_feed":5,"feed_share":16.7},{"id":"objection","name":"на возражения","question":"Дорого, не сработает, нет времени","cover":"Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.","gap":"Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.","in_highlights":true,"folders":["Разборы"],"in_feed":3,"feed_share":10.0}],"folders_total":5,"feed_total":30,"pinned_known":false,"pinned_note":"Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.","summary":"В актуальных (5 папок) найдены материалы по 4 из 4 типов: на нишу, на эксперта, на продукт, на возражения.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 1725."},"cases":{"available":true,"intro":"Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.","total":5,"client":2,"author":3,"unknown":0,"parts_client":[{"id":"point_a","name":"Исходная задача","what":"с чем пришёл клиент, что не получалось","n":1,"total":2},{"id":"path","name":"Что делали","what":"шаги и решения, а не «мы помогли»","n":1,"total":2},{"id":"point_b","name":"Конкретный итог","what":"проверяемый результат: число с единицами и периодом либо наблюдаемое изменение","n":0,"total":2}],"rows":[{"date":"2026-10-29","url":"https://www.instagram.com/p/DfFpND9kUIr/","where":"Публикация","kind":"Кейс","whose":"автора","is_client":false,"quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать... В результате получилась серия из 9 кадров с разными ракурсами, крупностями и деталями.","parts":{"point_a":true,"path":true,"point_b":true},"vague":false},{"date":"2026-10-25","url":"https://www.instagram.com/p/De6pshIiDDR/","where":"Публикация","kind":"Кейс","whose":"автора","is_client":false,"quote":"ОДНА МЫСЛЬ — ДО 30 ЕДИНИЦ КОНТЕНТА. Статья в Дзен, короткий ролик в Instagram, TikTok и Telegram, карусель в VK, Одноклассники, MAX.","parts":{"point_a":true,"path":true,"point_b":true},"vague":false},{"date":"2026-10-21","url":"https://www.instagram.com/p/DewIth3o9ly/","where":"Публикация","kind":"Кейс","whose":"автора","is_client":false,"quote":"нарисовала сама себе свою версию «Алисы в стране чудес», где в главной роли я... Алиса брюнетка, Шляпники красавец, Кролик не белый, а Кот стройный","parts":{"point_a":false,"path":false,"point_b":true},"vague":false},{"date":"2026-10-18","url":"https://www.instagram.com/p/DeokMbXoNFj/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"И всё это в кулуарной атмосфере, с новыми знакомствами, улыбками, объятиями и невероятной женской поддержкой.","parts":{"point_a":false,"path":true,"point_b":false},"vague":true},{"date":"2026-08-31","url":"https://www.instagram.com/p/DctypKQCC1v/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"«Когда над моими шутками начали смеяться, даже когда они откровенно несмешные, я поняла две вещи: я босс и с этим нужно что-то делать». Вот такой запрос на шоппинг.","parts":{"point_a":true,"path":false,"point_b":false},"vague":false}],"trust":[{"kind":"work_example","text":"серия из 9 ИИ-кадров из одного фото","quote":"Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать, свет каждый раз заново не изобретать. В результате получилась серия из 9 кадров"},{"kind":"demonstration","text":"показан промпт и схема создания серии","quote":"Сначала я загрузила в GPT подробный промпт, чтобы создать стартовый кадр."},{"kind":"demonstration","text":"5 шагов работы с ChatGPT в карусели","quote":"В карусели — 5 шагов, которые помогут перестать получать от ИИ безликую жвачку."},{"kind":"experience_evidence","text":"собственная система создания контента после обучений","quote":"Покупала курсы, тестировала сервисы, оплачивала подписки... И начала собирать собственную систему создания контента."},{"kind":"case","text":"проект «Современная невеста»: креативный директор и стилист","quote":"В данном проекте я выступала в двух ролях: креативного директора и стилиста"},{"kind":"work_example","text":"авторский проект «Модная Россия» с интервью дизайнеров","quote":"МОДНАЯ РОССИЯ проект, в котором мы обсуждаем, как наша великая страна влияла на мировую моду в разные периоды времени"},{"kind":"work_example","text":"разборы образов с конкретными правками","quote":"Первое, что я бы сделала - убрала ремень с жакета. Этот прием устарел Второе - добавить аксессуары"},{"kind":"experience_evidence","text":"результаты клиенток после работы со стилем","quote":"Мои клиентки меняют работу, получают повышения, выходят замуж, становятся мамами."},{"kind":"review","text":"отзыв участницы фэшн-бранча","quote":"Света, спасибо за волшебную встречу наполненную стильным смыслом и женским таинством 🙏🏼😍🌸"},{"kind":"experience_evidence","text":"интервью с дизайнерами на Московской неделе моды","quote":"Поэтому на МНМ я спросила Стаса Лопаткина: «откуда в кутюрном бренде столько иронии — и почему она стала частью его языка?»"},{"kind":"work_example","text":"проведённый фэшн-бранч с лекцией и разбором вопросов","quote":"На первой встрече обсудили глобальные перемены в мире моды и тренды нового сезона, а затем перешли к личным вопросам"}],"summary":"Найдено: историй с результатом клиента — 2, о собственных результатах автора — 3.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 1725."},"lines":{"available":true,"total":30,"unassigned":0,"collected":30,"dropped":0,"dropped_why":"","period":"с 31 августа 2026 по 29 октября 2026","sample":30,"scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 1725.","rows":[{"name":"Стиль через личность","description":"Рассуждения о том, что одежда говорит о человеке, и приёмы сборки персонального стиля","count":6,"share":20.0,"lead_magnet":0,"lead_magnet_share":0.0,"linked":6,"warmups":[{"name":"Ниша и проблема","count":4,"share":66.7},{"name":"Эксперт","count":2,"share":33.3},{"name":"Личность","count":1,"share":16.7},{"name":"Продукт","count":3,"share":50.0},{"name":"Возражения","count":1,"share":16.7}],"first":"2026-08-31","last":"2026-10-25","items":[{"id":"C:De6nXvjiG54","date":"2026-10-25","url":"https://www.instagram.com/p/De6nXvjiG54/","text":"ЧТО Я МОГУ ДЛЯ ВАС СДЕЛАТЬ? Я стилист и исследователь моды. Моя работа давно вышла за пределы вопроса «что с чем носить». Сегодня я работаю в трёх основных направлениях. 1. Сотрудничество с брендами Продаются не вещи, а ","lm":false,"warm":["Эксперт","Продукт"],"linked":true,"er":null},{"id":"C:DeokMbXoNFj","date":"2026-10-18","url":"https://www.instagram.com/p/DeokMbXoNFj/","text":"Вот и прошел наш первый фэшн-бранч. Самое потрясающее мероприятие для девочек, которое только можно придумать. Обстановка кулуарная, поэтому я сначала рассказала про тренда наступающего сезона и про глобальные изменения ","lm":false,"warm":["Продукт"],"linked":true,"er":null},{"id":"C:DeRLqvViMMZ","date":"2026-10-09","url":"https://www.instagram.com/p/DeRLqvViMMZ/","text":"КТО ВООБЩЕ РЕШИЛ, ЧТО ТЫ ДОЛЖНА ВСЕМ НРАВИТЬСЯ? Бабе Зине из соседнего магазина. Коллегам. Свекрови. Незнакомой женщине, которая выразительно посмотрела на твою юбку в лифте. Мы почему-то охотно передаём право решать, ка","lm":false,"warm":["Ниша и проблема","Возражения"],"linked":true,"er":null},{"id":"C:DdoI2NKI0rc","date":"2026-09-23","url":"https://www.instagram.com/p/DdoI2NKI0rc/","text":"Какой один аксессуар стоит добавить в свой гардероб вместо тысячи других, и он сможет сделать ваши образы стильными, узнаваемыми с той самой ноткой персонального стиля, о которой все так мечтают? Ответ сейчас уже на мне.","lm":false,"warm":["Ниша и проблема","Эксперт"],"linked":true,"er":null},{"id":"C:DdRJ3RFCN2v","date":"2026-09-14","url":"https://www.instagram.com/p/DdRJ3RFCN2v/","text":"Как сказать, на какой балет ты идешь без единого слова? Конечно через образ. Я люблю одежду именно за то, что она разговаривает, когда я молчу. Мне муж говорит, что я социопат. Отчасти 🤣 когда устаю и энергия на нуле. То","lm":false,"warm":["Ниша и проблема","Личность"],"linked":true,"er":0.77},{"id":"C:DctypKQCC1v","date":"2026-08-31","url":"https://www.instagram.com/p/DctypKQCC1v/","text":"«Когда над моими шутками начали смеяться, даже когда они откровенно несмешные, я поняла две вещи: я босс и с этим нужно что-то делать». Вот такой запрос на шоппинг. Вот такое знакомство. Работа с персональным стилем — эт","lm":false,"warm":["Ниша и проблема","Продукт"],"linked":true,"er":0.79}],"er":{"min":0.77,"max":0.79,"med":0.78,"avg":0.78,"n":2},"likes":{"avg":40,"med":40,"n":2},"comments":{"avg":6,"med":6,"n":6},"views":{"avg":856,"med":856,"n":2}},{"name":"Российская мода и закулисье событий","description":"Московская неделя моды, интервью с дизайнерами, показы, примерки и проект «Модная Россия»","count":6,"share":20.0,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Ниша и проблема","count":1,"share":16.7},{"name":"Эксперт","count":5,"share":83.3}],"first":"2026-09-24","last":"2026-10-04","items":[{"id":"C:DeFThS1CDiB","date":"2026-10-04","url":"https://www.instagram.com/p/DeFThS1CDiB/","text":"Сохраню-ка я здесь свои немногочисленные образы с седьмой МНМ. Вам какой больше нравится? В Мах и Тг выбрали тот, что с лаймовым жакетом. #московсканеделямоды #фондмоды · премиальные бренды СМОТРИ... ПРОГРАММА ГИГА ЧАТ Т","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:Dd_18guIkfe","date":"2026-10-02","url":"https://www.instagram.com/p/Dd_18guIkfe/","text":"Если вы считаете, что в России нет классных дизайнеров, вы их просто не знаете. И московская неделя моды это доказала. Прямо с подиума ко мне в гардероб. У каждого бренда свои характеры, своя героиня. У Левицки это интел","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:Dd3oCLPo77h","date":"2026-09-29","url":"https://www.instagram.com/p/Dd3oCLPo77h/","text":"Стас, во-первых, у вас 25-летие, во-вторых, у меня вопрос откуда вот эта ирония? Все-таки вы ку-тюрный бренд и ку-тюрные бренды очень часто, они такие снобы, а к вам захочешь, у вас всегда ирония, у вас Мишка, которую вы","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:Dd1IvjUIRKT","date":"2026-09-28","url":"https://www.instagram.com/p/Dd1IvjUIRKT/","text":"Стас, здравствуйте, большое спасибо за приглашение на показ. Очередная невероятная порция вдохновения. Расскажите, пожалуйста, чем он был посвящен на этот раз? Добрый день. Рад очень видеть. Коллекция называется «Отелье»","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:DdwhMkcIUbu","date":"2026-09-26","url":"https://www.instagram.com/p/DdwhMkcIUbu/","text":"Вы уже поняли, мы на московской неделе моды и мы встретили моего любимого дорогого, самозамечательно! Олега Левицкого! Олег, расскажи, пожалуйста, что нас ждет на показе, о чем коллекция? Коллекция будет уникальная, не п","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:Ddq8da8trVA","date":"2026-09-24","url":"https://www.instagram.com/p/Ddq8da8trVA/","text":"Московская неделя моды только стартуют через пару дней, а я уже примерила коллекцию и влюбилась в нее безоговорочно. Сложнейшие фактуры, безумное количество ручного труда, невероятные ткани, роскошные оттенки. Каждый нов","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":null}],"er":null,"likes":null,"comments":{"avg":16,"med":10,"n":6},"views":{"avg":4126,"med":2117,"n":5}},{"name":"Личное: семья, материнство, город","description":"Муж, дочь Аврора, прогулки, дружеские встречи и съёмки «для себя»","count":5,"share":16.7,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Личность","count":5,"share":100.0}],"first":"2026-09-04","last":"2026-10-27","items":[{"id":"C:DfAB79-iGzA","date":"2026-10-27","url":"https://www.instagram.com/p/DfAB79-iGzA/","text":"На дворе почти ноябрь. Сегодня Алиса сказала фразу, которую мой мозг все никак не может осознать: «На улице +3, ощущается как -2» Минус 2! А я еще внутри не отпустила лето. Видимо в потоке работы, задач, ролей я не успел","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:DewnnFhCKCl","date":"2026-10-21","url":"https://www.instagram.com/p/DewnnFhCKCl/","text":"Родные, любимые @kintsugi_jewelry открыли двери своего дома. Теперь на карте Москвы бьется новое черное, неидеальное, но такое красивое сердце. Нужно знать Наташу @nataly.senik , чтобы понять, в ее пространстве эстетика ","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:DdE7hpriCKS","date":"2026-09-09","url":"https://www.instagram.com/p/DdE7hpriCKS/","text":"20 лет вместе, 17 лет друзья, 3 года супруги. Такая вот математика. Не успели отметить ни годовщину свадьбы, ни знакомства в Москве, поэтому наверстали в родном Петербурге ❤️💗 Сегодня я решила сломать стереотипы и позват","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:Dc9DKu8iNsY","date":"2026-09-06","url":"https://www.instagram.com/p/Dc9DKu8iNsY/","text":"Я очень хотела чистые, настоящие кадры, лето, солнце, город. Спасибо @content_maria ❤️","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:Dc39hSaoepn","date":"2026-09-04","url":"https://www.instagram.com/p/Dc39hSaoepn/","text":"I will never be royal","lm":false,"warm":["Личность"],"linked":false,"er":null}],"er":null,"likes":null,"comments":{"avg":3,"med":4,"n":5},"views":{"avg":917,"med":917,"n":1}},{"name":"Культурная насмотренность: театр, балет, музеи","description":"Походы на спектакли, в Большой, дворцы и на лекции как источник вдохновения и визуальных идей","count":5,"share":16.7,"lead_magnet":0,"lead_magnet_share":0.0,"linked":2,"warmups":[{"name":"Ниша и проблема","count":2,"share":40.0},{"name":"Эксперт","count":2,"share":40.0},{"name":"Личность","count":3,"share":60.0}],"first":"2026-09-16","last":"2026-10-25","items":[{"id":"C:De7W26ECBNy","date":"2026-10-25","url":"https://www.instagram.com/p/De7W26ECBNy/","text":"Нужно ли идти туда, где уже были все?! Конечно нужно, если речь идет про МХТ и «Кабалу святош». Я не читаю отзывы, меня мало интересует популярность постановки. Вернее, я с большей вероятностью пойду туда, где ругают, че","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:DeljNfgoXa-","date":"2026-10-17","url":"https://www.instagram.com/p/DeljNfgoXa-/","text":"увидеть большой другими глазами по-настоящему, когда в театре идёт своя жизнь, монтируют сцену для оперы. Когда ты в одиночестве прогуливаешься по пустынному залу исторической сцены, рассматриваешь люстру, забираешься на","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:DdontrIDXjm","date":"2026-09-23","url":"https://www.instagram.com/p/DdontrIDXjm/","text":"За последние две недели я трижды была на балете. Зачем столько? Потому что для меня балет — один из лучших видов отдыха. Он каждый раз даёт новое состояние, эмоцию, вдохновение. Тот же зал, то же кресло, тот же занавес —","lm":false,"warm":["Ниша и проблема","Эксперт"],"linked":true,"er":null},{"id":"C:DdYVjlpIVIf","date":"2026-09-17","url":"https://www.instagram.com/p/DdYVjlpIVIf/","text":"Недавно я отправилась на свидание. На свидание с собой. Куда может поехать женщина до мурашек любящая балет? Конечно же, Маринский. Куда? Конечно же, царская ложе. Как вы думаете, на что? На классику? Но нет, это слишком","lm":false,"warm":["Личность"],"linked":false,"er":null},{"id":"C:DdW_yoAiPkB","date":"2026-09-16","url":"https://www.instagram.com/p/DdW_yoAiPkB/","text":"12 панно, вышитых стеклярусом и разноцветным ворсистым шёлком. Фантастические птицы, растения, бабочки. Стеклярус для этой красоты изготовили на фабрике, основанной Ломоносовым. 722 квадратных метра наборного паркета. В ","lm":false,"warm":["Ниша и проблема","Эксперт"],"linked":true,"er":null}],"er":null,"likes":null,"comments":{"avg":2,"med":0,"n":5},"views":{"avg":613,"med":613,"n":2}},{"name":"ИИ в создании контента","description":"Как автор использует нейросети для текстов, каруселей и фото, с пошаговыми разборами и промптами","count":4,"share":13.3,"lead_magnet":2,"lead_magnet_share":50.0,"linked":4,"warmups":[{"name":"Ниша и проблема","count":2,"share":50.0},{"name":"Эксперт","count":2,"share":50.0},{"name":"Продукт","count":1,"share":25.0},{"name":"Возражения","count":2,"share":50.0}],"first":"2026-10-21","last":"2026-10-29","items":[{"id":"C:DfFpND9kUIr","date":"2026-10-29","url":"https://www.instagram.com/p/DfFpND9kUIr/","text":"На эту фотосессию не явились ни фотограф, ни визажист, ни модель. Потому что фотосессии не было. Был ChatGPT, идея, фото с мероприятия и моё довольно занудное требование: лицо не менять, платье не переодевать, свет кажды","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":null},{"id":"C:De9J4QtiFv_","date":"2026-10-26","url":"https://www.instagram.com/p/De9J4QtiFv_/","text":"Просить ChatGPT «напиши мне вирусный пост» — это примерно как прийти к стилисту со словами «одень меня красиво». Красиво для кого? Куда? Зачем? И главное — при чём здесь вообще ты? А потом мы удивляемся, почему у половин","lm":true,"warm":["Ниша и проблема","Продукт","Возражения"],"linked":true,"er":null},{"id":"C:De6pshIiDDR","date":"2026-10-25","url":"https://www.instagram.com/p/De6pshIiDDR/","text":"Поспать или пилить контент. После рождения Авроры этот выбор стал острее бритвы. Ребёнок уснул. У меня есть час. Поспать самой или написать статью, собрать пост, проверить «Модную Россию», придумать Reels, написать сцена","lm":false,"warm":["Эксперт","Возражения"],"linked":true,"er":null},{"id":"C:DewIth3o9ly","date":"2026-10-21","url":"https://www.instagram.com/p/DewIth3o9ly/","text":"Я осуществила мечту и нарисовала сама себе свою версию «Алисы в стране чудес», где в главной роли я! Где у меня свой Шляпник и история, какой бы мне хотелось, чтобы она была: Алиса брюнетка, Шляпники красавец, Кролик не ","lm":false,"warm":["Эксперт"],"linked":true,"er":null}],"er":null,"likes":null,"comments":{"avg":14,"med":7,"n":4},"views":{"avg":708,"med":708,"n":1}},{"name":"Мода как явление: тренды, бренды, история","description":"Разборы коллекций, смен дизайнеров, истории моды и красоты с авторским взглядом","count":4,"share":13.3,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Эксперт","count":4,"share":100.0}],"first":"2026-09-03","last":"2026-10-12","items":[{"id":"C:DeZ7FvmoAvp","date":"2026-10-12","url":"https://www.instagram.com/p/DeZ7FvmoAvp/","text":"Так, Андрей, соберись, соберись. Я уже пью. Ты с Вейером. Мы можем, мы можем. Блиц. Да. Блази для Шанельда или нет? Да, абсолютно да. Апределенно. Слава Богу. Послание Господня. Андерсон для Диор. Очень интересно. Будем ","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:DeNC-4aiMUo","date":"2026-10-07","url":"https://www.instagram.com/p/DeNC-4aiMUo/","text":"Мы покупаем не бриллианты. Мы покупаем возможность стать частью мифа. После лекции Андрея Дмитриева -Радвогина «Великие бриллианты мира» я поймала себя на мысли, которая звучит не слишком лестно для человечества: «нас за","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:DdCYwZdCGbK","date":"2026-09-08","url":"https://www.instagram.com/p/DdCYwZdCGbK/","text":"Капля крови в блохоловке. Что в этом сочетании более мерзкое? * Блохи, как домашние животные… * Блохоловка, как способ поймать изворотливых питомцев * Кровь как приманка? Если вы подумали, зачем вам эта информация, вот е","lm":false,"warm":["Эксперт"],"linked":false,"er":null},{"id":"C:Dc0a4fBiKyB","date":"2026-09-03","url":"https://www.instagram.com/p/Dc0a4fBiKyB/","text":"СМЕРТЬ ОТ КРАСОТЫ Сегодня фраза «красота требует жертв» обычно означает, что новый бальзам Хейли Бибер снова невозможно купить, а тональный стик полосит. Раньше всё было интереснее. Елизавете I приписывают использование ","lm":false,"warm":["Эксперт"],"linked":false,"er":null}],"er":null,"likes":null,"comments":{"avg":4,"med":4,"n":4},"views":{"avg":843,"med":843,"n":1}}],"summary":"30 материалов распределились по 6 линиям. Лид-магнит есть в 6.7% материалов.","intro":"Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.","note":"Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."},"feed_warmups":{"available":true,"total":30,"rows":[{"key":"niche","name":"Ниша и проблема","count":9,"share":30.0},{"key":"expert","name":"Эксперт","count":15,"share":50.0},{"key":"personality","name":"Личность","count":9,"share":30.0},{"key":"product","name":"Продукт","count":4,"share":13.3},{"key":"objection","name":"Возражения","count":3,"share":10.0}],"none":0,"lm_only":1,"summary":"Из 30 публикаций ленты: ниша и проблема — 9, эксперт — 15, личность — 9, продукт — 4, возражения — 3.","note":"Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается — таких публикаций 1."}},"collected":"2026-10-30","scope":"30 публикаций, 5 актуальных"};
+/* Числа не разрываются переносом: «10 000+», «16 из 29», «1 млрд ₽». */
+const nb = s => esc(s)
+  .replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0")
+  .replace(/(\d) (из|млрд|млн|тыс\.?|₽|\$|%) /g, "$1\u00a0$2\u00a0")
+  .replace(/(\d) (из|млрд|млн|₽)/g, "$1\u00a0$2");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?b:c);
+
+/* Иконки нарисованы здесь, а не подключены библиотекой: их восемь,
+   и внешний шрифт ради восьми глифов — лишняя зависимость. */
+const I = {
+  user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 1116 0"/>',
+  pin:'<path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  circle:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 5 4 2-2 4 3"/>',
+  tag:'<path d="M3.5 11.5V5a1.5 1.5 0 011.5-1.5h6.5L20.5 12 12 20.5 3.5 11.5z"/><circle cx="8" cy="8" r="1.3"/>',
+  shield:'<path d="M12 3.5l7 3v5c0 4.3-3 8-7 9-4-1-7-4.7-7-9v-5l7-3z"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  home:'<path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+  doc:'<path d="M6 3.5h7l5 5V20a.5.5 0 01-.5.5h-11A.5.5 0 016 20V4a.5.5 0 010-.5z"/><path d="M13 3.5V9h5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  right:'<path d="M9 5l7 7-7 7"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.2v.1"/>',
+  found:'<path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5"/><path d="M5 18h14"/>',
+  add:'<path d="M15.5 5.5l3 3L9 18H6v-3z"/>',
+  where:'<path d="M10.5 13.5a4 4 0 005.7 0l2.3-2.3a4 4 0 10-5.7-5.7L11.5 6.8"/><path d="M13.5 10.5a4 4 0 00-5.7 0l-2.3 2.3a4 4 0 105.7 5.7l1.3-1.3"/>',
+  ask:'<path d="M20 14a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2v8z"/>',
+  warn:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16v.1"/>',
+  heart:'<path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0112 7.6a3.9 3.9 0 017 2.5c0 5.1-7 9.4-7 9.4z"/>',
+  ext:'<path d="M14 5h5v5M19 5l-8 8M17 13.5V18a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4.5"/>',
+  wa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9.2 8.6c.3-.6.6-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5a5.6 5.6 0 002.4 2.3c.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3 0 .6-.6.9-.6.4-1.7.6-3.5-.4a8.6 8.6 0 01-3.3-3.3c-1-1.8-.8-2.9-.4-3.5z"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  ok:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5"/>',
+  q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 114.2 1.3c-.7.9-1.8 1.1-1.8 2.3M12 16.4v.1"/>',
+};
+const svg = (n, w=1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true">${I[n]||""}</svg>`;
+
+const PILL = {warn:"warn", ok:"ok", unknown:"unknown", muted:"muted", soft:"soft"};
+const pill = (tone, text) => `<span class="pill ${PILL[tone]||"unknown"}">${
+  svg(tone==="ok"?"ok":tone==="warn"?"warn":"q", 2)}${esc(text)}</span>`;
+
+const TABS = [["overview","Обзор","home"],["elements","Элементы профиля","grid"],
+              ["fixes","Что доработать","doc"]];
+let tab = "overview", openEl = null;
+
+/* ── экран 1: обзор ── */
+function overview(){
+  const h = D.headline;
+  return `<div class="card hero">
+      <div class="eyebrow">Главное</div>
+      ${h.parts && (h.parts.strong || h.parts.problem) ? `<ul class="hsum">
+        ${h.parts.strong?`<li class="ok"><span class="mk">${svg("ok",2)}</span>
+          <span>${nb(h.parts.strong)}</span></li>`:""}
+        ${h.parts.problem?`<li class="warn"><span class="mk">${svg("warn",2)}</span>
+          <span>${nb(h.parts.problem)}:<ul>${h.parts.reasons.map(r=>
+            `<li>${nb(r)}</li>`).join("")}</ul></span></li>`:""}
+      </ul>` : `<p class="hlead">${nb(h.text)}</p>`}
+      ${[["Что работает", h.good, "ok", "ok"], ["Что мешает продажам", h.bad, "warn", "warn"]]
+        .filter(([,l])=>l.length).map(([t,l,tone,ic])=>`<section class="hl ${tone}">
+        <h3 class="hh">${t}</h3><ul>${l.map(x=>`<li>
+          <span class="mk">${svg(ic,2)}</span>
+          <span class="tx">${nb(x.text)}${x.el
+            ?`<button class="go" data-el="${esc(x.el)}">${esc(x.where)} →</button>`
+            :(x.where?`<span class="go">${esc(x.where)}</span>`:"")}</span></li>`).join("")}</ul></section>`).join("")}
+      ${D.fixes.length?`<button class="tofix" data-fix>Что исправить — ${D.fixes.length} ${
+        plural(D.fixes.length,"шаг","шага","шагов")}${svg("right",2)}</button>`:""}
+    </div>
+    ${D.audience?audCard(D.audience):""}
+`;
+}
+
+/* следующий шаг — сразу после списка доработок (Лана, 28.10.2026);
+   в «Элементах профиля» его нет */
+function consultCta(){
+  if(!D.consult) return "";
+  return `<div class="cta">
+    <b>Следующий шаг — упаковать недостающую информацию в продающий контент</b>
+    <span>Возьмём доработки из этого отчёта и превратим их в контент,
+      который ведёт к покупке.</span>
+    <a class="wa" href="${esc(D.consult.url)}" target="_blank"
+      rel="noopener noreferrer">${svg("wa",1.8)}Оставить заявку</a>
+  </div>`;
+}
+
+/* ── экран «Элементы профиля»: плитки, каждая открывает свой разбор ── */
+function elementsTab(){
+  return `<div class="grid">${D.elements.map(e=>`
+      <button class="tile" data-el="${esc(e.id)}">
+        <span class="th">${svg(e.icon)}<b>${esc(e.name)}</b>
+          <span class="ch">${svg("right",2)}</span></span>
+        ${e.label?pill(e.tone, e.label):""}
+      </button>`).join("")}</div>`;
+}
+
+/* шапка профиля так, как её видит посетитель */
+function bioCard(b){
+  const n = v => v==null ? "" : Number(v).toLocaleString("ru-RU");
+  const stats = [[b.posts,"публикаций"],[b.followers,"подписчиков"],
+                 [b.follows,"подписок"]].filter(x=>x[0]!=null);
+  return `<div class="bio">
+    <div class="lb">Как выглядит шапка</div>
+    <div class="bh"><span class="ava sm"><span>${esc(D.profile.initials)}</span></span>
+      <span><b>@${esc(b.u)}</b>
+      ${stats.length?`<span class="bs">${stats.map(([v,t])=>
+        `<span><i>${n(v)}</i> ${t}</span>`).join("")}</span>`:""}</span></div>
+    ${b.name?`<div class="bn">${esc(b.name)}</div>`:""}
+    ${b.bio?`<div class="bt">${esc(b.bio)}</div>`:""}
+    ${b.links.map(l=>`<a class="bl" href="${esc(l.url)}" target="_blank"
+       rel="noopener">${svg("link",2)}<span>${esc(l.title||l.url.replace(/^https?:\/\/(www\.)?/,""))}${
+       l.title?` <em>${esc(l.url.replace(/^https?:\/\/(www\.)?/,""))}</em>`:""}</span></a>`).join("")}
+  </div>`;
+}
+
+/* аудитория и её потребности — вывод обо всём блоге */
+function audCard(A){
+  return `<div class="card aud">
+    <h3>Аудитория и её потребности</h3>
+    <p class="sub" style="margin-top:5px">Это вывод по тому, что транслирует блог:
+      кому он адресован и о каких задачах говорит. Это не исследование самой аудитории.</p>
+    ${A.who?`<div class="lb">Кому адресован блог</div><p>${esc(A.who)}</p>`:""}
+    ${A.tasks.length?`<div class="lb">Как транслируются потребности аудитории</div>
+      <ul class="needs">${A.tasks.map(t=>`<li>
+        <span class="tx">${esc(t.text)}${t.generic
+          ?` <span class="gen">обобщённо</span>`:""}</span>
+        ${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener"
+          title="${esc(t.quote)}">${svg("ext",2)}</a>`:""}</li>`).join("")}</ul>`
+      : (A.searched?`<p class="searched">${svg("info")}Не найдено. Искали в: ${
+          esc(A.searched)}</p>`:"")}
+  </div>`;
+}
+
+/* предложение интервью с аудиторией — в конце «Доработок», после плана:
+   на обзоре оно перебивало диагноз (28.10.2026) */
+function custdevCard(){
+  // custdev пуст — баннер скрыт для этого пользователя (server.py, HIDE_CONSULT)
+  if(!D.audience || !D.custdev) return "";
+  return `<div class="card">
+    <div class="ask" style="margin:0">${svg("ask")}<span>
+      <b>Как давно у тебя был разговор со своей аудиторией?</b>
+      <span>Блог говорит о задачах аудитории так, как их видит автор. Интервью
+        с подписчиками и клиентами показывает, как их видят сами люди.</span>
+      <span class="cdl">Что ты получишь:</span>
+      <ul class="cd">
+        <li><b>Слова аудитории</b> — готовые формулировки для заголовков, хуков и прогрева.</li>
+        <li><b>Настоящие причины покупки и отказа</b> — темы для работы с возражениями.</li>
+        <li><b>Задачи, о которых блог молчит</b>, — новые линии и идеи контента.</li>
+        <li><b>Истории клиентов</b> — материал для кейсов и отзывов.</li>
+        <li><b>Понимание, что и за сколько готовы купить</b>, — основа для линейки продуктов.</li>
+      </ul>
+      ${D.custdev?`<a class="wa" href="${esc(D.custdev.url)}" target="_blank"
+        rel="noopener noreferrer">${svg("wa",1.8)}Оставить заявку на интервью</a>`:""}
+      </span></div>
+  </div>`;
+}
+
+/* ── экран 2: карточка элемента (открывается с обзора) ── */
+function element(){
+    const e = D.elements.find(x=>x.id===openEl);
+    return `<button class="back" data-back>${svg("back",2)}Элементы профиля</button>
+      <h2>${esc(e.name)}</h2>
+      ${e.label?`<div style="margin-bottom:16px">${pill(e.tone, e.label)}</div>`:""}
+      ${e.alert?`<div class="info" style="margin-bottom:16px">${svg("warn")}<span>
+        <span>${esc(e.alert)}</span></span></div>`:""}
+      ${e.scope_note?`<div class="info" style="margin-bottom:16px">${svg("info")}<span>
+        <span>${esc(e.scope_note)}</span></span></div>`:""}
+      ${e.preview?bioCard(e.preview):""}
+      ${e.note?`<div class="info">${svg("info")}<span>
+        <b>Нужны ссылки на закреплённые посты</b>
+        <span>${esc(e.note)}</span></span></div>`:""}
+      ${e.functions?`<h2>Что проверяем</h2>${e.functions.map(f=>`
+        <div class="row"><span class="num">${f.n}</span>
+          <span class="tx"><b>${esc(f.title)}</b><span>${esc(f.about)}</span></span>
+        </div>`).join("")}
+        <p class="note">${svg("info")}Один пост может выполнять несколько функций</p>`:""}
+      ${(e.shows||[]).map(k=>SHOW[k] ? SHOW[k]() : "").join("")}
+      ${(e.products||[]).length?(()=>{
+        // Платное, неясное и бесплатное — тремя группами: канал без
+        // обозначенной цены среди платных читался как провал (28.10.2026).
+        const groups = [["Платные продукты", e.products.filter(p=>p.kind==="paid_product")],
+          ["Не ясно, платное ли", e.products.filter(p=>p.kind!=="paid_product"&&p.kind!=="lead_magnet")],
+          ["Бесплатные материалы", e.products.filter(p=>p.kind==="lead_magnet")]]
+          .filter(([,l])=>l.length);
+        let first = true;
+        return groups.map(([t,l])=>(groups.length>1?`<h3 class="pgh">${t}</h3>`:"")
+          + l.map(p=>{ const h = prodCard(p, first?0:-1); first = false; return h; }).join("")).join("");
+      })():""}
+      ${e.criteria.length?`<h2 style="margin-top:22px">${(e.products||[]).length
+        ?"Общее для всех продуктов":"Что проверяли"}</h2>`:""}
+      ${e.criteria.map(critCard).join("")}
+      ${(e.groups||[]).map(g=>`<h2 style="margin-top:26px">${esc(g.title)}</h2>
+        ${g.criteria.map(critCard).join("")}
+        ${(g.shows||[]).map(k=>SHOW[k] ? SHOW[k](g) : "").join("")}
+        ${(g.after||[]).map(critCard).join("")}`).join("")}`;
+}
+
+/* карточка одной проверки */
+function critCard(c){
+  return `<div class="crit">
+        <div class="ch"><h3>${esc(c.title)}</h3>${pill(c.tone, c.label)}</div>
+        ${c.text?`<p>${esc(c.text)}</p>`:""}
+        ${c.why?`<p class="why">${esc(c.why)}</p>`:""}
+        ${c.intro?`<div class="info">${svg("info")}<span>
+          <span>${esc(c.intro)}</span></span></div>`:""}
+        ${c.arch?arch(c.arch):""}
+        ${c.scale?`<div class="scale">
+          <div class="sv"><b>${c.scale.n}</b> из ${c.scale.total} ${esc(c.scale.label)}
+            <span>${c.scale.share}%</span></div>
+          <div class="track"><i style="width:${c.scale.share}%"></i></div></div>`:""}
+        ${(c.checks||[]).length?`<ul class="qlist">${c.checks.map(x=>`<li>
+          <span class="qmark ${x.covered?"on":"off"}">${x.covered?"✓":"—"}</span>
+          <span class="qtx"><b>${esc(x.question||x.text)}</b>
+            ${x.covered
+              ? `<span class="where2">${(x.folder_links
+                   ? x.folder_links.map(f=>f.url
+                       ? `<a href="${esc(f.url)}" target="_blank"
+                            rel="noopener">${esc(f.name)}</a>`
+                       : esc(f.name)).join(", ")
+                   : esc((x.folders||[]).join(", ")))}</span>
+                 ${(x.found_kv||[]).length
+                   ? `<table class="kv">${x.found_kv.map(([k,v])=>`<tr>
+                        <th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`
+                   : x.found?`<span class="ev">${esc(x.found)}</span>`:""}`
+              : `<span class="miss">не закрыт</span>`}
+            ${(x.trust||[]).length?`<details class="posts trust"><summary>Основания доверия · ${
+              x.trust.length}</summary><ul class="tlist">${x.trust.map(t=>
+              `<li><span class="tx">${esc(t.text)}</span>
+                ${t.quote?`<details><summary>цитата</summary>
+                  <p class="q">${esc(t.quote)}</p></details>`:""}</li>`).join("")}
+              </ul></details>`:""}
+          </span></li>`).join("")}</ul>`:""}
+        ${c.cases.length?`<ul class="offers">${c.cases.map(x=>`<li>
+          <b>${esc(x.offer)}</b><span>${esc(x.text)}</span></li>`).join("")}</ul>`:""}
+        ${(!(c.evidence||[]).length && c.searched)
+          ? `<p class="searched">${svg("info")}Искали в: ${esc(c.searched)}</p>`:""}
+        ${(c.evidence||[]).length?`<details class="src">
+          <summary>Откуда вывод · ${c.evidence.length}</summary>
+          <div class="inner"><ul>${c.evidence.map(e=>`<li>
+            ${e.quote?`<q>${esc(e.quote)}</q>`:""}
+            ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener"
+              >Открыть ${esc(e.where)} ↗</a>`
+             :`<span class="nolink">${esc(e.where)}</span>`}
+          </li>`).join("")}</ul></div></details>`:""}
+        ${(c.status!=="passed" && (c.ideal||c.value))?`<details>
+          <summary>Что влияет на продажи</summary>
+          <div class="inner">
+            ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+            ${(c.ideal&&c.value)?`<div class="sep"></div>`:""}
+            ${c.value?`<div class="lb">За что отвечает</div><p>${esc(c.value)}</p>`:""}
+          </div></details>`:""}
+      </div>`;
+}
+
+/* карточка продукта: что о нём нашли и его проверки */
+function prodCard(p, i){
+  return `<details class="prod"${i===0?" open":""}>
+    <summary><span class="pn">${esc(p.name)}</span>${pill(p.tone, p.label)}</summary>
+    <div class="pb">
+      ${p.facts.length?`<div class="lb">Что нашли</div><table class="kv">${
+        p.facts.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")
+      }</table>`:""}
+      ${(p.feeders||[]).length?`<div class="lb">Как к нему приводят</div>
+        <ul class="feed">${p.feeders.map(f=>`<li><b>${esc(f.name)}</b>${
+          f.entry?`<span>${esc(f.entry)}</span>`:""}${
+          f.guess?`<em>связь — предположение</em>`:""}</li>`).join("")}</ul>`:""}
+      ${p.checks.map(critCard).join("")}
+    </div></details>`;
+}
+
+/* ── разделы без баллов внутри элементов ── */
+const er = v => v==null ? "—"
+  : (Math.round(v*100)/100).toString().replace(".",",")+"%";
+
+const SHOW = {
+  lines(){
+    const l = D.diag && D.diag.lines;
+    if(!l || !l.available) return "";
+    const top = Math.max(...l.rows.map(r=>r.share), 1);
+    return `<h2>Линии блога</h2>
+      <p class="sub" style="margin:0 0 12px">${esc(l.intro)}</p>
+      <p class="sub" style="margin:0 0 12px">Разобрано ${l.total} ${
+        plural(l.total,"материал","материала","материалов")}${
+        l.period?` ${esc(l.period)}`:""}${
+        l.dropped?`, из ${l.collected} собранных — ${esc(l.dropped_why)}`:""}.
+        Вовлечённость — лайки и комментарии к публикации в процентах от числа
+        подписчиков: по ней удобно сравнивать линии между собой.</p>
+      ${l.rows.map(r=>`<div class="card" style="padding:15px 16px">
+        <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+          <h3>${esc(r.name)}</h3>
+          <span class="num2">${r.share}% · ${r.count}</span></div>
+        ${r.description?`<p class="sub" style="margin-top:5px">${esc(r.description)}</p>`:""}
+        <div class="track"><i style="width:${Math.round(r.share/top*100)}%"></i></div>
+        <div class="mt">
+          <span>бесплатный материал <b>${r.lead_magnet} из ${r.count}</b></span>
+          ${r.er?`<span class="ic">${svg("heart",2)}вовлечённость <b>${er(r.er.min)}–${er(r.er.max)}</b></span>`:""}
+          <span>связан с продуктом <b>${r.linked} из ${r.count}</b></span>
+        </div>
+        ${(r.warmups||[]).length?`<div class="wl"><span class="wh">Этапы прогрева</span>${
+          r.warmups.map(w=>`<span class="wt">${esc(w.name)} <b>${w.share}%</b></span>`).join("")
+        }</div>`:`<div class="wl"><span class="wh">Этапы прогрева</span><span class="wn">ни одного</span></div>`}
+        ${(r.items||[]).length?`<details class="posts"><summary>Материалы · ${
+          r.items.length}</summary><ul class="plist">${r.items.map(it=>`<li>
+            <span class="pm">${it.url
+              ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+                  title="Открыть публикацию">${esc(it.date)}${svg("ext",2)}</a>` : esc(it.date)}
+              ${it.er!=null?`<span class="pe ic">${svg("heart",2)}${er(it.er)}</span>`:""}</span>
+            <span class="pt">${esc(it.text)}
+              <span class="wl sm">${(it.warm||[]).length
+                ? it.warm.map(w=>`<span class="wt">${esc(w)}</span>`).join("")
+                : `<span class="wn">не прогревает</span>`}</span></span></li>`).join("")}</ul></details>`:""}
+      </div>`).join("")}
+      <p class="note">${svg("info")}${esc(l.note)}</p>`;
+  },
+  feedwarm(){
+    const w = D.diag && D.diag.feed_warmups;
+    if(!w || !w.available) return "";
+    const top = Math.max(...w.rows.map(r=>r.count), 1);
+    return `<h2 style="margin-top:22px">Сводка по прогревам</h2>
+      <p class="sub" style="margin:0 0 12px">Сколько публикаций ленты работают
+        на каждый из пяти этапов прогрева. Актуальные здесь не учитываются.</p>
+      <div class="card" style="padding:15px 16px">
+        ${w.rows.map(r=>`<div class="fw">
+          <span class="fn">${esc(r.name)}</span>
+          <span class="track"><i style="width:${Math.round(r.count/top*100)}%"></i></span>
+          <span class="num2">${r.count} · ${r.share}%</span></div>`).join("")}
+        ${w.none?`<p class="sub" style="margin-top:10px">Не работают ни на один
+          этап: ${w.none} ${plural(w.none,"публикация","публикации","публикаций")}
+          из ${w.total}.</p>`:""}
+      </div>
+      <p class="note">${svg("info")}${esc(w.note)}</p>`;
+  },
+  cases(g){
+    const c = D.diag && D.diag.cases;
+    const inner = (g && g.case_checks) || [];
+    if(!c) return "";
+    if(!c.available)
+      return `<p class="sub">${esc(c.reason)}</p>`;
+    const part = (r,k,label) => [label, r.parts[k] ? "раскрыто"
+      : (k==="point_b" && r.vague ? "назван, но не проверяемый" : "нет")];
+    return `<div class="card" style="padding:15px 16px">
+      <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <h3>Кейсы</h3>${(()=>{
+          // Нет кейсов клиентов — «Не выполнено»; есть, но не все части
+          // раскрыты — «Выполнено частично»; всё раскрыто — «В порядке».
+          if(!c.client) return pill("warn","Нет");
+          const st = inner.map(x=>x.status);
+          return st.length && st.every(x=>x==="passed")
+            ? pill("ok","В порядке") : pill("warn","Частично");
+        })()}</div>
+      <details class="posts" style="margin-top:6px"><summary>Что такое кейс</summary>
+        <p class="sub" style="margin-top:6px">${esc(c.intro)}</p></details>
+      ${c.rows.length ? c.rows.map(r=>`<div class="prow">
+        <div class="chd">${r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"
+               class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}${
+               svg("ext",2)}</a>`
+          : `<span class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}</span>`}
+          ${pill(r.is_client?"ok":"warn", esc(r.kind) + " · " + esc(r.whose))}</div>
+        ${r.quote?`<p class="q">${esc(r.quote)}</p>`:""}
+        <table class="kv">${[part(r,"point_a","Исходная задача"),
+            part(r,"path","Что делали"), part(r,"point_b","Итог")].map(([k,v])=>
+          `<tr><th>${esc(k)}</th><td class="${v==="раскрыто"?"ok":"no"}">${esc(v)}</td></tr>`
+        ).join("")}</table></div>`).join("")
+      : `<p class="searched">${svg("info")}Кейсов не найдено. ${esc(c.scope||"")}</p>`}
+      ${/* 6.2–6.4 отдельной оценкой не показываются: каждая часть уже видна
+           в таблице своего кейса (Лана, 29.10.2026). Статусы 6.2–6.4 по-прежнему
+           задают плашку «Кейсы» выше и доработки. */""}
+      </div>
+`;
+  },
+};
+
+/* ── экран 3: доработки ── */
+function fixes(){
+  if(!D.fixes.length)
+    return `<div class="card"><p class="lead">Пробелов в проверенных
+      элементах не найдено.</p></div>` + custdevCard() + consultCta();
+  // Что добавить — сразу на виду: это и есть доработка. Остальное
+  // (куда, на чём основано, зачем) — в «Подробнее» (28.10.2026).
+  return D.fixes.map((f,i)=>`<div class="fix${i===0?" first":""}">
+      <div class="fhd"><span class="fn">${i+1}</span>
+        ${pill(f.tone==="warn"?"warn":"soft", f.priority)}
+        ${i===0?`<span class="start">Начни с этого</span>`:""}</div>
+      <h3>${esc(f.title)}</h3>
+      ${f.offers.length&&!f.all_offers
+        ?`<div class="for">${esc(f.offers.join(", "))}</div>`:""}
+      <p class="ffound">${esc(f.found)}</p>
+      <div class="fadd"><span class="lb">Что добавить</span><p>${esc(f.add)}</p></div>
+      <details class="fmore"><summary>Подробнее</summary>
+        <div class="fline">${svg("where")}<span class="tx">
+          <span class="lb">Куда добавить</span>
+          <span class="chips">${f.where.map((w,j)=>`<b${j===0?' class="main"':""}>${
+            esc(w)}</b>`).join("")}</span>
+        </span></div>
+        ${f.evidence?`<div class="fline">${svg("found")}<span class="tx">
+          <span class="lb">Из материалов</span><p class="q">${esc(f.evidence)}</p></span></div>`:""}
+        ${f.why?`<div class="fline">${svg("info")}<span class="tx">
+          <span class="lb">За что отвечает</span><p>${esc(f.why)}</p></span></div>`:""}
+      </details>
+    </div>`).join("") + consultCta() + recheck() + custdevCard();
+}
+
+/* как проверить себя после правок: повторный запрос — новая проверка */
+function recheck(){
+  const home = location.protocol.startsWith("http");
+  return `<p class="recheck">Внёс правки? Запусти новую проверку${
+    home?` <a href="/">на главной</a>`:""} и сравни с этим отчётом.</p>`;
+}
+
+
+/* ── архитектура прогрева ── */
+function arch(A){
+  return `<details class="arch"><summary>${svg("info")}${esc(A.title)}</summary>
+    <div class="ab"><p class="def">${esc(A.definition)}</p>
+      <div class="ag"><span class="therm" aria-hidden="true"></span>
+        <div class="end">${esc(A.start)}</div>
+        ${A.rows.map(r=>`<div class="st"><span class="n">${esc(r.n)}</span>
+          <span><b>${esc(r.name)}<span class="t">${esc(r.temp)}</span></b>
+          <span class="s">${esc(r.shift)}</span></span></div>`).join("")}
+        <div class="goal">${svg("ok",2)}<span><b>${esc(A.finish)}</b>
+          <span>${esc(A.finish_sub)}</span></span></div>
+      </div></div></details>`;
+}
+
+/* ── отрисовка ── */
+function render(){
+  const open = openEl && D.elements.find(x=>x.id===openEl);
+  document.getElementById("view").innerHTML =
+    open ? element() : {overview, elements: elementsTab, fixes}[tab]();
+  document.getElementById("title").textContent =
+    open ? open.name : {overview: "Отчёт по блогу", elements: "Элементы профиля",
+                        fixes: "Что доработать"}[tab];
+  for(const el of [document.getElementById("tabs"), document.getElementById("nav")]){
+    el.querySelectorAll("button").forEach(b=>
+      b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  }
+}
+
+document.getElementById("tabs").innerHTML = TABS.map(([id,name])=>
+  `<button role="tab" data-tab="${id}">${name}</button>`).join("");
+document.getElementById("nav").innerHTML = TABS.map(([id,name,icon])=>
+  `<button data-tab="${id}" aria-label="${name}">${svg(icon)}${name}</button>`).join("");
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-tab]");
+  if(t){ tab = t.dataset.tab; openEl = null; render();
+         window.scrollTo(0,0); return; }
+  const el = e.target.closest("[data-el]");
+  if(el){ openEl = el.dataset.el; tab = "elements"; render();
+          window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-back]")){ openEl = null; render(); window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-fix]")){ tab = "fixes"; openEl = null; render();
+                                      window.scrollTo(0,0); }
+});
+
+const p = D.profile;
+document.getElementById("ava").innerHTML = `<span>${esc(p.initials)}</span>`;
+document.getElementById("user").textContent = "@" + p.u;
+/* Дата и объём — сверху: без них «отзывов не найдено» читается как
+   «отзывов нет вообще» (28.10.2026). */
+const day = D.collected ? new Date(D.collected+"T12:00:00")
+  .toLocaleDateString("ru-RU",{day:"numeric",month:"long"}) : "";
+document.getElementById("counts").textContent =
+  (day ? `Проверено ${day} · ` : "") + (D.scope || (`${p.posts} ${
+    plural(p.posts,"публикация","публикации","публикаций")}`));
+document.getElementById("foot").textContent =
+  `Проверено: ${D.scope}${day?`, данные на ${day}`:""}. Отчёт показывает наличие `
+  + `и содержание информации в проверенных материалах; он не измеряет `
+  + `продажи и не прогнозирует их.`;
+// Ссылка «Мои проверки» — только когда отчёт открыт с сайта сервиса.
+if(location.protocol.startsWith("http")) document.getElementById("home").hidden = false;
+render();
+</script>

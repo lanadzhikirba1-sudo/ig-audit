@@ -1,0 +1,165 @@
+{
+  "author_type": "person",
+  "author": {
+    "value": "Дарья — сертифицированный мастер тайского массажа с опытом более 10 лет, принимает клиентов в Барселоне",
+    "basis": "stated",
+    "quote": "Soy Daria, terapeuta certificada en masaje tailandés con más de 10 años de experiencia.",
+    "source_ids": [
+      "DWxE3LnDFBZ"
+    ]
+  },
+  "niche": {
+    "value": "Тайский массаж, телесные практики и восстановление тела (услуги в Барселоне)",
+    "basis": "stated",
+    "quote": "Authentic Thai Massage Barcelona • Eixample",
+    "source_ids": [
+      "DWxE3LnDFBZ"
+    ]
+  },
+  "audience": {
+    "value": "Взрослые жители и гости Барселоны (испано-, англо- и русскоязычные), которые хотят снять напряжение в теле и записаться на тайский массаж",
+    "basis": "inferred",
+    "quote": "",
+    "source_ids": [
+      "DWxE3LnDFBZ"
+    ]
+  },
+  "audience_tasks": [
+    {
+      "value": "Снять мышечное напряжение и зажимы в теле",
+      "basis": "stated",
+      "quote": "técnicas tradicionales para aliviar tensiones",
+      "source_ids": [
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "value": "Улучшить подвижность и вернуть телу естественный баланс",
+      "basis": "stated",
+      "quote": "improve mobility, and help restore the body's natural balance",
+      "source_ids": [
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "value": "Выбрать подходящий вид массажа из нескольких вариантов",
+      "basis": "stated",
+      "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite",
+      "source_ids": [
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "value": "Убедиться в квалификации мастера и безопасности процедуры перед записью",
+      "basis": "inferred",
+      "quote": "",
+      "source_ids": [
+        "DRC6cfgDFbH",
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "value": "Найти мастера рядом и на понятном языке, записаться на сеанс",
+      "basis": "stated",
+      "quote": "Español | English | Russian Reserva | Book",
+      "source_ids": [
+        "DWxE3LnDFBZ"
+      ]
+    }
+  ],
+  "story_lines": [
+    {
+      "name": "Знакомство с мастером и услугами",
+      "description": "Автор рассказывает о себе, своём подходе и видах массажа, которые предлагает",
+      "share_pct": 30,
+      "source_ids": [
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "name": "Обучение и сертификация",
+      "description": "Истории о школах тайского массажа и полученных сертификатах как подтверждение квалификации",
+      "share_pct": 25,
+      "source_ids": [
+        "DRC6cfgDFbH",
+        "DWxE3LnDFBZ"
+      ]
+    },
+    {
+      "name": "Закулисье работы",
+      "description": "Процесс подготовки к сеансам — например, изготовление травяного бальзама и компрессов",
+      "share_pct": 20,
+      "source_ids": [
+        "DRC633gjHgi"
+      ]
+    },
+    {
+      "name": "Пространство и атмосфера кабинета",
+      "description": "Съёмки места приёма и визуальная подача обстановки",
+      "share_pct": 15,
+      "source_ids": [
+        "DRC5bmTjGD-",
+        "DRC5VkHjKoy"
+      ]
+    },
+    {
+      "name": "Личное и практика вне кабинета",
+      "description": "Неформальные зарисовки из жизни мастера: обмен массажем в парке, ретриты",
+      "share_pct": 10,
+      "source_ids": [
+        "Bvj5OBZlG9u",
+        "BvMDwPXFr1I"
+      ]
+    }
+  ],
+  "no_offer_found": false,
+  "notes": "Цены, длительность сеансов и условия записи в материалах не названы — ссылка в шапке отсутствует, указан только призыв «Reserva | Book» и адреса. Актуальные сторис (Certificates, Reviews, Space, Pindas herbales, Sobre mi, Masaje Thai) подтверждают тематические линии, но их содержание в материалах не приведено.",
+  "offers": [
+    {
+      "offer_id": "thai_massage_sessions",
+      "name": "Сеансы тайского массажа (традиционный, с травяными компрессами, массаж стоп с маслом)",
+      "product_type": "Услуга массажа",
+      "benefit": {
+        "value": "Снятие напряжения, улучшение подвижности, восстановление естественного баланса тела",
+        "basis": "stated",
+        "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural.",
+        "source_ids": [
+          "DWxE3LnDFBZ"
+        ]
+      },
+      "format": {
+        "value": "Очные сеансы массажа трёх видов (традиционный тайский, тайский с травяными компрессами, масляный массаж стоп), проводятся в удобной одежде, в салоне в Барселоне (Eixample, Carrer de Trafalgar 70, Via Augusta 165)",
+        "basis": "stated",
+        "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite Todos los tratamientos se realizan con ropa cómoda.",
+        "source_ids": [
+          "DWxE3LnDFBZ",
+          "profile_bio"
+        ]
+      },
+      "price": {
+        "value": "",
+        "basis": "unknown",
+        "quote": "",
+        "source_ids": []
+      },
+      "target_action": {
+        "value": "Записаться / забронировать сеанс",
+        "basis": "stated",
+        "quote": "Reserva | Book",
+        "source_ids": [
+          "profile_bio"
+        ]
+      },
+      "obvious_use": false,
+      "kind": "paid_product",
+      "kind_basis": "inferred",
+      "kind_quote": "",
+      "entry_points": [
+        "призыв «Reserva | Book» в описании профиля",
+        "адреса салонов в шапке профиля"
+      ],
+      "leads_to": "",
+      "leads_to_basis": "unknown"
+    }
+  ]
+}

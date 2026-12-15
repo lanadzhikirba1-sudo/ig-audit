@@ -1,0 +1,696 @@
+{
+  "profile": {
+    "who_element": {
+      "found": true,
+      "quote": "Thai Massage Barcelona I Masaje Tailandés",
+      "source_id": "profile_bio"
+    },
+    "offer_element": {
+      "found": true,
+      "quote": "🇹🇭 Authentic Thai Massage",
+      "source_id": "profile_bio"
+    },
+    "subscription_invited": false,
+    "content_function_claimed": false,
+    "service_page": false,
+    "promise": {
+      "found": false,
+      "quote": "",
+      "source_id": ""
+    },
+    "offer_in_bio": true,
+    "bio_numeric_claims": [
+      {
+        "quote": "Carrer de Trafalgar 70,",
+        "value_text": "70",
+        "metric": "номер дома в адресе (Carrer de Trafalgar)",
+        "relates_to_author_or_offer": true,
+        "is_experience_or_result": false,
+        "excluded_reason": "Адресный номер дома, не цифра опыта или результата"
+      },
+      {
+        "quote": "Via Augusta 165",
+        "value_text": "165",
+        "metric": "номер дома в адресе (Via Augusta)",
+        "relates_to_author_or_offer": true,
+        "is_experience_or_result": false,
+        "excluded_reason": "Адресный номер дома, не цифра опыта или результата"
+      }
+    ],
+    "contradiction": "",
+    "links": [],
+    "primary_goal_stated": true
+  },
+  "page": {
+    "addressee": {
+      "designated": false,
+      "only_everyone": false,
+      "category": {
+        "found": false,
+        "quote": "",
+        "source_id": ""
+      },
+      "situation_or_task": {
+        "found": false,
+        "quote": "",
+        "source_id": ""
+      }
+    },
+    "audience_tasks": [
+      {
+        "value": "снять мышечное напряжение, улучшить подвижность, восстановить естественный баланс тела",
+        "specificity": "concrete",
+        "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural.",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "value": "восстановление равновесия тела через работу с точками давления и растяжки",
+        "specificity": "concrete",
+        "quote": "Trabajo con puntos de presión, realizo estiramientos suaves y ayudó a restaurar el equilibrio del cuerpo.",
+        "source_id": "18108055912887010"
+      },
+      {
+        "value": "расслабление мышц на глубоком уровне",
+        "specificity": "concrete",
+        "quote": "Al trabajar sobre los puntos de presión, los músculos se relajan.",
+        "source_id": "18111510134506598"
+      }
+    ],
+    "trust_materials": [
+      {
+        "kind": "experience_evidence",
+        "summary": "сертификаты школ Wat Pho и Wandee",
+        "quote": "THE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION by WAT PO and CHETAWAN schools THAILAND hereby confers upon DARIA KOTLIAROVA the certificate of Thai Traditional Massage ... PROFESSIONAL THAI MASSAGE THERAPY I (200 Hrs.) Given on 29 June 2018",
+        "source_id": "18130529893766174",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "более 10 лет практики тайского массажа",
+        "quote": "Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia.",
+        "source_id": "18108055912887010",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "отзывы клиентов Google о сеансах",
+        "quote": "★★★★★ Outstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching.",
+        "source_id": "17953525752258757",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "отзыв после 90-минутного сеанса",
+        "quote": "Después de nuestra clase de Ashtanga, he recibido 90 minutos de masaje tailandés en Barcelona. QUÉ LOCURA! 🙆‍♀️ Esa mujer tiene manos mágicas",
+        "source_id": "17953525752258757",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "demonstration",
+        "summary": "изготовление травяных компрессов",
+        "quote": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo Herbal balls",
+        "source_id": "17887739898512841",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "фото с сертификатами школы Wat Pho",
+        "quote": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai.",
+        "source_id": "DRC6cfgDFbH",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "demonstration",
+        "summary": "приготовление травяного бальзама для массажа",
+        "quote": "Making herbal balm for massages",
+        "source_id": "DRC633gjHgi",
+        "relevant_to_offer": true
+      }
+    ],
+    "features": [
+      {
+        "value": "обучение в школе Wat Pho и Wandee Ancient Thai Massage School",
+        "specificity": "concrete",
+        "quote": "Me formé en masaje tradicional y terapéutico en la escuela Wat Pho de Tailandia, además de realizar formación y prácticas individuales en Wandee Ancient Thai Massage School.",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "value": "три вида массажа на выбор",
+        "specificity": "concrete",
+        "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "value": "метод: акупрессура плюс мягкие растяжки",
+        "specificity": "concrete",
+        "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "value": "сеансы проходят в удобной одежде",
+        "specificity": "concrete",
+        "quote": "Todos los tratamientos se realizan con ropa cómoda.",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "value": "работа на мате на полу или низкой кушетке",
+        "specificity": "concrete",
+        "quote": "El masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel.",
+        "source_id": "18111510134506598"
+      },
+      {
+        "value": "три языка обслуживания, локации в Барселоне",
+        "specificity": "concrete",
+        "quote": "📍 Barcelona • Eixample\nCarrer de Trafalgar 70,\nVia Augusta 165\nEspañol | English | Russian",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "собственное изготовление травяных компрессов",
+        "specificity": "concrete",
+        "quote": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo Herbal balls",
+        "source_id": "17887739898512841"
+      }
+    ],
+    "features_unknown": false,
+    "feature_benefit_pairs": [
+      {
+        "feature": "акупрессура, мягкие растяжки и традиционные техники",
+        "benefit": "снятие напряжения, улучшение подвижности, восстановление баланса тела",
+        "link_explained": true,
+        "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural.",
+        "source_id": "DWxE3LnDFBZ"
+      },
+      {
+        "feature": "работа по точкам давления без игл",
+        "benefit": "мышцы расслабляются",
+        "link_explained": true,
+        "quote": "Al trabajar sobre los puntos de presión, los músculos se relajan. Es similar a la acupuntura, pero se realiza sin agujas, únicamente con las manos.",
+        "source_id": "18111510134506598"
+      },
+      {
+        "feature": "массаж на мате на полу или низкой кушетке",
+        "benefit": "массажист может удобно двигаться вокруг клиента на одном уровне",
+        "link_explained": true,
+        "quote": "para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel",
+        "source_id": "18111510134506598"
+      }
+    ],
+    "author_presentation": {
+      "level": "substantive",
+      "value": "Дарья — сертифицированный терапевт тайского массажа с опытом более 10 лет, обучение в Wat Pho и Wandee, работает в Барселоне",
+      "quote": "¡Hola! Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia. Me formé en masaje tailandés clásico y terapéutico en la reconocida escuela Wat Pho en Tailandia, y también realicé formación individual y prácticas en Wandee Ancient Thai Massage School.",
+      "source_id": "18108055912887010"
+    },
+    "process": {
+      "level": "partial",
+      "steps": [
+        "работа с точками давления (акупрессура) без игл",
+        "комплекс мягких растяжек для каждой группы мышц — пассивная йога",
+        "сеанс проводится в удобной одежде, на мате на полу или низкой кушетке"
+      ],
+      "missing_transition": "не описана последовательность и длительность сеанса: как проходит приём от начала до конца и чем отличаются три вида массажа по ходу работы",
+      "quote": "El masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos. ... En el masaje tailandés existe todo un conjunto de estiramientos para cada grupo muscular; se llama yoga pasivo.",
+      "source_id": "18111510134506598"
+    }
+  },
+  "offers": {
+    "offers": [
+      {
+        "offer_id": "thai_massage_sessions",
+        "benefit": {
+          "level": "concrete",
+          "value": "Снятие напряжения, улучшение подвижности и восстановление естественного баланса тела через акупрессуру и мягкие растяжки; глубокая проработка мускулатуры",
+          "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural.",
+          "source_id": "DWxE3LnDFBZ",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "👇 Reserva | Book",
+          "source_id": "profile_bio"
+        },
+        "channel": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Виды/варианты массажа, которые можно выбрать",
+              "reason": "Клиент покупает конкретную процедуру, нужно понимать ассортимент сеансов"
+            },
+            {
+              "element": "Техники и содержание сеанса (что именно делают)",
+              "reason": "Для услуги массажа важно понимать, из каких действий состоит процедура"
+            },
+            {
+              "element": "Продолжительность сеанса или пример длительности",
+              "reason": "Массаж продаётся сеансами, длительность определяет объём услуги"
+            },
+            {
+              "element": "Формат и условия проведения (где, на чём, в какой одежде)",
+              "reason": "Тайский массаж отличается форматом: на мате/низкой кушетке, в одежде — это влияет на подготовку клиента"
+            },
+            {
+              "element": "Место проведения / адрес студии",
+              "reason": "Очная услуга: клиенту нужно знать, куда приходить"
+            },
+            {
+              "element": "Что входит в каждый тип сеанса (например, травяные компрессы, масло)",
+              "reason": "Заявлено три вида массажа, различающихся используемыми материалами и составом процедуры"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Виды/варианты массажа",
+              "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite",
+              "source_id": "DWxE3LnDFBZ"
+            },
+            {
+              "element": "Техники и содержание сеанса",
+              "quote": "El masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos.",
+              "source_id": "18111510134506598"
+            },
+            {
+              "element": "Формат и условия проведения",
+              "quote": "El masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel.",
+              "source_id": "18111510134506598"
+            },
+            {
+              "element": "Одежда на сеансе",
+              "quote": "Todos los tratamientos se realizan con ropa cómoda.",
+              "source_id": "DWxE3LnDFBZ"
+            },
+            {
+              "element": "Место проведения / адрес",
+              "quote": "📍 Barcelona • Eixample\nCarrer de Trafalgar 70,\nVia Augusta 165",
+              "source_id": "profile_bio"
+            },
+            {
+              "element": "Пример длительности сеанса (из отзыва)",
+              "quote": "he recibido 90 minutos de masaje tailandés en Barcelona",
+              "source_id": "17953525752258757"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "состав и отличия сеансов с травяными компрессами и массажа стоп с маслом, варианты продолжительности сеансов или их примеры от автора"
+        },
+        "cta": [
+          {
+            "quote": "👇 Reserva | Book",
+            "source_id": "profile_bio",
+            "action": "Забронировать / записаться на сеанс",
+            "channel": "не указан (стрелка вниз, ссылок в профиле нет)",
+            "types": [
+              "purchase_or_booking"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "content": {
+    "items": [
+      {
+        "source_id": "DWxE3LnDFBZ",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation"
+        ],
+        "duplicate_of": "",
+        "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "I am a certified Thai massage therapist with over 10 years of experience. I trained in traditional and therapeutic Thai massage at the Wat Pho school in Thailand and also completed individual training and practice at Wandee Ancient Thai Massage School.",
+            "target": ""
+          },
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "I offer three types of massage: • Traditional Thai Massage • Thai Herbal Compress Massage • Foot Oil Massage All treatments are performed in comfortable clothing.",
+            "target": "paid_product"
+          }
+        ],
+        "line": "Знакомство с мастером и услугами",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DRC633gjHgi",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Making herbal balm for massages",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Making herbal balm for massages",
+            "target": "paid_product"
+          }
+        ],
+        "line": "Закулисье работы",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DRC6cfgDFbH",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai.",
+            "target": ""
+          }
+        ],
+        "line": "Обучение и сертификация",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DRC5bmTjGD-",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Пространство и атмосфера кабинета",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DRC5VkHjKoy",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "DRC5bmTjGD-",
+        "quote": "",
+        "warmups": [],
+        "line": "Пространство и атмосфера кабинета",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Bvj5OBZlG9u",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Intercambio de masaje en el parque. На серьезных щах.",
+            "target": ""
+          }
+        ],
+        "line": "Личное и практика вне кабинета",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "BvMDwPXFr1I",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "When someome asks you to massage them on silent retreat.",
+            "target": ""
+          }
+        ],
+        "line": "Личное и практика вне кабинета",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      }
+    ],
+    "questions": []
+  },
+  "highlights": {
+    "folders": [
+      {
+        "id": "18130529893766174",
+        "title": "Certificates",
+        "summary": "Подборка сканов сертификатов Дарьи Котляровой о прохождении курсов тайского массажа в школах Wat Pho/Chetawan и Wandee (Чиангмай) с указанием часов и дат.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "hereby confers upon DARIA KOTLIAROVA the certificate of Thai Traditional Massage ... PROFESSIONAL THAI MASSAGE THERAPY I (200 Hrs.) Given on 29 June 2018",
+            "belief": "Мастер просто называет себя специалистом по тайскому массажу → у неё есть документально подтверждённое профильное обучение в тайских школах с конкретным числом часов",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Completed the 108 hour training program in ancient Thai massage in 90 days from 03 / 03 / 2014 until 28 / 06 / 2014 Presented in Chiang Mai on Therapy Massage",
+            "belief": "Обучение могло быть разовым и поверхностным → подготовка велась в нескольких программах (терапевтический массаж, массаж стоп) на родине традиции с 2014 года",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17953525752258757",
+        "title": "Reviews/reseñas",
+        "summary": "Скриншоты пятизвёздочных отзывов клиентов из Google и репост сторис клиентки о 90-минутном тайском массаже в Барселоне.",
+        "reviews": [
+          {
+            "kind": "review",
+            "quote": "Outstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching. She is intuitive, careful, and deeply effective, drawing on training in both Northern and Southern Thai traditions. Communication in English was effortless. I loved my first session so much that I immediately returned for a second.",
+            "point_a": false,
+            "actions": true,
+            "outcome": true,
+            "outcome_concrete": true
+          },
+          {
+            "kind": "review",
+            "quote": "I really enjoyed Daria's Thai massage. Very deep yet gentle. I highly recommend her!",
+            "point_a": false,
+            "actions": false,
+            "outcome": false,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Very gentle and professional approach. I'm visiting regularly and do thank Daria for recurring relaxing and healing experience.",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Daria is a wonderful Thai massage therapist, which is a real rarity in Spain. My whole body felt reset after the session.",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": true
+          },
+          {
+            "kind": "review",
+            "quote": "Es muy buena terapeuta, muy cercana y su masaje es muy efectivo.",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "Después de nuestra clase de Ashtanga, he recibido 90 minutos de masaje tailandés en Barcelona. QUÉ LOCURA! 🙆‍♀️ Esa mujer tiene manos mágicas @thaisenbarna Tenéis que conocerla.",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          }
+        ],
+        "warmups": [
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "Daria is a wonderful Thai massage therapist, which is a real rarity in Spain. My whole body felt reset after the session.",
+            "belief": "В Испании сложно найти настоящий тайский массаж и непонятно, квалифицирован ли мастер → клиенты подтверждают редкое качество и эффект после сеанса",
+            "strength": "explicit",
+            "doubt": "Можно ли доверять этому мастеру и будет ли массаж действительно качественным",
+            "answer": "Серия отзывов клиентов описывает мастера как интуитивную, аккуратную и эффективную, отмечает подстройку силы нажима под каждого и повторные визиты",
+            "object": "expert"
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching. She is intuitive, careful, and deeply effective, drawing on training in both Northern and Southern Thai traditions.",
+            "belief": "Мастер работает по одному шаблону → техника адаптируется под разных людей и опирается на обучение в двух тайских традициях",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17887739898512841",
+        "title": "Pindas herbales",
+        "summary": "Короткая заметка о получении травяных компрессов (пинд) из Таиланда и намерении изготавливать их самостоятельно.",
+        "reviews": [],
+        "warmups": []
+      },
+      {
+        "id": "18108055912887010",
+        "title": "Sobre mi",
+        "summary": "Самопредставление Дарьи: опыт более десяти лет, обучение в школах Wat Pho и Wandee, описание подхода и трёх видов массажа.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia. Me formé en masaje tailandés clásico y terapéutico en la reconocida escuela Wat Pho en Tailandia, y también realicé formación individual y prácticas en Wandee Ancient Thai Massage School.",
+            "belief": "Неизвестно, кто этот мастер и где училась → это сертифицированный специалист с опытом более 10 лет и обучением в известных тайских школах",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "Ofrezco tres tipos de masaje: • Masaje terapéutico tailandés • Masaje con compresas herbales • Masaje de pies con aceite Todas las sesiones se realizan con ropa cómoda.",
+            "belief": "Непонятно, что именно предлагается и как проходит сеанс → есть три конкретных вида массажа, работа с точками давления и мягкими растяжками, сеансы проходят в удобной одежде",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18111510134506598",
+        "title": "Masaje Thai",
+        "summary": "Объяснение, что такое тайский массаж, чем он отличается от классического и как проходит сеанс (точки давления, пассивная йога, работа на матрасе или низкой кушетке).",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "method",
+            "quote": "El masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos.",
+            "belief": "Тайский массаж — это то же расслабляющее поглаживание, что и классический → это глубокая работа с мышцами через точки давления и растяжки",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "method",
+            "quote": "Al trabajar sobre los puntos de presión, los músculos se relajan. Es similar a la acupuntura, pero se realiza sin agujas, únicamente con las manos. En el masaje tailandés existe todo un conjunto de estiramientos para cada grupo muscular; se llama yoga pasivo.",
+            "belief": "Непонятно, как именно массаж снимает зажимы → механизм описан: воздействие на точки расслабляет мышцы, как акупунктура без игл, плюс система растяжек для каждой группы мышц",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "objection",
+            "quote": "El masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel.",
+            "belief": "Непривычный формат (на полу, без масла, в одежде) кажется странным или некомфортным → так устроена традиция, и это нужно, чтобы мастер мог работать вокруг клиента на одном уровне",
+            "strength": "implicit",
+            "doubt": "Почему массаж делают на полу, а не на обычной массажной кушетке — это неудобно или непрофессионально?",
+            "answer": "Объясняется, что низкий матрас или низкая кушетка — традиционный формат, который даёт мастеру свободу движения вокруг клиента на одном с ним уровне",
+            "object": "method"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4818 @@
+{
+  "run_id": "salima_aristaa-20261119-153429",
+  "profile_id": "salima_aristaa",
+  "profile_url": "https://www.instagram.com/salima_aristaa/",
+  "snapshot_id": "2026-11-19T15:32:27.374089+00:00",
+  "collected_at": "2026-11-19T15:32:27.374089+00:00",
+  "checklist_version": "1.2",
+  "prompt_version": null,
+  "model_version": "claude-opus-5",
+  "scope": "26 публикаций, 3 актуальных",
+  "passport": {
+    "availability": [
+      {
+        "source_type": "P",
+        "availability_status": "fetched",
+        "discovered_count": 1,
+        "fetched_count": 1,
+        "processed_count": 1,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "C",
+        "availability_status": "partial",
+        "discovered_count": 27,
+        "fetched_count": 26,
+        "processed_count": 26,
+        "truncation_reason": "объём запуска ограничен 30 публикациями из 27; озвучка: распознана у 11, без речи 5",
+        "truncation_kind": "scope"
+      },
+      {
+        "source_type": "H",
+        "availability_status": "fetched",
+        "discovered_count": 3,
+        "fetched_count": 3,
+        "processed_count": 3,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "S",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "Stories не входят в объём первой версии",
+        "truncation_kind": null
+      },
+      {
+        "source_type": "M",
+        "availability_status": "partial",
+        "discovered_count": null,
+        "fetched_count": 106,
+        "processed_count": 106,
+        "truncation_reason": "актор отдаёт до 15 комментариев на публикацию, общее число неизвестно",
+        "truncation_kind": "scope"
+      },
+      {
+        "source_type": "R",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "переходы внутри Instagram не выполняются: сообщения, заявки и платежи не отправляются",
+        "truncation_kind": null
+      }
+    ],
+    "units": [
+      {
+        "source_id": "P:profile",
+        "source_type": "P",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/salima_aristaa/",
+        "text": "Салима | английский язык онлайн\n➡️ Запись на занятия",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:Df69DsANVXR",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-11-19T11:18:32.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/Df69DsANVXR/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to. Высади меня. Drop me off. Забери меня откуда-то. Pick me up. И просто ехать будет drive."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DfzkS9qp_Zt",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-11-16T14:30:03.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DfzkS9qp_Zt/",
+        "text": "#английскийонлайн#английский#english#englishgrammar",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DfZr33jp85T",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-11-06T13:13:05.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DfZr33jp85T/",
+        "text": "на самбе у прекрасной @alexis_svi #латина",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DfUbgWypE6B",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-11-04T12:17:55.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DfUbgWypE6B/",
+        "text": "#английский #английскийонлайн #разговорныйанглийский",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Фразы на английском, которые звучат вежливо, однако токсичны. Поехали. Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание. Вторая. No offense, but. Без обид, но. Будет обидно. Третья. Good for you. Молодец. И последняя. I'm just being honest. Я просто честен."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DfIlD_hyOcO",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-10-30T21:46:36.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DfIlD_hyOcO/",
+        "text": "Katherine Pierce inspired for Halloween 🧛‍♀️🩸#katherinepierce #tvd #halloween #vampirediares#кэтрин",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Helena? Nope. Try again. Catherine."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DfIjuadFps7",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-10-30T21:34:01.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DfIjuadFps7/",
+        "text": "",
+        "ocr": "hhv",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DZa01A5DYMC",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-06-10T20:41:25.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DZa01A5DYMC/",
+        "text": "",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DZayY3KNxkq",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-06-10T20:21:12.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DZayY3KNxkq/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Thank you."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DQz1DU2jWfM",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-08T21:01:51.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DQz1DU2jWfM/",
+        "text": "",
+        "ocr": "БИСТРО\nШашлык\nКофе на песке\nПиво разливное\nХолодные напитки\nМороженое\nКофе чай",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DQzoINLjU6k",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-08T19:17:13.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DQzoINLjU6k/",
+        "text": "🍂🧡🎞️☁️",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Music"
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DL2JB7RIsxZ",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-07-08T11:59:03.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DL2JB7RIsxZ/",
+        "text": "@ritsa.park 💚",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "优优独播剧场——YoYo Television Series Exclusive"
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DLvTuhzof5k",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-07-05T20:16:43.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DLvTuhzof5k/",
+        "text": "🏞️🌦️🌳⛺️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DLm8fAys9Go",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-07-02T14:19:57.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DLm8fAys9Go/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Music"
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:DJyFiO4oDXu",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-05-18T05:07:38.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DJyFiO4oDXu/",
+        "text": "Ldzaa Fest",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DJxX3cWIsZQ",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-05-17T22:28:34.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DJxX3cWIsZQ/",
+        "text": "just a girl trying to adult like a fairy ✨🧚🏻",
+        "ocr": "ᲩᲘᲤ\nᲩᲘᲤᲠ",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DHBYDxUoKyU",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-03-10T14:03:55.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DHBYDxUoKyU/",
+        "text": "",
+        "ocr": "К333...",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DAOvxzZIino",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2024-09-22T19:01:58.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/DAOvxzZIino/",
+        "text": "📍happier here",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:C8ltqNfIlUo",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2024-06-24T07:00:38.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/C8ltqNfIlUo/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Thank you."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:C8kkONSIHQE",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2024-06-23T20:21:40.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/C8kkONSIHQE/",
+        "text": "Living a real-life fairytale 💙🫧🪁",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:CvNmlDpImMQ",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2023-07-27T19:29:55.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/CvNmlDpImMQ/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Пока солнце твое светит, пока ходишь по плану."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:CQuEacNFJWH",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2021-06-29T21:51:24.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/CQuEacNFJWH/",
+        "text": "#abkhazia#апсны#abkhaziaisabkhazia#странадуши",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:B7WR0qyCiwa",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2020-01-15T17:09:01.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/B7WR0qyCiwa/",
+        "text": "Ча ча ча 💃🏻 😉 #шокконтент#всемкасабланка",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:ByS2GaECAF7",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2019-06-04T16:25:01.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/ByS2GaECAF7/",
+        "text": "",
+        "ocr": "20\nGUTAI\nAgent Provocateur\nBRO\nRESTAURANT BAR KEAVY ATELIE\n& THAI SPA-7 КРАСОТА\nGUTAI\nFOCACCERIA ITALIAN 1984\nКРАСИВЫЕ 24 ЧАСА\nК 157 ТР 190",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:BjCMuZ-BWeN",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2018-05-21T09:24:43.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/BjCMuZ-BWeN/",
+        "text": "Amtsabz ♥️",
+        "ocr": "#республикатанца\n\nBKLYN\nCOSMIC LOVE\n#республикатанца\n\nBKLYN",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:9rKljAxMSD",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2015-11-04T19:21:55.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/9rKljAxMSD/",
+        "text": "#чеченский💂👯",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "Music"
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "C:5h3-HdRMfZ",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2015-07-24T18:40:30.000Z",
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/p/5h3-HdRMfZ/",
+        "text": "",
+        "ocr": "",
+        "transcript": [
+          {
+            "text": "I'm sorry."
+          }
+        ],
+        "frame_order": [],
+        "is_reel": true
+      },
+      {
+        "source_id": "H:18265634251054516",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1794953204,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18265634251054516/",
+        "text": "latino❤️‍🔥",
+        "ocr": "КАСАБЛАНКА\nСегодня попробовала бачату\nНашла новую школу после закрытия старой\nВ планах танцевать и в старости 🖤\nС Международным днём танца любителей и профи!\nСамый быстролетящий час с Гванцей и Алексом :)\n@gvantsa_doc\n@iam_alexperezz\n@hot_body.sukhum\nв поисках сольной латины в Москве пересматриваю веселые сухумские занятия с @IAM_ALEXPEREZZ",
+        "transcript": [],
+        "frame_order": [
+          "2194360333660363389",
+          "2714251731191146391",
+          "2814860021093779362",
+          "3479587552810354788",
+          "3621641050359173710",
+          "3624375040799189856",
+          "3639560463192213646",
+          "3651371575936094789",
+          "3651375095267505936",
+          "3706258216416071132",
+          "3937674513932482620",
+          "4017325252937584051",
+          "4022393919190422187",
+          "4032660832404034794",
+          "4032681448758755778"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18221501878344340",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1791024136,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18221501878344340/",
+        "text": ".",
+        "ocr": "4 ИЮНЯ 2019 Г.\nюная автомобилистка мечтает о белой мбв\n25.05.2025\n08.11.2025\n28.07.2025\n28.07.2025\nпосле 💇‍♀️ у @sinorita_292\nTRADE TAXI\n04.09.2025",
+        "transcript": [],
+        "frame_order": [
+          "2314957548730179361",
+          "3640907566917306806",
+          "3761566627289455046",
+          "3814380911408775703",
+          "3909461876128162084",
+          "3951424042724858097",
+          "3951427909000744570",
+          "3954351318856754963",
+          "3969652567499989159",
+          "3974631891672071055",
+          "3978913292348908230",
+          "3978913691698815031",
+          "3999722764340410387"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18126337174350276",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1793028385,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18126337174350276/",
+        "text": "teacher",
+        "ocr": "к началу новой рабочей недели готова\n\nуроки подготовила\nасинхроны выслала\nдомашку проверила\n\nможно и поесть\nДелюсь бесплатным полезным ресурсом для изучающих языки\n\nANYLANG.NET\n\nЗдесь удобно читать книги и статьи в оригинале, смотреть видео, общаться с AI учителем\n\nBrontë, Emily\nWuthering Heights\nEmily Brontë\nWuthering Heights\nEditor's Preface to the New Edition of \"Wuthering Heights\"\nI have just read over \"Wuthering Heights\" and, for the first time, have obtained a clear glimpse of what are termed(and, perhaps, really are) its faults; have gained a definite notion of how it appears to other people - to strangers who knew nothing of the author; who are unacquainted with the locality where the scenes of the story are laid; to whom the inhabitants, the customs, the natural characteristics of the outlying hills and hamlets in the\n\nhamlets\nсуществительное\nдеревушек\nошибка?\n\nКонтент можно выбирать по уровню сложности\n\nЕсть приложение\nколлега, не спите 👻\n\nКстати, есть такая фраза \"to take a catnap\", что означает - вздремнуть ненадолго/short light sleep\n\n\"After lunch , I took a quick catnap.\"\nсегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн ⭐\n\n@KULIKOVA_DOC\n\nв своё время своим примером Анна (мама, врач, businesswoman, runner) вдохновила меня на занятия спортом\n\nв работе с людьми так бывает.\nты учишь их - они тебя\nОткрыт донабор на 2025г\n\nУзнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct\n\nNEW.PROGRESSME.RU\nFIBROIDS AND INFERTILITY\n\nСПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗\n\n🥰❤️\nI have started the lesson tired, but at the end of the lesson I get full of energy. Thnx!))) 💗🌸\n13:57\n\nСпасибо за вдохновение и необычные задания - учиться у вас кайф!\nУрок — огонь!\n\nвы лучшая учительница ❤️\nThis gift is visible. Hide from Profile >\n\nThursday, 7 August\nЯ чувствую заметный прогресс в обучении!\nС вами становлюсь лучше\n\nС вами становлюсь лучше\nMonday, 4 August\nСпасибо за вдохновение и необычные задания - учиться у вас кайф! 15:57\nУрок — огонь!\nWednesday, 6 August\nЛюбые трудности - не помеха, если вы рядом ❤️ 14:54\nС вами — нестрашно\n\nI am glad to learn English with you 💗🌺🌸🌼 17:15\n30.07.2025\n\nИз последних посланий учеников\nI'm flattered 🥰🤓\nВ следующих историях поделюсь недавними отзывами своих учеников 🥰\n\nА по этой ссылке можно записаться на пробное занятие\nТакже вы можете связаться мной в direct\nВозраст: 14+\n\nPROGRESSME.RU\n★5\nСофия\n\nЗанимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен. Особенно хочу отметить терпение преподавателя, объяснять одно и тоже по многу раз. Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует. Всем рекомендую, очень комфортно и все понятно на занятиях.\n\nРепетитор: Салима\n★5\nАлексей\n\nЕсли тезисно: Салима — один из самых профессиональных, грамотных и ответственных преподавателей, которых я встречал. ( и да, мне есть с чем сравнивать..) Для тех, кому интересно дочитать до конца объективное мнение: 1. Особенно хотелось бы отметить атмосферу на занятиях… вот просто то, что нужно для студента любого уровня! Салима умеет создать ощущение уюта и комфорта, когда совершенно не боишься ошибаться или задавать глупые вопросы (а они, поверьте, бывают),просто будь собой. 2. Индивидуальный подход, искренняя вовлечённость и желание не просто провести урок, а действительно научить. Отдельного уважения заслуживают её пунктуальность, терпение и умение объяснять сложные вещи простым языком. 3. И, пожалуй, самое опасное в занятиях с Салимой — в какой-то момент начинаешь ждать следующего урока даже больше, чем собственных успехов в английском :) Ценю её не только как преподавателя, но и как человека. Искренне рад, что однажды попал именно к ней. Однозначно 11/10, вот и думайте!",
+        "transcript": [],
+        "frame_order": [
+          "3488334003602286120",
+          "3491858348094027310",
+          "3495987872125776547",
+          "3496875175778041577",
+          "3519889534443738348",
+          "3530256305503698618",
+          "3649180082781645559",
+          "3699009997425969639",
+          "3769570306865065047",
+          "4016528883205128633",
+          "4016531259372503751",
+          "4016533342354242297",
+          "4016535646010421226"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Куколкааааа😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Твою Бабушку Раису я хорошо знала 😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "suddenly i’m in my teenage bedroom with my tutor learning all over again🥹",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Какая ты красивая 😍👏",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Charming😻😻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Df69DsANVXR:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "#английский #английскийонлайн #репетитор",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfzkS9qp_Zt:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfZr33jp85T:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Так нравится 😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfZr33jp85T:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfZr33jp85T:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "👏👏👏❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfZr33jp85T:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красотка😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Почему молодец это обидное? И насколько я помню good for you - тебе повезло",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Так-то они и на русском токсичные :) ещё, наверное, от тона зависит",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Моя умница!😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "My beautiful and smart girl😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "«No offens, but you don’t заходишь the bunker»\nНадо запомнить и взять на вооружение 🤣🤣🤣",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️🔥👏👏👏",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Почему то нет звука у меня((",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfUbgWypE6B:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Всё как у нас😃 оказывается хамы везде одинаковые",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍👍🏻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️🔥😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIlD_hyOcO:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍🔥🧛‍♀️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIjuadFps7:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красотка❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DfIjuadFps7:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Всегда восхитительна!😍😍😍❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZa01A5DYMC:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Только картины рисовать😍😍🔥",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZa01A5DYMC:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZa01A5DYMC:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️✨️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZa01A5DYMC:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Какая красивая 😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Моя любимица! Восторг!",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🫶🏻🌸",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Роскошь 😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Шалимат💞",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Самое прекрасное, что я видела этими чудесным утром 😍❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍❤️❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🔥😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:8",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DZayY3KNxkq:9",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🫶🏻🍂",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Безумно красиво ❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQz1DU2jWfM:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😍 Ну где такая красота?",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQzoINLjU6k:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQzoINLjU6k:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQzoINLjU6k:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Какая красота!😍 Диана❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQzoINLjU6k:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Как красиво😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DQzoINLjU6k:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "✨",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DL2JB7RIsxZ:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🥹🥰",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DL2JB7RIsxZ:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DL2JB7RIsxZ:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Атмосферно 💛",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DL2JB7RIsxZ:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красота😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DL2JB7RIsxZ:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DLm8fAys9Go:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Бесподобная😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DLm8fAys9Go:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🫶🏻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DLm8fAys9Go:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DLm8fAys9Go:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Прекрасная леди❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DLm8fAys9Go:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "vintage girl🤎",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DJxX3cWIsZQ:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Она куколка😍😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DJxX3cWIsZQ:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Моя красивая доченька! Будь всегда счастлива!!!❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DJxX3cWIsZQ:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DAOvxzZIino:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8ltqNfIlUo:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Ну очень красивая и сайт супер 🔥🔥🔥",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Что за сказочная девушка !",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Мамина красавица!❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Нежность 🩵",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Как нежно, как красиво!😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "🤍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Очень😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:C8kkONSIHQE:8",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красота 😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️❤️❤️❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Все для тебя! Талант ! Восторг!",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Как красиво 😻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "👍😎",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Очень !!😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Как круто👍🏻тебе очень подходит😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍👍 Как классно!!!",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Совсем не скажешь, что сложно)))! Зажигаешь!!!🌟🌟🌟🔥🔥🔥",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:8",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Горячая штучка🤩🔥",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:9",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "👏🏻👏🏻👏🏻😍😍😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:10",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Мммм 😍😍😍😍 красота !",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:B7WR0qyCiwa:11",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Огоооооонь😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красивая!😻🤤",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красотка ❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😻😻😻😻😻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:4",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красотка! Звезда!😍😍😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:5",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:6",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Моя❤️",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:7",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😻😻😻😻😻",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:ByS2GaECAF7:8",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "😍😍😍",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:BjCMuZ-BWeN:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "💔💋",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:BjCMuZ-BWeN:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "♥️♥️♥️😘😘😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:BjCMuZ-BWeN:2",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Салима как же тяжко с вами расставаться 😭💖💋",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:BjCMuZ-BWeN:3",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "❤️❤️😘",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:9rKljAxMSD:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "@bayramukova_karina спасибо, Карин, пару лет💋💋",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:9rKljAxMSD:1",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-11-19T15:32:27.374089+00:00",
+        "permalink": null,
+        "text": "Красиво🌸",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "offer_1",
+      "name": "Занятия английским языком онлайн",
+      "niche": "Обучение английскому языку онлайн (разговорные фразы, лексика, грамматика)",
+      "audience": "Изучающие английский язык, интересующиеся разговорными фразами",
+      "benefit": "Изучение английского языка с преподавателем онлайн (разговорные фразы, грамматика, лексика)",
+      "target_action": "Записаться на занятия по ссылке в шапке профиля",
+      "inference_notes": null,
+      "criteria": [
+        {
+          "criterion_id": "1.1",
+          "offer_id": "offer_1",
+          "block": 1,
+          "title": "Понятно ли, для кого продукт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Адресат определён через задачу или ситуацию, а не только через категорию: Возраст: 14+",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Возраст: 14+"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "audience",
+            "audience_features"
+          ],
+          "evaluation_method": "Модель выделяет признаки адресата и цитаты; код применяет рубрику к подтверждённым полям.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "1.2",
+          "offer_id": "offer_1",
+          "block": 1,
+          "title": "Называет ли блог задачи и проблемы аудитории?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названа конкретная задача аудитории: изучение английского языка онлайн; освоить базовые темы, которые не давались со школы; научиться обходиться без переводчика в профессиональных текстах",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Салима | английский язык онлайн"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗"
+            },
+            {
+              "source_id": "C:Df69DsANVXR",
+              "quote": "Как сказать по-английски «подвези меня»? Give me a lift."
+            },
+            {
+              "source_id": "C:DfUbgWypE6B",
+              "quote": "Фразы на английском, которые звучат вежливо, однако токсичны."
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276",
+            "M:Df69DsANVXR:0",
+            "M:Df69DsANVXR:1",
+            "M:Df69DsANVXR:2",
+            "M:Df69DsANVXR:3",
+            "M:Df69DsANVXR:4",
+            "M:Df69DsANVXR:5",
+            "M:Df69DsANVXR:6",
+            "M:Df69DsANVXR:7",
+            "M:DfzkS9qp_Zt:0",
+            "M:DfZr33jp85T:0",
+            "M:DfZr33jp85T:1",
+            "M:DfZr33jp85T:2",
+            "M:DfZr33jp85T:3",
+            "M:DfUbgWypE6B:0",
+            "M:DfUbgWypE6B:1",
+            "M:DfUbgWypE6B:2",
+            "M:DfUbgWypE6B:3",
+            "M:DfUbgWypE6B:4",
+            "M:DfUbgWypE6B:5",
+            "M:DfUbgWypE6B:6",
+            "M:DfUbgWypE6B:7",
+            "M:DfIlD_hyOcO:0",
+            "M:DfIlD_hyOcO:1",
+            "M:DfIlD_hyOcO:2",
+            "M:DfIlD_hyOcO:3",
+            "M:DfIlD_hyOcO:4",
+            "M:DfIlD_hyOcO:5",
+            "M:DfIlD_hyOcO:6",
+            "M:DfIjuadFps7:0",
+            "M:DfIjuadFps7:1",
+            "M:DZa01A5DYMC:0",
+            "M:DZa01A5DYMC:1",
+            "M:DZa01A5DYMC:2",
+            "M:DZa01A5DYMC:3",
+            "M:DZayY3KNxkq:0",
+            "M:DZayY3KNxkq:1",
+            "M:DZayY3KNxkq:2",
+            "M:DZayY3KNxkq:3",
+            "M:DZayY3KNxkq:4",
+            "M:DZayY3KNxkq:5",
+            "M:DZayY3KNxkq:6",
+            "M:DZayY3KNxkq:7",
+            "M:DZayY3KNxkq:8",
+            "M:DZayY3KNxkq:9",
+            "M:DQz1DU2jWfM:0",
+            "M:DQz1DU2jWfM:1",
+            "M:DQz1DU2jWfM:2",
+            "M:DQz1DU2jWfM:3",
+            "M:DQz1DU2jWfM:4",
+            "M:DQz1DU2jWfM:5",
+            "M:DQzoINLjU6k:0",
+            "M:DQzoINLjU6k:1",
+            "M:DQzoINLjU6k:2",
+            "M:DQzoINLjU6k:3",
+            "M:DQzoINLjU6k:4",
+            "M:DL2JB7RIsxZ:0",
+            "M:DL2JB7RIsxZ:1",
+            "M:DL2JB7RIsxZ:2",
+            "M:DL2JB7RIsxZ:3",
+            "M:DL2JB7RIsxZ:4",
+            "M:DLm8fAys9Go:0",
+            "M:DLm8fAys9Go:1",
+            "M:DLm8fAys9Go:2",
+            "M:DLm8fAys9Go:3",
+            "M:DLm8fAys9Go:4",
+            "M:DJxX3cWIsZQ:0",
+            "M:DJxX3cWIsZQ:1",
+            "M:DJxX3cWIsZQ:2",
+            "M:DAOvxzZIino:0",
+            "M:C8ltqNfIlUo:0",
+            "M:C8kkONSIHQE:0",
+            "M:C8kkONSIHQE:1",
+            "M:C8kkONSIHQE:2",
+            "M:C8kkONSIHQE:3",
+            "M:C8kkONSIHQE:4",
+            "M:C8kkONSIHQE:5",
+            "M:C8kkONSIHQE:6",
+            "M:C8kkONSIHQE:7",
+            "M:C8kkONSIHQE:8",
+            "M:B7WR0qyCiwa:0",
+            "M:B7WR0qyCiwa:1",
+            "M:B7WR0qyCiwa:2",
+            "M:B7WR0qyCiwa:3",
+            "M:B7WR0qyCiwa:4",
+            "M:B7WR0qyCiwa:5",
+            "M:B7WR0qyCiwa:6",
+            "M:B7WR0qyCiwa:7",
+            "M:B7WR0qyCiwa:8",
+            "M:B7WR0qyCiwa:9",
+            "M:B7WR0qyCiwa:10",
+            "M:B7WR0qyCiwa:11",
+            "M:ByS2GaECAF7:0",
+            "M:ByS2GaECAF7:1",
+            "M:ByS2GaECAF7:2",
+            "M:ByS2GaECAF7:3",
+            "M:ByS2GaECAF7:4",
+            "M:ByS2GaECAF7:5",
+            "M:ByS2GaECAF7:6",
+            "M:ByS2GaECAF7:7",
+            "M:ByS2GaECAF7:8",
+            "M:BjCMuZ-BWeN:0",
+            "M:BjCMuZ-BWeN:1",
+            "M:BjCMuZ-BWeN:2",
+            "M:BjCMuZ-BWeN:3",
+            "M:9rKljAxMSD:0",
+            "M:9rKljAxMSD:1"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "1.2",
+              "metric_name": "Конкретных потребностей из названных",
+              "matched_count": 5,
+              "evaluated_count": 5,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [
+                "изучение английского языка онлайн",
+                "освоить базовые темы, которые не давались со школы",
+                "научиться обходиться без переводчика в профессиональных текстах",
+                "разобраться в разговорных и сленговых выражениях",
+                "понимать вежливые, но токсичные английские фразы"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "M"
+          ],
+          "extraction_fields": [
+            "audience_tasks",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель выделяет названные задачи и уровень конкретности; обязательна цитата.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.1",
+          "offer_id": "offer_1",
+          "block": 2,
+          "title": "Сказано ли, чем автор или продукт отличается от других?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названа конкретная особенность: онлайн-формат занятий английским; асинхронные задания в дополнение к урокам; работа на платформе ProgressMe с вводным уроком",
+          "why": "Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Салима | английский язык онлайн"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "уроки подготовила асинхроны выслала домашку проверила"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct NEW.PROGRESSME.RU"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Возраст: 14+"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Спасибо за вдохновение и необычные задания - учиться у вас кайф!"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Делюсь бесплатным полезным ресурсом для изучающих языки ANYLANG.NET Здесь удобно читать книги и статьи в оригинале, смотреть видео, общаться с AI учителем"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.1",
+              "metric_name": "Раскрытых особенностей из названных",
+              "matched_count": 7,
+              "evaluated_count": 8,
+              "unknown_count": 0,
+              "ratio_percent": 87.5,
+              "item_labels": [
+                "онлайн-формат занятий английским",
+                "асинхронные задания в дополнение к урокам",
+                "работа на платформе ProgressMe с вводным уроком",
+                "обучение с 14 лет",
+                "включение современного сленга в занятия",
+                "необычные задания на уроках",
+                "рекомендация ресурса для самостоятельной практики",
+                "индивидуальный подход"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "features",
+            "generic_epithets"
+          ],
+          "evaluation_method": "Модель извлекает особенности и отделяет общие эпитеты от раскрытых признаков.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.2",
+          "offer_id": "offer_1",
+          "block": 2,
+          "title": "Объяснено ли, что эти отличия дают клиенту?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Объяснено, как особенность помогает покупателю: включение современного сленга в занятия → мотивация учиться",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Еще мне очень нравится узнавать каике-то новые и популярные сейчас сленговые вещи, хотя я понимаю, что это пока не мой уровень, но такой подход очень мотивирует."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Салима умеет создать ощущение уюта и комфорта, когда совершенно не боишься ошибаться или задавать глупые вопросы"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Особенно хочу отметить терпение преподавателя, объяснять одно и тоже по многу раз."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Здесь удобно читать книги и статьи в оригинале, смотреть видео, общаться с AI учителем ... Контент можно выбирать по уровню сложности"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.2",
+              "metric_name": "Особенностей с объяснённой пользой",
+              "matched_count": 4,
+              "evaluated_count": 7,
+              "unknown_count": 0,
+              "ratio_percent": 57.1,
+              "item_labels": [
+                "включение современного сленга в занятия",
+                "атмосфера уюта и комфорта на занятиях",
+                "терпение и повторные объяснения",
+                "ресурс ANYLANG.NET с выбором уровня сложности"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "feature_benefit_pairs"
+          ],
+          "evaluation_method": "Модель находит пары «особенность — польза»; код проверяет зависимость от 2.1.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.1",
+          "offer_id": "offer_1",
+          "block": 3,
+          "title": "Понятно ли по шапке, кто автор и что он продаёт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "По шапке определяются оба элемента: кто представлен и что продаётся.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Салима | английский язык онлайн"
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "английский язык онлайн"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "who_element",
+            "offer_element"
+          ],
+          "evaluation_method": "Модель извлекает два элемента первого экрана; код считает заполненные элементы.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.2",
+          "offer_id": "offer_1",
+          "block": 3,
+          "title": "Говорит ли шапка, что человек получит от подписки или покупки?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "promise",
+            "applicability"
+          ],
+          "evaluation_method": "Модель находит в шапке обещание пользы: что получит подписчик или покупатель.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.1",
+          "offer_id": "offer_1",
+          "block": 4,
+          "title": "Ведёт ли ссылка туда, куда обещает подпись?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "Назначение заявлено названием: «Запишись на пробный урок».",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "link_purpose",
+            "destination_content"
+          ],
+          "evaluation_method": "Модель сравнивает назначение и содержание; код проверяет наличие реального источника перехода.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.2",
+          "offer_id": "offer_1",
+          "block": 4,
+          "title": "Понятен ли следующий шаг после перехода?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "R"
+          ],
+          "extraction_fields": [
+            "next_action",
+            "execution_means"
+          ],
+          "evaluation_method": "Вне объёма автоматической проверки: единственный источник — материалы после перехода. Дополнительный анализ воронки проводится вручную по запросу.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.3",
+          "offer_id": "offer_1",
+          "block": 4,
+          "title": "Есть ли понятная ссылка на запись или контакт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Ссылка одна, назначение понятно: «Запишись на пробный урок».",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "«Запишись на пробный урок»"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "4.3",
+              "metric_name": "Ссылок с различимым назначением",
+              "matched_count": 1,
+              "evaluated_count": 1,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [
+                "«Запишись на пробный урок»"
+              ],
+              "sample_scope": "названия ссылок в профиле"
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "link_titles",
+            "link_purposes",
+            "primary_goal"
+          ],
+          "evaluation_method": "Код считает ссылки, модель различает назначения по их названиям в профиле. Страницы перехода не открываются.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.4",
+          "offer_id": "offer_1",
+          "block": 4,
+          "title": "Можно ли пройти путь до записи без тупиков?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "Маршрут начинается с 1 ссылки в профиле.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "required_steps",
+            "step_availability"
+          ],
+          "evaluation_method": "Код/адаптер фиксирует доступность шагов; модель интерпретирует маршрут. Ошибки сборщика отделены.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.1",
+          "offer_id": "offer_1",
+          "block": 5,
+          "title": "Рассказано ли в профиле, кто автор?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Есть содержательное представление: Салима — преподаватель английского языка онлайн, ведёт уроки, асинхронные задания и проверку домашних работ, работает на платформе ProgressMe",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Салима | английский язык онлайн ➡️ Запись на занятия"
+            }
+          ],
+          "searched_source_ids": [
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276",
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "P",
+            "C"
+          ],
+          "extraction_fields": [
+            "author_presentation",
+            "activity"
+          ],
+          "evaluation_method": "Модель извлекает представление автора/компании и деятельность; название актуального само по себе недостаточно.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.2",
+          "offer_id": "offer_1",
+          "block": 5,
+          "title": "Объяснено ли, как проходит работа или как пользоваться продуктом?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Описана часть этапов (вводный пробный урок по заявке, уроки с преподавателем онлайн, асинхронные задания, домашние задания с проверкой преподавателем). Но отдельной папки «Как проходит работа» в актуальных нет: как устроена работа по названиям папок не найти.",
+          "why": "Не объяснён переход: не объяснено, как строится само обучение после вводного урока: длительность и частота занятий, программа по уровням, из чего состоит урок",
+          "action": "Вынеси, как проходит работа, в отдельную папку",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "уроки подготовила асинхроны выслала домашку проверила"
+            }
+          ],
+          "searched_source_ids": [
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "C",
+            "P"
+          ],
+          "extraction_fields": [
+            "process_steps",
+            "missing_transitions"
+          ],
+          "evaluation_method": "Модель извлекает содержание работы и фиксирует конкретные пропуски. Призывы и способы получения («напиши слово», «забери», ссылка на бота) этапом не считаются — это доступ, а не продукт.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.3",
+          "offer_id": "offer_1",
+          "block": 5,
+          "title": "Есть ли в актуальных отдельная папка с отзывами клиентов?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Отзывы есть, но спрятаны в папке «teacher»: отдельной папки с отзывами нет.",
+          "why": "Человек ищет отзывы по названию папки; внутри общей папки их не находят.",
+          "action": "Вынеси отзывы в отдельную папку «Отзывы»",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗 (на фоне статьи FIBROIDS AND INFERTILITY)"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "I have started the lesson tired, but at the end of the lesson I get full of energy. Thnx!))) 💗🌸"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Спасибо за вдохновение и необычные задания - учиться у вас кайф!\nУрок — огонь!\n\nвы лучшая учительница ❤️"
+            }
+          ],
+          "searched_source_ids": [
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "5.3",
+              "metric_name": "Папок с отзывами",
+              "matched_count": 1,
+              "evaluated_count": 3,
+              "unknown_count": 0,
+              "ratio_percent": 33.3,
+              "item_labels": [
+                "teacher"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "reviews"
+          ],
+          "evaluation_method": "Модель читает содержимое папок и отмечает отзывы: слова клиента о работе с автором. Название папки само по себе недостаточно. Истории результата клиента — это кейсы, они разбираются в блоке «Кейсы» (6.2–6.4).",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.4",
+          "offer_id": "offer_1",
+          "block": 5,
+          "title": "Проводят ли актуальные через все 5 этапов прогрева?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В актуальных есть 3 из 5 этапов прогрева. Спрятаны в общих папках, без своей папки: прогрев к личности, прогрев к продукту/методу.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18265634251054516",
+              "quote": "Личные истории автора о танцах: бачата, поиск новой школы после закрытия старой, занятия латиной с конкретными преподавателями и планы танцевать в старости."
+            },
+            {
+              "source_id": "H:18221501878344340",
+              "quote": "Разрозненные личные кадры с датами: воспоминание 2019 года о мечте об автомобиле, поход к парикмахеру, такси — бытовая хроника без темы обучения."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Рабочие будни преподавателя английского: подготовка уроков, бесплатный ресурс для изучения языков, лексика, встреча с ученицей, набор на занятия и подборка отзывов учеников."
+            }
+          ],
+          "searched_source_ids": [
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к нише/проблеме",
+              "covered": false,
+              "hidden": false,
+              "folder_hint": "",
+              "folders": [],
+              "found": "",
+              "found_kv": []
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к эксперту",
+              "covered": true,
+              "hidden": false,
+              "folder_hint": "",
+              "folders": [
+                "teacher"
+              ],
+              "found": "компетентность — преподаватель просто проводит уроки → за занятиями стоит системная подготовка: асинхронные задания, проверка домашней работы (косвенно)",
+              "found_kv": [
+                [
+                  "Аспект",
+                  "компетентность"
+                ],
+                [
+                  "Какое опасение закрывает",
+                  "преподаватель просто проводит уроки"
+                ],
+                [
+                  "Что говорит блог",
+                  "за занятиями стоит системная подготовка: асинхронные задания, проверка домашней работы"
+                ],
+                [
+                  "Подача",
+                  "косвенно"
+                ]
+              ]
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к личности",
+              "covered": true,
+              "hidden": true,
+              "folder_hint": "«Обо мне»",
+              "folders": [
+                ".",
+                "latino❤️‍🔥"
+              ],
+              "found": "личность — об авторе ничего не известно вне работы → у автора есть личная история, мечты и быт, которыми она делится (косвенно)",
+              "found_kv": [
+                [
+                  "Аспект",
+                  "личность"
+                ],
+                [
+                  "Какое опасение закрывает",
+                  "об авторе ничего не известно вне работы"
+                ],
+                [
+                  "Что говорит блог",
+                  "у автора есть личная история, мечты и быт, которыми она делится"
+                ],
+                [
+                  "Подача",
+                  "косвенно"
+                ]
+              ]
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к продукту/методу",
+              "covered": true,
+              "hidden": true,
+              "folder_hint": "о продукте или методе",
+              "folders": [
+                "teacher"
+              ],
+              "found": "метод — занятия — это скучная школьная программа → в уроках есть живой современный язык и нестандартные задания, что мотивирует продолжать (косвенно)",
+              "found_kv": [
+                [
+                  "Аспект",
+                  "метод"
+                ],
+                [
+                  "Какое опасение закрывает",
+                  "занятия — это скучная школьная программа"
+                ],
+                [
+                  "Что говорит блог",
+                  "в уроках есть живой современный язык и нестандартные задания, что мотивирует продолжать"
+                ],
+                [
+                  "Подача",
+                  "косвенно"
+                ]
+              ]
+            },
+            {
+              "check": "warmup_block",
+              "question": "Работа с возражениями",
+              "covered": false,
+              "hidden": false,
+              "folder_hint": "",
+              "folders": [],
+              "found": "",
+              "found_kv": []
+            }
+          ],
+          "measurements": [
+            {
+              "criterion_id": "5.4",
+              "metric_name": "Блоков архитектуры прогрева в актуальных",
+              "matched_count": 3,
+              "evaluated_count": 5,
+              "unknown_count": 0,
+              "ratio_percent": 60.0,
+              "item_labels": [
+                "Прогрев к нише/проблеме — нет",
+                "Прогрев к эксперту — teacher",
+                "Прогрев к личности — ., latino❤️‍🔥",
+                "Прогрев к продукту/методу — teacher",
+                "Работа с возражениями — нет"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "warmup_types"
+          ],
+          "evaluation_method": "Модель размечает содержимое папок по пяти блокам архитектуры прогрева, код сводит, сколько блоков из пяти закрыто.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.1",
+          "offer_id": "offer_1",
+          "block": 6,
+          "title": "Подтверждён ли чем-то опыт автора?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Найдены материалы, подкрепляющие опыт (8): демонстрация, свидетельство опыта, отзыв, пример работы",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "★5 София Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "★5 Алексей Если тезисно: Салима — один из самых профессиональных, грамотных и ответственных преподавателей, которых я встречал."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Я чувствую заметный прогресс в обучении! С вами становлюсь лучше"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн"
+            },
+            {
+              "source_id": "C:Df69DsANVXR",
+              "quote": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to. Высади меня. Drop me off."
+            },
+            {
+              "source_id": "C:DfUbgWypE6B",
+              "quote": "Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание."
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "уроки подготовила асинхроны выслала домашку проверила"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "trust_materials",
+            "bio_numeric_claims"
+          ],
+          "evaluation_method": "Код извлекает кандидаты чисел из био; модель определяет их смысл и релевантность, а также иные основания доверия; код начисляет 0/2.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.2",
+          "offer_id": "offer_1",
+          "block": 6,
+          "title": "Сказано ли в кейсах, с чем пришёл клиент?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_initial_task"
+          ],
+          "evaluation_method": "Модель объединяет материалы в кейсы и размечает исходную задачу; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.3",
+          "offer_id": "offer_1",
+          "block": 6,
+          "title": "Сказано ли в кейсах, что делали?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_actions"
+          ],
+          "evaluation_method": "Модель размечает действия в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.4",
+          "offer_id": "offer_1",
+          "block": 6,
+          "title": "Можно ли проверить итог в кейсах?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_concrete_outcome"
+          ],
+          "evaluation_method": "Модель размечает конкретность итога в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.1",
+          "offer_id": "offer_1",
+          "block": 7,
+          "title": "Ведут ли публикации к продукту и задачам покупателей?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "С продуктом связаны только 2 из 26 материалов — меньше половины.",
+          "why": "Лента, где о продукте меньше половины публикаций, собирает аудиторию, но не готовит к покупке.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:Df69DsANVXR",
+              "quote": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to."
+            },
+            {
+              "source_id": "C:DfUbgWypE6B",
+              "quote": "Фразы на английском, которые звучат вежливо, однако токсичны. Поехали."
+            }
+          ],
+          "searched_source_ids": [
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Связанных материалов из разобранных",
+              "matched_count": 2,
+              "evaluated_count": 26,
+              "unknown_count": 0,
+              "ratio_percent": 7.7,
+              "item_labels": [
+                "C:Df69DsANVXR",
+                "C:DfUbgWypE6B"
+              ],
+              "sample_scope": "Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 26 из 27."
+            },
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Функция «демонстрация»",
+              "matched_count": 2,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [],
+              "sample_scope": ""
+            },
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Функция «задача аудитории»",
+              "matched_count": 2,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "related_items",
+            "item_dates",
+            "content_functions"
+          ],
+          "evaluation_method": "Модель размечает связь и функции контента; код удаляет дубли, считает даты и доли.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.2",
+          "offer_id": "offer_1",
+          "block": 7,
+          "title": "Есть ли в публикациях ответы на вопросы из комментариев?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Полностью раскрыто 0 из 2 вопросов, частично — 1.",
+          "why": "Не хватает: Не объяснено, в каком контексте фраза звучит токсично и почему, а также не разобран вариант перевода «тебе повезло»",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DfUbgWypE6B",
+              "quote": "Третья. Good for you. Молодец."
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276",
+            "M:Df69DsANVXR:0",
+            "M:Df69DsANVXR:1",
+            "M:Df69DsANVXR:2",
+            "M:Df69DsANVXR:3",
+            "M:Df69DsANVXR:4",
+            "M:Df69DsANVXR:5",
+            "M:Df69DsANVXR:6",
+            "M:Df69DsANVXR:7",
+            "M:DfzkS9qp_Zt:0",
+            "M:DfZr33jp85T:0",
+            "M:DfZr33jp85T:1",
+            "M:DfZr33jp85T:2",
+            "M:DfZr33jp85T:3",
+            "M:DfUbgWypE6B:0",
+            "M:DfUbgWypE6B:1",
+            "M:DfUbgWypE6B:2",
+            "M:DfUbgWypE6B:3",
+            "M:DfUbgWypE6B:4",
+            "M:DfUbgWypE6B:5",
+            "M:DfUbgWypE6B:6",
+            "M:DfUbgWypE6B:7",
+            "M:DfIlD_hyOcO:0",
+            "M:DfIlD_hyOcO:1",
+            "M:DfIlD_hyOcO:2",
+            "M:DfIlD_hyOcO:3",
+            "M:DfIlD_hyOcO:4",
+            "M:DfIlD_hyOcO:5",
+            "M:DfIlD_hyOcO:6",
+            "M:DfIjuadFps7:0",
+            "M:DfIjuadFps7:1",
+            "M:DZa01A5DYMC:0",
+            "M:DZa01A5DYMC:1",
+            "M:DZa01A5DYMC:2",
+            "M:DZa01A5DYMC:3",
+            "M:DZayY3KNxkq:0",
+            "M:DZayY3KNxkq:1",
+            "M:DZayY3KNxkq:2",
+            "M:DZayY3KNxkq:3",
+            "M:DZayY3KNxkq:4",
+            "M:DZayY3KNxkq:5",
+            "M:DZayY3KNxkq:6",
+            "M:DZayY3KNxkq:7",
+            "M:DZayY3KNxkq:8",
+            "M:DZayY3KNxkq:9",
+            "M:DQz1DU2jWfM:0",
+            "M:DQz1DU2jWfM:1",
+            "M:DQz1DU2jWfM:2",
+            "M:DQz1DU2jWfM:3",
+            "M:DQz1DU2jWfM:4",
+            "M:DQz1DU2jWfM:5",
+            "M:DQzoINLjU6k:0",
+            "M:DQzoINLjU6k:1",
+            "M:DQzoINLjU6k:2",
+            "M:DQzoINLjU6k:3",
+            "M:DQzoINLjU6k:4",
+            "M:DL2JB7RIsxZ:0",
+            "M:DL2JB7RIsxZ:1",
+            "M:DL2JB7RIsxZ:2",
+            "M:DL2JB7RIsxZ:3",
+            "M:DL2JB7RIsxZ:4",
+            "M:DLm8fAys9Go:0",
+            "M:DLm8fAys9Go:1",
+            "M:DLm8fAys9Go:2",
+            "M:DLm8fAys9Go:3",
+            "M:DLm8fAys9Go:4",
+            "M:DJxX3cWIsZQ:0",
+            "M:DJxX3cWIsZQ:1",
+            "M:DJxX3cWIsZQ:2",
+            "M:DAOvxzZIino:0",
+            "M:C8ltqNfIlUo:0",
+            "M:C8kkONSIHQE:0",
+            "M:C8kkONSIHQE:1",
+            "M:C8kkONSIHQE:2",
+            "M:C8kkONSIHQE:3",
+            "M:C8kkONSIHQE:4",
+            "M:C8kkONSIHQE:5",
+            "M:C8kkONSIHQE:6",
+            "M:C8kkONSIHQE:7",
+            "M:C8kkONSIHQE:8",
+            "M:B7WR0qyCiwa:0",
+            "M:B7WR0qyCiwa:1",
+            "M:B7WR0qyCiwa:2",
+            "M:B7WR0qyCiwa:3",
+            "M:B7WR0qyCiwa:4",
+            "M:B7WR0qyCiwa:5",
+            "M:B7WR0qyCiwa:6",
+            "M:B7WR0qyCiwa:7",
+            "M:B7WR0qyCiwa:8",
+            "M:B7WR0qyCiwa:9",
+            "M:B7WR0qyCiwa:10",
+            "M:B7WR0qyCiwa:11",
+            "M:ByS2GaECAF7:0",
+            "M:ByS2GaECAF7:1",
+            "M:ByS2GaECAF7:2",
+            "M:ByS2GaECAF7:3",
+            "M:ByS2GaECAF7:4",
+            "M:ByS2GaECAF7:5",
+            "M:ByS2GaECAF7:6",
+            "M:ByS2GaECAF7:7",
+            "M:ByS2GaECAF7:8",
+            "M:BjCMuZ-BWeN:0",
+            "M:BjCMuZ-BWeN:1",
+            "M:BjCMuZ-BWeN:2",
+            "M:BjCMuZ-BWeN:3",
+            "M:9rKljAxMSD:0",
+            "M:9rKljAxMSD:1"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "buyer_question",
+              "text": "Почему «молодец» (good for you) — это обидное? Разве good for you не переводится как «тебе повезло»?",
+              "status": "раскрыт частично",
+              "asked": "Почему молодец это обидное? И насколько я помню good for you - тебе повезло",
+              "missing": "Не объяснено, в каком контексте фраза звучит токсично и почему, а также не разобран вариант перевода «тебе повезло»"
+            },
+            {
+              "check": "buyer_question",
+              "text": "Где находится это место (такая красота)?",
+              "status": "не раскрыт",
+              "asked": "😍😍😍😍 Ну где такая красота?",
+              "missing": ""
+            }
+          ],
+          "measurements": [
+            {
+              "criterion_id": "7.2",
+              "metric_name": "Вопросов с полным ответом",
+              "matched_count": 0,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [
+                "Почему «молодец» (good for you) — это обидное? Разве good for you не переводится как «тебе повезло»?",
+                "Где находится это место (такая красота)?"
+              ],
+              "sample_scope": "вопросы из комментариев разобранной выборки"
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "S",
+            "M"
+          ],
+          "extraction_fields": [
+            "questions",
+            "answer_status"
+          ],
+          "evaluation_method": "Модель формирует и фиксирует вопросы, затем ищет ответы; код применяет рубрику и считает покрытие.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.3",
+          "offer_id": "offer_1",
+          "block": 7,
+          "title": "Выходят ли публикации хотя бы раз в неделю?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "За последние 8 недель — 6 публикаций, недель с публикациями — 3 из 8; без публикаций — 5 недель.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:Df69DsANVXR"
+            },
+            {
+              "source_id": "C:DfzkS9qp_Zt",
+              "quote": "#английскийонлайн#английский#english#englishgrammar"
+            },
+            {
+              "source_id": "C:DfZr33jp85T",
+              "quote": "на самбе у прекрасной @alexis_svi #латина"
+            },
+            {
+              "source_id": "C:DfUbgWypE6B",
+              "quote": "#английский #английскийонлайн #разговорныйанглийский"
+            }
+          ],
+          "searched_source_ids": [
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.3",
+              "metric_name": "Недели с публикациями за последние 8 недель",
+              "matched_count": 3,
+              "evaluated_count": 8,
+              "unknown_count": 0,
+              "ratio_percent": 37.5,
+              "item_labels": [
+                "C:Df69DsANVXR",
+                "C:DfIjuadFps7",
+                "C:DfIlD_hyOcO",
+                "C:DfUbgWypE6B",
+                "C:DfZr33jp85T",
+                "C:DfzkS9qp_Zt"
+              ],
+              "sample_scope": "Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 26 из 27."
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "item_dates"
+          ],
+          "evaluation_method": "Код делит последние 8 недель до даты сбора на недели и считает, в скольких из них вышла хотя бы одна публикация — карусель, Reels или фото; если выборка короче, — за период, который она покрывает.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.1",
+          "offer_id": "offer_1",
+          "block": 10,
+          "title": "Понятно ли, что даст продукт?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Польза названа общими словами: Обучение английскому онлайн: по отзывам — освоение основных тем, прогресс в обучении, разговорные фразы и сленг; конкретный измеримый результат самим автором не заявлен",
+          "why": "Нет описания от автора, какой уровень/навык достигается, за какой срок и какие задачи решает курс (экзамен, разговор, работа); польза подана только через эмоциональные отзывы учеников",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен."
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "benefit",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель извлекает пользу и уровень конкретности.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.2",
+          "offer_id": "offer_1",
+          "block": 10,
+          "title": "Понятно ли, что входит в продукт?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Что входит в продукт, описано: есть 4 сведения, но сверить их с тем, что нужно для такого продукта, не удалось.",
+          "why": "длительность и периодичность занятий, уровни и программа обучения, сроки или пример длительности курса, состав пакета материалов",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "уроки подготовила асинхроны выслала домашку проверила"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Возраст: 14+"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "composition_requirement",
+              "element": "Формат занятий (индивидуально/группа, онлайн-платформа)",
+              "reason": "Покупатель урока должен понимать, как именно проходит обучение и где"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Длительность и периодичность занятий",
+              "reason": "Объём услуги обучения измеряется временем урока и частотой в неделю"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Уровни или целевая программа обучения (с нуля, разговорный, экзамены)",
+              "reason": "Для языковых занятий важно, подходит ли программа уровню ученика"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Что входит в пакет: домашние задания, проверка, дополнительные материалы",
+              "reason": "Определяет реальное наполнение услуги помимо самого урока"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Наличие и условия пробного/вводного урока",
+              "reason": "Вводный урок — отдельный элемент состава, влияющий на старт обучения"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Сроки или примеры длительности курса",
+              "reason": "Ученику нужен ориентир, сколько продлится обучение"
+            }
+          ],
+          "measurements": [
+            {
+              "criterion_id": "10.2",
+              "metric_name": "Элементов состава раскрыто",
+              "matched_count": 0,
+              "evaluated_count": 0,
+              "unknown_count": 6,
+              "ratio_percent": null,
+              "item_labels": [
+                "Формат занятий (индивидуально/группа, онлайн-платформа)",
+                "Длительность и периодичность занятий",
+                "Уровни или целевая программа обучения (с нуля, разговорный, экзамены)",
+                "Что входит в пакет: домашние задания, проверка, дополнительные материалы",
+                "Наличие и условия пробного/вводного урока",
+                "Сроки или примеры длительности курса"
+              ],
+              "sample_scope": "перечень по типу продукта"
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "composition_checklist",
+            "found_elements"
+          ],
+          "evaluation_method": "Модель фиксирует нужные элементы состава, затем ищет их; код проверяет заполненность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.3",
+          "offer_id": "offer_1",
+          "block": 10,
+          "title": "Указана ли цена или как её узнать?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Цены нет, но есть конкретная инструкция, как узнать стоимость.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "price",
+            "price_request_instruction"
+          ],
+          "evaluation_method": "Модель извлекает цену или инструкцию расчёта; код применяет рубрику.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.4",
+          "offer_id": "offer_1",
+          "block": 10,
+          "title": "Понятно ли, как купить или записаться?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Указаны целевое действие «А по этой ссылке можно записаться на пробное занятие» и конкретный канал.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "А по этой ссылке можно записаться на пробное занятие"
+            },
+            {
+              "source_id": "H:18126337174350276",
+              "quote": "Также вы можете связаться мной в direct"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:Df69DsANVXR",
+            "C:DfzkS9qp_Zt",
+            "C:DfZr33jp85T",
+            "C:DfUbgWypE6B",
+            "C:DfIlD_hyOcO",
+            "C:DfIjuadFps7",
+            "C:DZa01A5DYMC",
+            "C:DZayY3KNxkq",
+            "C:DQz1DU2jWfM",
+            "C:DQzoINLjU6k",
+            "C:DL2JB7RIsxZ",
+            "C:DLvTuhzof5k",
+            "C:DLm8fAys9Go",
+            "C:DJyFiO4oDXu",
+            "C:DJxX3cWIsZQ",
+            "C:DHBYDxUoKyU",
+            "C:DAOvxzZIino",
+            "C:C8ltqNfIlUo",
+            "C:C8kkONSIHQE",
+            "C:CvNmlDpImMQ",
+            "C:CQuEacNFJWH",
+            "C:B7WR0qyCiwa",
+            "C:ByS2GaECAF7",
+            "C:BjCMuZ-BWeN",
+            "C:9rKljAxMSD",
+            "C:5h3-HdRMfZ",
+            "H:18265634251054516",
+            "H:18221501878344340",
+            "H:18126337174350276"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "cta_classification",
+              "quote": "Узнать подробнее и оставить заявку на вводный урок можно на платформе по ссылке или в direct",
+              "action": "Оставить заявку на вводный урок / узнать подробнее",
+              "channel": "Платформа по ссылке, Direct",
+              "types": [
+                "обращение по продукту",
+                "покупка или запись"
+              ]
+            },
+            {
+              "check": "cta_classification",
+              "quote": "А по этой ссылке можно записаться на пробное занятие",
+              "action": "Записаться на пробное занятие",
+              "channel": "Ссылка (PROGRESSME.RU)",
+              "types": [
+                "покупка или запись"
+              ]
+            },
+            {
+              "check": "cta_classification",
+              "quote": "Также вы можете связаться мной в direct",
+              "action": "Связаться с автором",
+              "channel": "Direct",
+              "types": [
+                "обращение по продукту"
+              ]
+            },
+            {
+              "check": "cta_classification",
+              "quote": "➡️ Запись на занятия",
+              "action": "Записаться на занятия по ссылке в шапке",
+              "channel": "Ссылка в профиле",
+              "types": [
+                "покупка или запись"
+              ]
+            },
+            {
+              "check": "cta_classification",
+              "quote": "Открыт донабор на 2025г",
+              "action": "Записаться в рамках донабора",
+              "channel": "Не указан",
+              "types": [
+                "покупка или запись"
+              ]
+            }
+          ],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "target_action",
+            "channel",
+            "cta_types"
+          ],
+          "evaluation_method": "Модель извлекает действие и канал с типом CTA; код проверяет комплектность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        }
+      ],
+      "totals": {
+        "full_count": 10,
+        "partial_count": 7,
+        "failed_count": 2,
+        "unknown_count": 0,
+        "not_applicable_count": 6,
+        "evaluated_count": 19,
+        "earned_points": 27,
+        "available_points": 38,
+        "score_percent": 71.1,
+        "fully_met_percent": 52.6,
+        "coverage_percent": 100.0,
+        "captions": {
+          "score": "Набрано 71,1% доступных баллов: 27 из 38",
+          "fully_met": "Полностью выполнено 52,6% требований: 10 из 19",
+          "coverage": "Проверено 19 из 19 пунктов, требующих проверки: 100%"
+        },
+        "diagnosis": "По проверенным пунктам: полностью выполнено 10 из 19, частично — 7, не выполнено — 2. Неприменимо к этому предложению: 6."
+      },
+      "block_totals": {
+        "1": {
+          "full_count": 2,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 4,
+          "available_points": 4,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 4 из 4",
+            "fully_met": "Полностью выполнено 100% требований: 2 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "2": {
+          "full_count": 2,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 4,
+          "available_points": 4,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 4 из 4",
+            "fully_met": "Полностью выполнено 100% требований: 2 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "3": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "4": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 2,
+          "available_points": 2,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 2 из 2",
+            "fully_met": "Полностью выполнено 100% требований: 1 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "5": {
+          "full_count": 1,
+          "partial_count": 3,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 5,
+          "available_points": 8,
+          "score_percent": 62.5,
+          "fully_met_percent": 25.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 62,5% доступных баллов: 5 из 8",
+            "fully_met": "Полностью выполнено 25% требований: 1 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        },
+        "6": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 2,
+          "available_points": 2,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 2 из 2",
+            "fully_met": "Полностью выполнено 100% требований: 1 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "7": {
+          "full_count": 0,
+          "partial_count": 2,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 3,
+          "earned_points": 2,
+          "available_points": 6,
+          "score_percent": 33.3,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 33,3% доступных баллов: 2 из 6",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 3",
+            "coverage": "Проверено 3 из 3 пунктов, требующих проверки: 100%"
+          }
+        },
+        "10": {
+          "full_count": 2,
+          "partial_count": 2,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 6,
+          "available_points": 8,
+          "score_percent": 75.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 75% доступных баллов: 6 из 8",
+            "fully_met": "Полностью выполнено 50% требований: 2 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": {
+    "warmups": {
+      "available": true,
+      "intro": "Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.",
+      "paid_note": "",
+      "types": [
+        {
+          "id": "niche",
+          "name": "на нишу",
+          "question": "Мне это вообще зачем?",
+          "cover": "Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.",
+          "gap": "Аудитория не признала проблему — продукт воспринимается как навязывание.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "expert",
+          "name": "на эксперта",
+          "question": "Почему именно он?",
+          "cover": "Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.",
+          "gap": "Продукт может быть нужен, но доверия к автору нет.",
+          "in_highlights": true,
+          "folders": [
+            "latino❤️‍🔥",
+            ".",
+            "teacher"
+          ],
+          "in_feed": 2,
+          "feed_share": 7.7
+        },
+        {
+          "id": "product",
+          "name": "на продукт",
+          "question": "Что я получу и как это работает?",
+          "cover": "Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.",
+          "gap": "Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.",
+          "in_highlights": true,
+          "folders": [
+            "teacher"
+          ],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "objection",
+          "name": "на возражения",
+          "question": "Дорого, не сработает, нет времени",
+          "cover": "Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.",
+          "gap": "Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        }
+      ],
+      "folders_total": 3,
+      "feed_total": 26,
+      "pinned_known": false,
+      "pinned_note": "Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.",
+      "summary": "В актуальных (3 папок) найдены материалы по 2 из 4 типов: на эксперта, на продукт. Нигде не найдено: на нишу, на возражения.",
+      "scope": "Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 26 из 27."
+    },
+    "cases": {
+      "available": true,
+      "intro": "Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.",
+      "total": 0,
+      "client": 0,
+      "author": 0,
+      "unknown": 0,
+      "parts_client": [
+        {
+          "id": "point_a",
+          "name": "Исходная задача",
+          "what": "с чем пришёл клиент, что не получалось",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "path",
+          "name": "Что делали",
+          "what": "шаги и решения, а не «мы помогли»",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "point_b",
+          "name": "Конкретный итог",
+          "what": "проверяемый результат: число с единицами и периодом либо наблюдаемое изменение",
+          "n": 0,
+          "total": 0
+        }
+      ],
+      "rows": [],
+      "trust": [
+        {
+          "kind": "review",
+          "text": "отзыв ученицы о прогрессе за полгода",
+          "quote": "★5 София Занимаюсь у Салимы уже около полу года. У меня начальный уровень. За этот период освоила основные темы, которые не давались еще со школьных времен."
+        },
+        {
+          "kind": "review",
+          "text": "развёрнутый отзыв ученика о преподавании",
+          "quote": "★5 Алексей Если тезисно: Салима — один из самых профессиональных, грамотных и ответственных преподавателей, которых я встречал."
+        },
+        {
+          "kind": "review",
+          "text": "сообщения учеников о прогрессе и уроках",
+          "quote": "Я чувствую заметный прогресс в обучении! С вами становлюсь лучше"
+        },
+        {
+          "kind": "review",
+          "text": "отзыв ученицы-врача об отсутствии нужды в переводчике",
+          "quote": "СПАСИБО ДОРОГАЯ @SALIMA_ARISTAA, ЧТО МНЕ НЕ ТРЕБУЕТСЯ ПЕРЕВОДЧИК🤗"
+        },
+        {
+          "kind": "experience_evidence",
+          "text": "долгое онлайн-обучение ученицы",
+          "quote": "сегодня была приятная встреча с ученицей, с которой долгое время занимаемся онлайн"
+        },
+        {
+          "kind": "demonstration",
+          "text": "разбор фраз о поездке на английском",
+          "quote": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to. Высади меня. Drop me off."
+        },
+        {
+          "kind": "demonstration",
+          "text": "разбор вежливых, но токсичных фраз",
+          "quote": "Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание."
+        },
+        {
+          "kind": "work_example",
+          "text": "подготовка уроков, асинхронов, проверка домашки",
+          "quote": "уроки подготовила асинхроны выслала домашку проверила"
+        }
+      ],
+      "summary": "Историй с результатом в разобранных материалах не найдено. Основания доверия есть (8), но это свидетельства опыта автора, а не результаты клиентов.",
+      "scope": "Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 26 из 27."
+    },
+    "lines": {
+      "available": true,
+      "total": 26,
+      "unassigned": 1,
+      "collected": 26,
+      "dropped": 0,
+      "dropped_why": "",
+      "period": "с 24 июля 2015 по 19 ноября 2026",
+      "sample": 26,
+      "scope": "Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 26 из 27.",
+      "rows": [
+        {
+          "name": "Личная жизнь и путешествия",
+          "description": "Кадры из поездок, прогулок и отдыха на природе",
+          "count": 13,
+          "share": 50.0,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2021-06-29",
+          "last": "2026-06-10",
+          "items": [
+            {
+              "id": "C:DZa01A5DYMC",
+              "date": "2026-06-10",
+              "url": "https://www.instagram.com/p/DZa01A5DYMC/",
+              "text": "",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": null
+            },
+            {
+              "id": "C:DZayY3KNxkq",
+              "date": "2026-06-10",
+              "url": "https://www.instagram.com/p/DZayY3KNxkq/",
+              "text": "Thank you.",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": null
+            },
+            {
+              "id": "C:DQzoINLjU6k",
+              "date": "2025-11-08",
+              "url": "https://www.instagram.com/p/DQzoINLjU6k/",
+              "text": "Music",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 18.13
+            },
+            {
+              "id": "C:DL2JB7RIsxZ",
+              "date": "2025-07-08",
+              "url": "https://www.instagram.com/p/DL2JB7RIsxZ/",
+              "text": "优优独播剧场——YoYo Television Series Exclusive",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 20.33
+            },
+            {
+              "id": "C:DLvTuhzof5k",
+              "date": "2025-07-05",
+              "url": "https://www.instagram.com/p/DLvTuhzof5k/",
+              "text": "🏞️🌦️🌳⛺️",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 16.21
+            },
+            {
+              "id": "C:DLm8fAys9Go",
+              "date": "2025-07-02",
+              "url": "https://www.instagram.com/p/DLm8fAys9Go/",
+              "text": "Music",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 17.03
+            },
+            {
+              "id": "C:DJyFiO4oDXu",
+              "date": "2025-05-18",
+              "url": "https://www.instagram.com/p/DJyFiO4oDXu/",
+              "text": "Ldzaa Fest",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 9.34
+            },
+            {
+              "id": "C:DJxX3cWIsZQ",
+              "date": "2025-05-17",
+              "url": "https://www.instagram.com/p/DJxX3cWIsZQ/",
+              "text": "just a girl trying to adult like a fairy ✨🧚🏻 · ᲩᲘᲤ ᲩᲘᲤᲠ",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 24.45
+            },
+            {
+              "id": "C:DAOvxzZIino",
+              "date": "2024-09-22",
+              "url": "https://www.instagram.com/p/DAOvxzZIino/",
+              "text": "📍happier here",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 9.89
+            },
+            {
+              "id": "C:C8ltqNfIlUo",
+              "date": "2024-06-24",
+              "url": "https://www.instagram.com/p/C8ltqNfIlUo/",
+              "text": "Thank you.",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 7.97
+            },
+            {
+              "id": "C:C8kkONSIHQE",
+              "date": "2024-06-23",
+              "url": "https://www.instagram.com/p/C8kkONSIHQE/",
+              "text": "Living a real-life fairytale 💙🫧🪁",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 21.43
+            },
+            {
+              "id": "C:CvNmlDpImMQ",
+              "date": "2023-07-27",
+              "url": "https://www.instagram.com/p/CvNmlDpImMQ/",
+              "text": "Пока солнце твое светит, пока ходишь по плану.",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 8.52
+            },
+            {
+              "id": "C:CQuEacNFJWH",
+              "date": "2021-06-29",
+              "url": "https://www.instagram.com/p/CQuEacNFJWH/",
+              "text": "#abkhazia#апсны#abkhaziaisabkhazia#странадуши",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 21.7
+            }
+          ],
+          "er": {
+            "min": 7.97,
+            "max": 24.45,
+            "med": 17.03,
+            "avg": 15.91,
+            "n": 11
+          },
+          "likes": {
+            "avg": 55,
+            "med": 59,
+            "n": 11
+          },
+          "comments": {
+            "avg": 4,
+            "med": 4,
+            "n": 13
+          },
+          "views": {
+            "avg": 926,
+            "med": 730,
+            "n": 8
+          }
+        },
+        {
+          "name": "Танцы и латина",
+          "description": "Ролики с танцевальных занятий и вечеринок, самба и латиноамериканские танцы",
+          "count": 4,
+          "share": 15.4,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2015-11-04",
+          "last": "2026-11-06",
+          "items": [
+            {
+              "id": "C:DfZr33jp85T",
+              "date": "2026-11-06",
+              "url": "https://www.instagram.com/p/DfZr33jp85T/",
+              "text": "на самбе у прекрасной @alexis_svi #латина",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 23.08
+            },
+            {
+              "id": "C:B7WR0qyCiwa",
+              "date": "2020-01-15",
+              "url": "https://www.instagram.com/p/B7WR0qyCiwa/",
+              "text": "Ча ча ча 💃🏻 😉 #шокконтент#всемкасабланка",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 32.69
+            },
+            {
+              "id": "C:BjCMuZ-BWeN",
+              "date": "2018-05-21",
+              "url": "https://www.instagram.com/p/BjCMuZ-BWeN/",
+              "text": "Amtsabz ♥️ · #республикатанца BKLYN COSMIC LOVE #республикатанца BKLYN",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 16.76
+            },
+            {
+              "id": "C:9rKljAxMSD",
+              "date": "2015-11-04",
+              "url": "https://www.instagram.com/p/9rKljAxMSD/",
+              "text": "Music",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 59.07
+            }
+          ],
+          "er": {
+            "min": 16.76,
+            "max": 59.07,
+            "med": 27.88,
+            "avg": 32.9,
+            "n": 4
+          },
+          "likes": {
+            "avg": 111,
+            "med": 88,
+            "n": 4
+          },
+          "comments": {
+            "avg": 9,
+            "med": 4,
+            "n": 4
+          },
+          "views": {
+            "avg": 2771,
+            "med": 2771,
+            "n": 1
+          }
+        },
+        {
+          "name": "Разговорные фразы английского",
+          "description": "Короткие уроки с подборками фраз и их переводом для повседневной речи",
+          "count": 3,
+          "share": 11.5,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 2,
+          "warmups": [
+            {
+              "name": "Эксперт",
+              "count": 2,
+              "share": 66.7
+            }
+          ],
+          "first": "2026-11-04",
+          "last": "2026-11-19",
+          "items": [
+            {
+              "id": "C:Df69DsANVXR",
+              "date": "2026-11-19",
+              "url": "https://www.instagram.com/p/Df69DsANVXR/",
+              "text": "Как сказать по-английски «подвези меня»? Give me a lift. Отвези меня куда-то. Take me to. Высади меня. Drop me off. Забери меня откуда-то. Pick me up. И просто ехать будет drive.",
+              "lm": false,
+              "warm": [
+                "Эксперт"
+              ],
+              "linked": true,
+              "er": 13.19
+            },
+            {
+              "id": "C:DfzkS9qp_Zt",
+              "date": "2026-11-16",
+              "url": "https://www.instagram.com/p/DfzkS9qp_Zt/",
+              "text": "#английскийонлайн#английский#english#englishgrammar",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 23.35
+            },
+            {
+              "id": "C:DfUbgWypE6B",
+              "date": "2026-11-04",
+              "url": "https://www.instagram.com/p/DfUbgWypE6B/",
+              "text": "Фразы на английском, которые звучат вежливо, однако токсичны. Поехали. Первая фраза. With all due respect. При всем уважении. Дальше обычно идет обесценивание. Вторая. No offense, but. Без обид, но. Будет обидно. Третья.",
+              "lm": false,
+              "warm": [
+                "Эксперт"
+              ],
+              "linked": true,
+              "er": 30.49
+            }
+          ],
+          "er": {
+            "min": 13.19,
+            "max": 30.49,
+            "med": 23.35,
+            "avg": 22.34,
+            "n": 3
+          },
+          "likes": {
+            "avg": 72,
+            "med": 83,
+            "n": 3
+          },
+          "comments": {
+            "avg": 9,
+            "med": 11,
+            "n": 3
+          },
+          "views": {
+            "avg": 1714,
+            "med": 2296,
+            "n": 3
+          }
+        },
+        {
+          "name": "Городские зарисовки и повседневность",
+          "description": "Виды заведений, вывесок и бытовых сцен без пояснений",
+          "count": 3,
+          "share": 11.5,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2019-06-04",
+          "last": "2025-11-08",
+          "items": [
+            {
+              "id": "C:DQz1DU2jWfM",
+              "date": "2025-11-08",
+              "url": "https://www.instagram.com/p/DQz1DU2jWfM/",
+              "text": "БИСТРО Шашлык Кофе на песке Пиво разливное Холодные напитки Мороженое Кофе чай",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 16.76
+            },
+            {
+              "id": "C:DHBYDxUoKyU",
+              "date": "2025-03-10",
+              "url": "https://www.instagram.com/p/DHBYDxUoKyU/",
+              "text": "К333...",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 11.81
+            },
+            {
+              "id": "C:ByS2GaECAF7",
+              "date": "2019-06-04",
+              "url": "https://www.instagram.com/p/ByS2GaECAF7/",
+              "text": "20 GUTAI Agent Provocateur BRO RESTAURANT BAR KEAVY ATELIE & THAI SPA-7 КРАСОТА GUTAI FOCACCERIA ITALIAN 1984 КРАСИВЫЕ 24 ЧАСА К 157 ТР 190",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 35.99
+            }
+          ],
+          "er": {
+            "min": 11.81,
+            "max": 35.99,
+            "med": 16.76,
+            "avg": 21.52,
+            "n": 3
+          },
+          "likes": {
+            "avg": 72,
+            "med": 55,
+            "n": 3
+          },
+          "comments": {
+            "avg": 6,
+            "med": 6,
+            "n": 3
+          },
+          "views": null
+        },
+        {
+          "name": "Поп-культура и образы",
+          "description": "Перевоплощения и отсылки к сериалам и фильмам, например образ на Хэллоуин",
+          "count": 2,
+          "share": 7.7,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2026-10-30",
+          "last": "2026-10-30",
+          "items": [
+            {
+              "id": "C:DfIlD_hyOcO",
+              "date": "2026-10-30",
+              "url": "https://www.instagram.com/p/DfIlD_hyOcO/",
+              "text": "Helena? Nope. Try again. Catherine.",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 18.41
+            },
+            {
+              "id": "C:DfIjuadFps7",
+              "date": "2026-10-30",
+              "url": "https://www.instagram.com/p/DfIjuadFps7/",
+              "text": "hhv",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 9.34
+            }
+          ],
+          "er": {
+            "min": 9.34,
+            "max": 18.41,
+            "med": 13.88,
+            "avg": 13.88,
+            "n": 2
+          },
+          "likes": {
+            "avg": 45,
+            "med": 45,
+            "n": 2
+          },
+          "comments": {
+            "avg": 6,
+            "med": 6,
+            "n": 2
+          },
+          "views": {
+            "avg": 2269,
+            "med": 2269,
+            "n": 1
+          }
+        }
+      ],
+      "summary": "26 материалов распределились по 5 линиям. Лид-магнит есть в 0.0% материалов. Ещё 1 материалов ни к одной линии не отнесены.",
+      "intro": "Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.",
+      "note": "Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."
+    },
+    "feed_warmups": {
+      "available": true,
+      "total": 26,
+      "rows": [
+        {
+          "key": "niche",
+          "name": "Ниша и проблема",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "expert",
+          "name": "Эксперт",
+          "count": 2,
+          "share": 7.7
+        },
+        {
+          "key": "personality",
+          "name": "Личность",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "product",
+          "name": "Продукт",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "objection",
+          "name": "Возражения",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "none": 24,
+      "lm_only": 0,
+      "summary": "Из 26 публикаций ленты: ниша и проблема — 0, эксперт — 2, личность — 0, продукт — 0, возражения — 0. Не прогревают ни одну строку: 24. Без единой публикации: ниша и проблема, личность, продукт, возражения.",
+      "note": "Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается."
+    }
+  }
+}

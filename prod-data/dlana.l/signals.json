@@ -1,0 +1,138 @@
+{
+  "profile": {
+    "who_element": {
+      "found": true,
+      "quote": "Lana Djikirba SMM IT AI automation\nBusiness analyst, Tinkoff, Doctis, PwC",
+      "source_id": "profile_bio"
+    },
+    "offer_element": {
+      "found": true,
+      "quote": "automation for blogs and businesses",
+      "source_id": "profile_bio"
+    },
+    "subscription_invited": false,
+    "content_function_claimed": false,
+    "service_page": false,
+    "promise": {
+      "found": false,
+      "quote": "",
+      "source_id": ""
+    },
+    "offer_in_bio": true,
+    "bio_numeric_claims": [],
+    "contradiction": "",
+    "links": [],
+    "primary_goal_stated": false
+  },
+  "page": {
+    "addressee": {
+      "designated": true,
+      "only_everyone": false,
+      "category": {
+        "found": true,
+        "quote": "automation for blogs and businesses",
+        "source_id": "profile_bio"
+      },
+      "situation_or_task": {
+        "found": false,
+        "quote": "",
+        "source_id": ""
+      }
+    },
+    "audience_tasks": [
+      {
+        "value": "автоматизация для блогов и бизнеса",
+        "specificity": "generic",
+        "quote": "automation for blogs and businesses",
+        "source_id": "profile_bio"
+      }
+    ],
+    "trust_materials": [
+      {
+        "kind": "experience_evidence",
+        "summary": "бизнес-аналитик в Tinkoff, Doctis, PwC",
+        "quote": "Business analyst, Tinkoff, Doctis, PwC",
+        "source_id": "profile_bio",
+        "relevant_to_offer": false
+      }
+    ],
+    "features": [
+      {
+        "value": "SMM, IT, AI-автоматизация",
+        "specificity": "concrete",
+        "quote": "Lana Djikirba SMM IT AI automation",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "опыт бизнес-аналитика в известных компаниях",
+        "specificity": "concrete",
+        "quote": "Business analyst, Tinkoff, Doctis, PwC",
+        "source_id": "profile_bio"
+      }
+    ],
+    "features_unknown": false,
+    "feature_benefit_pairs": [],
+    "author_presentation": {
+      "level": "role_only",
+      "value": "Имя и указание на род деятельности: SMM, IT, AI-автоматизация, бизнес-аналитик",
+      "quote": "Lana Djikirba SMM IT AI automation\nBusiness analyst, Tinkoff, Doctis, PwC",
+      "source_id": "profile_bio"
+    },
+    "process": {
+      "level": "absent",
+      "steps": [],
+      "missing_transition": "",
+      "quote": "",
+      "source_id": ""
+    }
+  },
+  "offers": {},
+  "content": {
+    "items": [
+      {
+        "source_id": "B-5OdEkFddt",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Искусство и выставки",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "B4Ir-2alZu7",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "Путешествия и личные кадры",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      }
+    ],
+    "questions": []
+  },
+  "highlights": {
+    "folders": []
+  }
+}

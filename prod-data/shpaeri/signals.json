@@ -1,0 +1,1816 @@
+{
+  "profile": {
+    "who_element": {
+      "found": true,
+      "quote": "ALEXANDRA SHPAER 🇬🇧🇨🇳🇷🇺 ⚡️Co owner, interpreter, experience creator, local expert & more😅",
+      "source_id": "profile_bio"
+    },
+    "offer_element": {
+      "found": true,
+      "quote": "Co owner, interpreter, experience creator, local expert & more",
+      "source_id": "profile_bio"
+    },
+    "subscription_invited": false,
+    "content_function_claimed": false,
+    "service_page": false,
+    "promise": {
+      "found": false,
+      "quote": "",
+      "source_id": ""
+    },
+    "offer_in_bio": false,
+    "bio_numeric_claims": [],
+    "contradiction": "",
+    "links": [],
+    "primary_goal_stated": false
+  },
+  "page": {
+    "addressee": {
+      "designated": true,
+      "only_everyone": false,
+      "category": {
+        "found": true,
+        "quote": "The best ice in Lisbon and the Algarve🧊  At @iceology.pt we believe every cube should elevate the experience, because in hospitality quality is not optional, it is everything",
+        "source_id": "DNRicjEou_b"
+      },
+      "situation_or_task": {
+        "found": true,
+        "quote": "If you're our client (or want to be 😉) and would like some samples, let us know!",
+        "source_id": "17961035426810308"
+      }
+    },
+    "audience_tasks": [
+      {
+        "value": "Найти поставщика качественного льда для баров и мероприятий",
+        "specificity": "concrete",
+        "quote": "If you forgot about Ice🧊 we supply ice all across Portugal @iceology.pt",
+        "source_id": "18071229941180022"
+      },
+      {
+        "value": "Заказать ледяной декор для своего события",
+        "specificity": "concrete",
+        "quote": "We made this ice decor today 🧊 you can order one for your event too",
+        "source_id": "18071229941180022"
+      },
+      {
+        "value": "Интересно и просто провести день в путешествии по Алгарве",
+        "specificity": "concrete",
+        "quote": "Our quests make traveling easy and fun. Simple, engaging, and full of emotion. The perfect way to spend a bright, carefree day.",
+        "source_id": "DQNYjJ2CEQH"
+      },
+      {
+        "value": "Собрать свежие томаты прямо с поля",
+        "specificity": "concrete",
+        "quote": "Come over, enjoy the day and pick your own straight from the field 🌿",
+        "source_id": "DO18TEGjIa5"
+      },
+      {
+        "value": "Организовать день рождения, который запомнится",
+        "specificity": "concrete",
+        "quote": "Maybe the best birthdays aren’t the most expensive ones.  They’re the ones that become stories.  DM me if you want the location. ✨",
+        "source_id": "DZ3p2YYIqQ2"
+      },
+      {
+        "value": "Найти клиентов при переезде в другую страну",
+        "specificity": "concrete",
+        "quote": "В связи с частичным переездом, появляется паника, а как найти клиентов?",
+        "source_id": "CaZvpwjMWyJ"
+      },
+      {
+        "value": "Изменить свою жизнь и добиться успеха",
+        "specificity": "generic",
+        "quote": "Все же хотят успешный успех?  Инструкция прилагается👌🏼  Как изменить свою жизнь и себя",
+        "source_id": "CXZ126LooKs"
+      },
+      {
+        "value": "Заработать на знании китайского языка",
+        "specificity": "concrete",
+        "quote": "Самый перспективный язык в мире - китайский!",
+        "source_id": "CUim49wIahX"
+      }
+    ],
+    "trust_materials": [
+      {
+        "kind": "work_example",
+        "summary": "ледяной декор для Palacio do Grilo",
+        "quote": "Have a looook! our latest decoration for 📍PALACIO DO GRILO",
+        "source_id": "18071229941180022",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "благодарность клиента за оперативную доставку льда",
+        "quote": "Hi Alex! I want to thank you for coming so promptly with the ice. (I know how busy you are!) For what I've checked, all the ice is spot on!",
+        "source_id": "18071229941180022",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "review",
+        "summary": "клиент доверяет и имеет рекомендации о продукте",
+        "quote": "I trust and I have good recommendations about your produts",
+        "source_id": "18071229941180022",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "demonstration",
+        "summary": "крупнейший прозрачный ледяной блок на Lisbon Bar Show",
+        "quote": "On the second day, we placed the largest crystal-clear ice block we have ever produced right at the entrance of the event.",
+        "source_id": "DY-ktqKNzlG",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "case",
+        "summary": "ледяная инсталляция Infinite Margarita на выставке",
+        "quote": "Over the course of the exhibition, we showcased our range of premium ice products and unveiled a unique ice installation — the Infinite Margarita ice block.",
+        "source_id": "DY-ktqKNzlG",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "case",
+        "summary": "организация международного театрального фестиваля",
+        "quote": "Behind the curtains: \t•\t3 years of curating international talent \t•\t6+ months of strategic planning \t•\tGovernment collaborations & official support \t•\tA top-tier international jury",
+        "source_id": "DJChceIou9X",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "work_example",
+        "summary": "организация дня рождения с командой подрядчиков",
+        "quote": "Event organizer: @breathing_and_teaching_pt @shpaeri",
+        "source_id": "DF08LZaoGke",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "работа на мероприятии Ferrari в хосписити",
+        "quote": "The next day, I found myself at a Ferrari event, making sure one small but essential part of the guest experience came together.",
+        "source_id": "DbUeAYXiLnU",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "работа в команде TEDx Marvila",
+        "quote": "Being part of TEDx Marvilla was an amazing experience - not just the event itself, but the opportunity to work with such a talented and driven team.",
+        "source_id": "DHN08TFIRBk",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "8 лет изучения китайского, работа с клиентами",
+        "quote": "8 лет обучения и потраченных ~700к без учёта поездок по учёбе и путешествий, и я ещё не закончила 🤪",
+        "source_id": "CUim49wIahX",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "experience_evidence",
+        "summary": "переводы, экскурсии, консультации и сопровождение бизнеса",
+        "quote": "💰Консультации «чтобы бизнесмена/ магазин не кинули» от 15к 💰Дальнейшее сопровождение от 100-150к/мес 💰Помощь в организации выставки",
+        "source_id": "CUim49wIahX",
+        "relevant_to_offer": true
+      },
+      {
+        "kind": "work_example",
+        "summary": "свежесобранные томаты с собственной плантации",
+        "quote": "Finally tomato season! 🍅 Our plantation is full of fresh, juicy tomatoes.",
+        "source_id": "DO18TEGjIa5",
+        "relevant_to_offer": true
+      }
+    ],
+    "features": [
+      {
+        "value": "Поставка льда по всей Португалии",
+        "specificity": "concrete",
+        "quote": "If you forgot about Ice🧊 we supply ice all across Portugal @iceology.pt",
+        "source_id": "18071229941180022"
+      },
+      {
+        "value": "Изготовление всех видов ледяного декора, скульптур и фигур",
+        "specificity": "concrete",
+        "quote": "We create all kinds of ice decore sculptures, figures, and more🧊",
+        "source_id": "18071229941180022"
+      },
+      {
+        "value": "Работа с алкогольными брендами и коллаборации, логотип клиента во льду",
+        "specificity": "concrete",
+        "quote": "And work with alcohol brands and collaborations Here can be your logo",
+        "source_id": "18071229941180022"
+      },
+      {
+        "value": "Квест-экскурсия как новый формат знакомства с Алгарве",
+        "specificity": "concrete",
+        "quote": "Welcome to Algarve Mystery Quest, a new way to explore the Algarve 🇵🇹",
+        "source_id": "DQNYjJ2CEQH"
+      },
+      {
+        "value": "Сбор томатов самостоятельно прямо с поля плантации",
+        "specificity": "concrete",
+        "quote": "Come over, enjoy the day and pick your own straight from the field 🌿",
+        "source_id": "DO18TEGjIa5"
+      },
+      {
+        "value": "Подход к событиям через эмоциональные пики и истории",
+        "specificity": "concrete",
+        "quote": "we remember the emotional peaks",
+        "source_id": "DZ3p2YYIqQ2"
+      },
+      {
+        "value": "Внимание к сотням мелких деталей за кулисами события",
+        "specificity": "concrete",
+        "quote": "every great event is built on hundreds of small details and the people who quietly make them happen",
+        "source_id": "DbUeAYXiLnU"
+      },
+      {
+        "value": "Качество как безусловное требование в хосписити",
+        "specificity": "generic",
+        "quote": "because in hospitality quality is not optional, it is everything",
+        "source_id": "DNRicjEou_b"
+      },
+      {
+        "value": "Владение китайским, английским, русским; мультиязычность",
+        "specificity": "concrete",
+        "quote": "ALEXANDRA SHPAER 🇬🇧🇨🇳🇷🇺",
+        "source_id": "profile_bio"
+      },
+      {
+        "value": "Совладелец нескольких проектов, переводчик, локальный эксперт",
+        "specificity": "concrete",
+        "quote": "⚡️Co owner, interpreter, experience creator, local expert & more😅",
+        "source_id": "profile_bio"
+      }
+    ],
+    "features_unknown": false,
+    "feature_benefit_pairs": [
+      {
+        "feature": "Премиальный лёд Iceology",
+        "benefit": "Каждый кубик усиливает впечатление гостя, напитки становятся незабываемыми",
+        "link_explained": true,
+        "quote": "we believe every cube should elevate the experience, because in hospitality quality is not optional, it is everything",
+        "source_id": "DNRicjEou_b"
+      },
+      {
+        "feature": "Ледяной декор на заказ с логотипом",
+        "benefit": "Бренд клиента присутствует на мероприятии",
+        "link_explained": false,
+        "quote": "And work with alcohol brands and collaborations Here can be your logo",
+        "source_id": "18071229941180022"
+      },
+      {
+        "feature": "Формат квеста",
+        "benefit": "Путешествие становится лёгким и весёлым, день проходит беззаботно",
+        "link_explained": true,
+        "quote": "Our quests make traveling easy and fun. Simple, engaging, and full of emotion. The perfect way to spend a bright, carefree day.",
+        "source_id": "DQNYjJ2CEQH"
+      },
+      {
+        "feature": "Событие, построенное на эмоциональном пике, а не на дороговизне",
+        "benefit": "Праздник запоминается и превращается в историю",
+        "link_explained": true,
+        "quote": "nobody will remember the menu from this birthday. But we’ll definitely remember ending up covered in black mud, laughing like kids",
+        "source_id": "DZ3p2YYIqQ2"
+      },
+      {
+        "feature": "Сбор томатов самому с поля",
+        "benefit": "Свежие томаты на столе и приятно проведённый день",
+        "link_explained": true,
+        "quote": "There is the perfect day to pick up some fresh tomatoes for your table. And you are always welcome to join us to pick up straight from the field.",
+        "source_id": "DO18TEGjIa5"
+      },
+      {
+        "feature": "Знание английского/китайского при переезде",
+        "benefit": "Не будет проблем с поиском клиентов на новом рынке",
+        "link_explained": false,
+        "quote": "Поздравляю, у вас не будет проблем если вы знаете английский🎉",
+        "source_id": "CaZvpwjMWyJ"
+      }
+    ],
+    "author_presentation": {
+      "level": "substantive",
+      "value": "Александра Шпаер — совладелец, переводчик, создатель впечатлений и локальный эксперт в Лиссабоне/Алгарве; ведёт проекты Iceology, King Tomatoes, Algarve Quest, Event Algarve; опыт в hospitality, организации фестивалей и мероприятий, 8 лет китайского языка",
+      "quote": "📍Lisbon | Algarve\n⚡️Co owner, interpreter, experience creator, local expert & more😅\n@kingtomatoes.ecopt\n@iceology.pt\n@algarve_quest\n@event_algarve",
+      "source_id": "profile_bio"
+    },
+    "process": {
+      "level": "partial",
+      "steps": [
+        "Организация фестиваля: 3 года отбора международных участников",
+        "6+ месяцев стратегического планирования",
+        "Сотрудничество с государственными органами и официальная поддержка",
+        "Международное жюри",
+        "Команда, реализующая проект",
+        "Для льда: производство ледяных блоков/декора и поставка по Португалии",
+        "Для фермы: приехать на плантацию и собрать томаты с поля"
+      ],
+      "missing_transition": "Не объяснено, из чего состоит сам квест Algarve Mystery Quest и как проходит работа с клиентом по организации мероприятия — от обращения до проведения события",
+      "quote": "Behind the curtains: \t•\t3 years of curating international talent \t•\t6+ months of strategic planning \t•\tGovernment collaborations & official support \t•\tA top-tier international jury \t•\tA dream team who made it all happen",
+      "source_id": "DJChceIou9X"
+    }
+  },
+  "offers": {
+    "offers": [
+      {
+        "offer_id": "algarve_mystery_quest",
+        "benefit": {
+          "level": "generic",
+          "value": "Квесты делают путешествие лёгким и увлекательным, новый способ исследовать Алгарве и провести беззаботный день",
+          "quote": "Our quests make traveling easy and fun. Simple, engaging, and full of emotion. The perfect way to spend a bright, carefree day.",
+          "source_id": "DQNYjJ2CEQH",
+          "gap": "Не названо, что именно участник получает: какие задачи решает квест, какие места увидит, сколько длится, какой итог/эмоция подкреплена деталями"
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "Ready for an adventure? See you on the next quest🔥😱",
+          "source_id": "DQNYjJ2CEQH"
+        },
+        "channel": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Формат и сценарий квеста (как проходит, что делают участники)",
+              "reason": "Покупается опыт — без описания механики непонятно, что именно происходит"
+            },
+            {
+              "element": "Маршрут и локации в Алгарве",
+              "reason": "Экскурсионный продукт привязан к конкретным местам"
+            },
+            {
+              "element": "Длительность",
+              "reason": "Турист планирует день, время прохождения — базовый параметр"
+            },
+            {
+              "element": "Состав участников (индивидуально/группа, возраст, дети)",
+              "reason": "Определяет пригодность опыта для покупателя"
+            },
+            {
+              "element": "Язык проведения",
+              "reason": "Квест в иностранной стране требует указания языка материалов/сопровождения"
+            },
+            {
+              "element": "Что входит (гид, материалы, транспорт, приложение)",
+              "reason": "Нужно понимать, что предоставляется, а что покупатель обеспечивает сам"
+            },
+            {
+              "element": "Даты/расписание и способ записи",
+              "reason": "Для участия нужно знать, когда проводится и как попасть"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "География — Алгарве",
+              "quote": "Welcome to Algarve Mystery Quest, a new way to explore the Algarve 🇵🇹",
+              "source_id": "DQNYjJ2CEQH"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "Не описаны формат прохождения квеста, маршрут/локации, длительность и что входит в участие"
+        },
+        "cta": [
+          {
+            "quote": "Ready for an adventure? See you on the next quest🔥😱",
+            "source_id": "DQNYjJ2CEQH",
+            "action": "Присоединиться к следующему квесту",
+            "channel": "не указан",
+            "types": [
+              "purchase_or_booking"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "iceology_ice",
+        "benefit": {
+          "level": "generic",
+          "value": "Лёд «поднимает» впечатление гостя, делает напиток незабываемым, качество в гостеприимстве — всё",
+          "quote": "we believe every cube should elevate the experience, because in hospitality quality is not optional, it is everything",
+          "source_id": "DNRicjEou_b",
+          "gap": "Не названо конкретное свойство или решаемая задача (прозрачность, медленное таяние, отсутствие разбавления напитка, сохранение подачи), только общее «elevate the experience»"
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "you can order one for your event too",
+          "source_id": "18071229941180022"
+        },
+        "channel": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Виды продукции (кубы, блоки, скульптуры, фигуры)",
+              "reason": "Поставка товара требует перечня позиций ассортимента"
+            },
+            {
+              "element": "Размеры/форматы и объёмы поставки",
+              "reason": "Бар или организатор события заказывает лёд по объёму и форме"
+            },
+            {
+              "element": "География и условия доставки/поставки",
+              "reason": "Скоропортящийся товар — важно, куда и как везут"
+            },
+            {
+              "element": "Возможность кастомизации (логотип, индивидуальная форма)",
+              "reason": "Заявлены брендовые коллаборации — нужно понимать, что именно кастомизируется"
+            },
+            {
+              "element": "Сроки изготовления/заказа",
+              "reason": "Ледяные инсталляции делаются под дату мероприятия"
+            },
+            {
+              "element": "Условия хранения/подачи на площадке",
+              "reason": "Лёд требует логистики и хранения, это часть поставки"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Виды продукции",
+              "quote": "We create all kinds of ice decore sculptures, figures, and more🧊",
+              "source_id": "18071229941180022"
+            },
+            {
+              "element": "География поставки",
+              "quote": "If you forgot about Ice🧊 we supply ice all across Portugal",
+              "source_id": "18071229941180022"
+            },
+            {
+              "element": "Кастомизация с логотипом бренда",
+              "quote": "And work with alcohol brands and collaborations Here can be your logo",
+              "source_id": "18071229941180022"
+            },
+            {
+              "element": "Премиальные позиции и инсталляции",
+              "quote": "we showcased our range of premium ice products and unveiled a unique ice installation — the Infinite Margarita ice block",
+              "source_id": "DY-ktqKNzlG"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "Нет размеров, объёмов и форматов поставки, условий и сроков доставки/изготовления заказа"
+        },
+        "cta": [
+          {
+            "quote": "you can order one for your event too",
+            "source_id": "18071229941180022",
+            "action": "Заказать ледяной декор на своё мероприятие",
+            "channel": "не указан",
+            "types": [
+              "product_enquiry",
+              "purchase_or_booking"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "kingtomatoes_farm",
+        "benefit": {
+          "level": "concrete",
+          "value": "Получить свежие томаты прямо с поля на свой стол и провести день на плантации, собирая их самому",
+          "quote": "There is the perfect day to pick up some fresh tomatoes for your table. And you are always welcome to join us to pick up straight from the field.",
+          "source_id": "DO18TEGjIa5",
+          "gap": ""
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "Come over, enjoy the day and pick your own straight from the field 🌿",
+          "source_id": "DO18TEGjIa5"
+        },
+        "channel": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Адрес/местоположение плантации",
+              "reason": "Посещение фермы невозможно без указания, куда приезжать"
+            },
+            {
+              "element": "Время работы и сезон",
+              "reason": "Сбор урожая ограничен сезоном и часами приёма гостей"
+            },
+            {
+              "element": "Что входит в визит (сбор, тара, объём, покупка на вес)",
+              "reason": "Агротуризм с самосбором требует правил: сколько можно собрать и как оформляется"
+            },
+            {
+              "element": "Сорта/ассортимент томатов",
+              "reason": "Товарная часть предложения — что именно собирают и покупают"
+            },
+            {
+              "element": "Условия заказа/оптовой поставки и образцов",
+              "reason": "Упомянуты клиенты и сэмплы — нужно понимать формат сотрудничества"
+            },
+            {
+              "element": "Нужна ли предварительная запись",
+              "reason": "Доступ на поле обычно регламентирован"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Ассортимент и состояние товара",
+              "quote": "Our plantation is full of fresh, juicy tomatoes.",
+              "source_id": "DO18TEGjIa5"
+            },
+            {
+              "element": "Формат визита — самостоятельный сбор с поля",
+              "quote": "Come over, enjoy the day and pick your own straight from the field 🌿",
+              "source_id": "DO18TEGjIa5"
+            },
+            {
+              "element": "Возможность получить образцы для клиентов",
+              "quote": "If you're our client (or want to be 😉) and would like some samples, let us know!",
+              "source_id": "17961035426810308"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "Нет адреса плантации, часов/дат приёма гостей и правил самосбора (объём, тара, нужна ли запись)"
+        },
+        "cta": [
+          {
+            "quote": "Come over, enjoy the day and pick your own straight from the field 🌿",
+            "source_id": "DO18TEGjIa5",
+            "action": "Приехать на плантацию и собрать томаты",
+            "channel": "не указан",
+            "types": [
+              "purchase_or_booking"
+            ]
+          },
+          {
+            "quote": "If you're our client (or want to be 😉) and would like some samples, let us know!",
+            "source_id": "17961035426810308",
+            "action": "Запросить образцы продукции",
+            "channel": "не указан",
+            "types": [
+              "product_enquiry"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "event_organization",
+        "benefit": {
+          "level": "generic",
+          "value": "Событие запомнится как история и эмоциональный пик, а не как дорогой банкет",
+          "quote": "Maybe the best birthdays aren’t the most expensive ones.  They’re the ones that become stories.",
+          "source_id": "DZ3p2YYIqQ2",
+          "gap": "Не названо, какую задачу организатор снимает с клиента и какой конкретный результат получает заказчик (формат, масштаб, зона ответственности)"
+        },
+        "price": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": true,
+          "quote": "DM me if you want the location. ✨",
+          "source_id": "DZ3p2YYIqQ2"
+        },
+        "channel": {
+          "found": true,
+          "quote": "DM me if you want the location. ✨",
+          "source_id": "DZ3p2YYIqQ2"
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Перечень услуг/этапов (концепция, планирование, площадка, подрядчики, координация в день события)",
+              "reason": "Услуга организации события покупается как набор работ"
+            },
+            {
+              "element": "Типы мероприятий, которые берут в работу",
+              "reason": "Дни рождения, фестивали, корпоративы — разные процессы и зоны ответственности"
+            },
+            {
+              "element": "Зона ответственности организатора и подрядчиков",
+              "reason": "Клиенту важно знать, что делает команда, а что он сам"
+            },
+            {
+              "element": "Сроки подготовки",
+              "reason": "Событие требует планирования заранее, это часть условий"
+            },
+            {
+              "element": "География проведения",
+              "reason": "Организация привязана к локации (Лиссабон/Алгарве)"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Состав команды и подрядчиков на мероприятии",
+              "quote": "Event organizer: @breathing_and_teaching_pt @shpaeri  Location: @facultet.school  Dress: @hhmaison.pt  Decor: @eclair.deco  Catering: @mamavera_lisbon_catering",
+              "source_id": "DF08LZaoGke"
+            },
+            {
+              "element": "Этапы подготовки и сроки на примере фестиваля",
+              "quote": "3 years of curating international talent \t•\t6+ months of strategic planning \t•\tGovernment collaborations & official support",
+              "source_id": "DJChceIou9X"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "Нет описания самой услуги как пакета: какие работы берёт на себя организатор, какие типы мероприятий и в каком объёме"
+        },
+        "cta": [
+          {
+            "quote": "DM me if you want the location. ✨",
+            "source_id": "DZ3p2YYIqQ2",
+            "action": "Написать в Direct, чтобы узнать локацию",
+            "channel": "Direct (DM)",
+            "types": [
+              "product_enquiry"
+            ]
+          },
+          {
+            "quote": "Already looking forward to next year. Who’s joining? 🚀🔥",
+            "source_id": "DHN08TFIRBk",
+            "action": "Ответить, кто присоединится в следующем году",
+            "channel": "комментарии",
+            "types": [
+              "interaction"
+            ]
+          },
+          {
+            "quote": "Share your thoughts below 🙌🏼",
+            "source_id": "DATwhcOIe-H",
+            "action": "Поделиться мнением в комментариях",
+            "channel": "комментарии",
+            "types": [
+              "interaction"
+            ]
+          }
+        ]
+      },
+      {
+        "offer_id": "china_market_services",
+        "benefit": {
+          "level": "concrete",
+          "value": "Сопровождение и консультации, чтобы бизнесмена или магазин не обманули при работе с Китаем, перевод рекламы/витрин и программ оборудования, экскурсии для туристов",
+          "quote": "💰Консультации «чтобы бизнесмена/ магазин не кинули» от 15к",
+          "source_id": "CUim49wIahX",
+          "gap": ""
+        },
+        "price": {
+          "found": true,
+          "quote": "💰Туристы 10к за экскурсию + 10к чай  💰Консультации «чтобы бизнесмена/ магазин не кинули» от 15к 💰Дальнейшее сопровождение от 100-150к/мес",
+          "source_id": "CUim49wIahX"
+        },
+        "price_request_instruction": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "price_by_request_only": false,
+        "target_action": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "channel": {
+          "found": false,
+          "quote": "",
+          "source_id": ""
+        },
+        "composition": {
+          "required_elements": [
+            {
+              "element": "Перечень услуг (перевод, сопровождение, консультации, экскурсии, помощь с выставками)",
+              "reason": "Услуга покупается как конкретный вид работы"
+            },
+            {
+              "element": "Формат и объём работы (устно/письменно, онлайн/на месте, количество часов/дней)",
+              "reason": "Переводческое сопровождение тарифицируется по формату и времени"
+            },
+            {
+              "element": "Языковые пары и направления",
+              "reason": "Клиенту важно, с какими языками ведётся работа"
+            },
+            {
+              "element": "География оказания (Китай, Россия, Португалия)",
+              "reason": "Сопровождение и экскурсии привязаны к месту"
+            },
+            {
+              "element": "Квалификация/опыт исполнителя",
+              "reason": "Для переводческих и консультационных услуг подтверждение компетенции — часть состава"
+            },
+            {
+              "element": "Порядок работы и сроки",
+              "reason": "Нужно понимать, как организуется заказ и сопровождение"
+            }
+          ],
+          "found_elements": [
+            {
+              "element": "Перечень услуг",
+              "quote": "💰перевод реклам/ витрин  💰ДЛТ оч мало- 30к 💰Туристы 10к за экскурсию + 10к чай  💰Консультации «чтобы бизнесмена/ магазин не кинули» от 15к 💰Дальнейшее сопровождение от 100-150к/мес 💰Помощь в организации выставки",
+              "source_id": "CUim49wIahX"
+            },
+            {
+              "element": "Квалификация/опыт",
+              "quote": "8 лет обучения и потраченных ~700к без учёта поездок по учёбе и путешествий, и я ещё не закончила 🤪",
+              "source_id": "CUim49wIahX"
+            },
+            {
+              "element": "Пример работы",
+              "quote": "Возьмём пример завод консервных банок загородом в Питере. Оборудование которое печатает банки пришло все на китайском - перевод программы",
+              "source_id": "CUim49wIahX"
+            }
+          ],
+          "any_description": true,
+          "missing_essential": "Нет формата и объёма услуги (онлайн/на месте, сколько часов/дней), порядка работы и того, что именно входит в сопровождение"
+        },
+        "cta": []
+      }
+    ]
+  },
+  "content": {
+    "items": [
+      {
+        "source_id": "DbUeAYXiLnU",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "The next day, I found myself at a Ferrari event, making sure one small but essential part of the guest experience came together.",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Working in hospitality has taught me that every great event is built on hundreds of small details and the people who quietly make them happen.",
+            "target": ""
+          }
+        ],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": true,
+          "whose": "author",
+          "point_a": false,
+          "actions": true,
+          "outcome": true,
+          "outcome_concrete": false,
+          "quote": "I was waiting for my flight in Barcelona when I got an unexpected call💥 The next day, I found myself at a Ferrari event, making sure one small but essential part of the guest experience came together."
+        }
+      },
+      {
+        "source_id": "DZ3p2YYIqQ2",
+        "related_to_offer": true,
+        "functions": [
+          "audience_task",
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "nobody will remember the menu from this birthday. But we’ll definitely remember ending up covered in black mud, laughing like kids",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Thomas Gilovich from Cornell found something similar: experiences create more lasting happiness than things.",
+            "target": ""
+          },
+          {
+            "type": "objection",
+            "subtype": "",
+            "quote": "Maybe the best birthdays aren’t the most expensive ones.",
+            "target": ""
+          }
+        ],
+        "line": "«Впечатления и жизнь в Алгарве/Лиссабоне»",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DY-ktqKNzlG",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation",
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Over the course of the exhibition, we showcased our range of premium ice products and unveiled a unique ice installation — the Infinite Margarita ice block.",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "we showcased our range of premium ice products and unveiled a unique ice installation — the Infinite Margarita ice block",
+            "target": "paid_product"
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Today we keep industry really cold because we know everything about ice.",
+            "target": ""
+          }
+        ],
+        "line": "«Свои проекты в Португалии»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": true,
+          "whose": "author",
+          "point_a": false,
+          "actions": true,
+          "outcome": true,
+          "outcome_concrete": false,
+          "quote": "On the second day, we placed the largest crystal-clear ice block we have ever produced right at the entrance of the event."
+        }
+      },
+      {
+        "source_id": "DQNYjJ2CEQH",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation"
+        ],
+        "duplicate_of": "",
+        "quote": "Welcome to Algarve Mystery Quest, a new way to explore the Algarve 🇵🇹 Our quests make traveling easy and fun.",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Our quests make traveling easy and fun. Simple, engaging, and full of emotion. The perfect way to spend a bright, carefree day.",
+            "target": "paid_product"
+          }
+        ],
+        "line": "«Свои проекты в Португалии»",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DO18TEGjIa5",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation",
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Our plantation is full of fresh, juicy tomatoes. Come over, enjoy the day and pick your own straight from the field 🌿",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "And you are always welcome to join us to pick up straight from the field. Join us!",
+            "target": "paid_product"
+          }
+        ],
+        "line": "«Свои проекты в Португалии»",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DNRicjEou_b",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation"
+        ],
+        "duplicate_of": "",
+        "quote": "At @iceology.pt we believe every cube should elevate the experience",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "The best ice in Lisbon and the Algarve🧊",
+            "target": "paid_product"
+          },
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "because in hospitality quality is not optional, it is everything",
+            "target": ""
+          }
+        ],
+        "line": "«Свои проекты в Португалии»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DJChceIou9X",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Let me take you backstage: • 3 years of curating international talent • 6+ months of strategic planning • Government collaborations & official support",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "A dream team who made it all happen • Daily chaos met with passion, vision, and (lots of) coffee",
+            "target": ""
+          }
+        ],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": true,
+          "whose": "author",
+          "point_a": false,
+          "actions": true,
+          "outcome": true,
+          "outcome_concrete": false,
+          "quote": "For 7 magical days, audiences were immersed in breathtaking performances from professional theatre companies around the globe... Full houses. Endless applause."
+        }
+      },
+      {
+        "source_id": "DH5Sl4Moe60",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Being part of @lisbon__insiders means being where the future of hospitality is shaped.",
+            "target": ""
+          }
+        ],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DHN08TFIRBk",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Being part of TEDx Marvilla was an amazing experience - not just the event itself, but the opportunity to work with such a talented and driven team.",
+            "target": ""
+          }
+        ],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DG0V8lqtquo",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Thanks to my @toastmastersofficial presidency in Zurich, my coaching by @iamdanram, the countless times I gave public trainings and speeches with @urbntiger_com, I now feel confident enough and ready to be on the big stage.",
+            "target": ""
+          }
+        ],
+        "line": "«Мышление, мотивация и страхи»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DF08LZaoGke",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Event organizer: @breathing_and_teaching_pt @shpaeri",
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "Decor: @eclair.deco Catering: @mamavera_lisbon_catering Pastry: @_best_pastry_only_ Music show: @sherryberryduet Dj: @antonsence Entertainment: @see_slep",
+            "target": "paid_product"
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Beautiful Doutora Mariia’s @doutora_mariia Birthday Party😍",
+            "target": ""
+          }
+        ],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": true,
+          "whose": "client",
+          "point_a": false,
+          "actions": true,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": "Beautiful Doutora Mariia’s @doutora_mariia Birthday Party😍 Event organizer: @breathing_and_teaching_pt @shpaeri"
+        }
+      },
+      {
+        "source_id": "DBprhp5In23",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "DATwhcOIe-H",
+        "related_to_offer": true,
+        "functions": [
+          "demonstration"
+        ],
+        "duplicate_of": "",
+        "quote": "Dive into the world of cinema with renowned concept artist Jama🤩🎥",
+        "warmups": [],
+        "line": "«Закулисье мероприятий»",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C9vi8qJoEsJ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C9imLNPIkDE",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "«Впечатления и жизнь в Алгарве/Лиссабоне»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C6PISeoL_3l",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C3oBX1Ro53I",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Birthday or how to spend perfect weekend in Paris 🎉",
+            "target": ""
+          }
+        ],
+        "line": "«Впечатления и жизнь в Алгарве/Лиссабоне»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "C1sbless8-3",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "Cu2r8zVomIr",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "So sandy cuz only ocean can refresh my mind after hard work 🤪",
+            "target": ""
+          }
+        ],
+        "line": "«Впечатления и жизнь в Алгарве/Лиссабоне»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CtU2NSeIPQf",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "«Впечатления и жизнь в Алгарве/Лиссабоне»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CsSSUK9IxsA",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Hey new life! Now im living in Portugal…. I’ve spend 2 years in Portugal to find my way…",
+            "target": ""
+          }
+        ],
+        "line": "«Переезд и построение дела за границей»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CaZvpwjMWyJ",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "В связи с частичным переездом, появляется паника, а как найти клиентов?",
+            "target": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Анализ занимает 90% моей работы. Сейчас я изучаю новый для себя рынок, «богатый» на выбор пустых ниш в которых не хватает специалистов.",
+            "target": ""
+          }
+        ],
+        "line": "«Переезд и построение дела за границей»",
+        "lead_magnet": false,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CaPRnd-AHIP",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Момент принятия решения, который определит воспользуешься ты этой удачей или нет🤷🏼‍♀️",
+            "target": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Да, мне сопутствует удача, и действительно судьба благосклонна.",
+            "target": ""
+          }
+        ],
+        "line": "«Мышление, мотивация и страхи»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CYhh1kJBjd6",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "First working day. Still in 🛏 or 👩🏼‍💻? Для фрилансера лучшее решение - совместить )",
+            "target": ""
+          }
+        ],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CX9kx5Oob8H",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Психологически человек даже утром не может проснуться на нелюбимую работу или дела.",
+            "target": ""
+          }
+        ],
+        "line": "«Мышление, мотивация и страхи»",
+        "lead_magnet": true,
+        "cta": true,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CXgiK8JIG2w",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CXbfewoI5k3",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Наши родители верят что все плохо, дорого, трудно, инвестиции опасно, профессию только такую....",
+            "target": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Поехав в Португалию никто не верил что можно начать делать что-то , да ещё и в другой стране 😱",
+            "target": ""
+          }
+        ],
+        "line": "«Мышление, мотивация и страхи»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CXZ126LooKs",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "niche",
+            "subtype": "",
+            "quote": "Мы все боимся неизвестности. Что будет, как будет, а сработает, получится? - ГЛАВНЫЙ СТРАХ ВСЕХ МОИХ КЛИЕНТОВ",
+            "target": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "В начале года, прописав чёткую стратегию своей работы, я не осознавала насколько это РАБОТАЕТ",
+            "target": ""
+          }
+        ],
+        "line": "«Мышление, мотивация и страхи»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CWUAujxIL_7",
+        "related_to_offer": false,
+        "functions": [],
+        "duplicate_of": "",
+        "quote": "",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "H- for Hennessy Have done aw advertisement for 💔",
+            "target": ""
+          }
+        ],
+        "line": "",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      },
+      {
+        "source_id": "CUim49wIahX",
+        "related_to_offer": true,
+        "functions": [
+          "product_explanation"
+        ],
+        "duplicate_of": "",
+        "quote": "💰Консультации «чтобы бизнесмена/ магазин не кинули» от 15к 💰Дальнейшее сопровождение от 100-150к/мес 💰Помощь в организации выставки",
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "8 лет обучения и потраченных ~700к без учёта поездок по учёбе и путешествий, и я ещё не закончила 🤪",
+            "target": ""
+          },
+          {
+            "type": "product",
+            "subtype": "",
+            "quote": "💰перевод реклам/ витрин 💰ДЛТ оч мало- 30к 💰Туристы 10к за экскурсию + 10к чай",
+            "target": "paid_product"
+          }
+        ],
+        "line": "«Языки и профессия переводчика»",
+        "lead_magnet": false,
+        "cta": false,
+        "case": {
+          "is_case": false,
+          "whose": "",
+          "point_a": false,
+          "actions": false,
+          "outcome": false,
+          "outcome_concrete": false,
+          "quote": ""
+        }
+      }
+    ],
+    "questions": [
+      {
+        "text": "Где находится томатная ферма?",
+        "origin_quote": "Where is this Alex?",
+        "origin_source_id": "DO18TEGjIa5",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      },
+      {
+        "text": "Что планируется дальше (какое следующее мероприятие)?",
+        "origin_quote": "I couldn’t come this time, but heard rave reviews! 👏 What are you planning next?",
+        "origin_source_id": "DATwhcOIe-H",
+        "about_price_or_composition": false,
+        "answer_status": "none",
+        "answer_quote": "",
+        "answer_source_id": "",
+        "missing_parts": ""
+      }
+    ]
+  },
+  "highlights": {
+    "folders": [
+      {
+        "id": "18071229941180022",
+        "title": "🧊",
+        "summary": "Витрина проекта Iceology: ледяные декорации и скульптуры для мероприятий, поставки льда по Португалии, коллаборации с алкогольными брендами и скриншоты сообщений от заказчиков.",
+        "reviews": [
+          {
+            "kind": "review",
+            "quote": "Hi Alex! I want to thank you for coming so promptly with the ice. (I know how busy you are!) For what I've checked, all the ice is spot on!",
+            "point_a": false,
+            "actions": false,
+            "outcome": true,
+            "outcome_concrete": false
+          },
+          {
+            "kind": "review",
+            "quote": "I trust and I have good recommendations about your produts",
+            "point_a": false,
+            "actions": false,
+            "outcome": false,
+            "outcome_concrete": false
+          }
+        ],
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "We create all kinds of ice decore sculptures, figures, and more🧊 @iceology.pt",
+            "belief": "лёд — расходник, который везде одинаковый → лёд бывает отдельным продуктом: декор, скульптуры, фигуры под конкретное событие",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "If you forgot about Ice🧊 we supply ice all across Portugal",
+            "belief": "такой лёд можно получить только в крупном городе/у единичных поставщиков → поставка доступна по всей Португалии, в том числе под мой формат заказа",
+            "strength": "explicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Have a looook! our latest decoration for 📍PALACIO DO GRILO",
+            "belief": "неизвестный поставщик льда → с ним уже работают заметные площадки и алкогольные бренды, значит он справляется с задачами такого уровня",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17961035426810308",
+        "title": "🍅",
+        "summary": "Короткая подборка про томатную ферму King Tomatoes: сбор урожая, свежие томаты и предложение клиентам получить образцы.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "If you're our client (or want to be 😉) and would like some samples, let us know!",
+            "belief": "ферма — просто красивая картинка → с ней можно работать как с поставщиком, попробовав продукт через образцы",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18334871455157405",
+        "title": "EVENTS",
+        "summary": "Хроника мероприятий и индустриальных событий, где автор присутствует: ужины Chaîne des Rôtisseurs, вечера в ресторанах, перформансы, TEDxMarvila.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "Chaîne des Rôtisseurs is everywhere @chainedesrotisseursportugal 🤍",
+            "belief": "автор — сторонний наблюдатель событий → автор включён в гастрономическую и событийную индустрию Португалии и её сообщества",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17886778321147059",
+        "title": "STUDIO",
+        "summary": "Подборка про керамическую мастерскую @darikaceramics: ручные тарелки, фарфор, вазы для дома и ресторанов с ценой.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "product",
+            "subtype": "product_specific",
+            "quote": "HAND MADE PLATES @DARIKACERAMICS ... Для дома и ресторанов",
+            "belief": "керамика ручной работы — только декор → это посуда, применимая и дома, и в ресторанной подаче, её можно заказать",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "18088139401154712",
+        "title": "BAli",
+        "summary": "Личные кадры с отдыха на Бали почти без текста — море и бытовые зарисовки.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "КАК ФИЕРИЧНО ПОЯВИТЬСЯ ИЗ МОРЮШКА🤣 @SHPAER",
+            "belief": "автор — только бизнес-лицо → за проектами стоит живой человек со своей жизнью и путешествиями",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17907835294158834",
+        "title": "中国",
+        "summary": "Архив жизни и учёбы в Китае: студенческие документы Ляонинского педуниверситета, китайские надписи, быт и поездки.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "competence",
+            "quote": "I'M A CHINESE STUDENT 😅 ... 现在住址 辽宁师范大学 国际教育学院",
+            "belief": "знание китайского заявлено на словах → автор действительно училась в Китае, в китайском вузе, и жила в языковой среде",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          },
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Sweet Shanghai",
+            "belief": "автор связана только с Португалией → у неё длинный путь через Китай, который объясняет её интересы и среду",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17899131754189372",
+        "title": "GEORGIA",
+        "summary": "Travel-подборка из Грузии: Тбилиси, грузинский стол, чача, дорога в Батуми, друзья.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Georgian dine ❤️ Miss you @dashagasheva",
+            "belief": "об авторе известно только по проектам → это человек с путешествиями, друзьями и гастрономическими привязанностями",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      },
+      {
+        "id": "17909849449079301",
+        "title": "BERLIN",
+        "summary": "Личная поездка в Берлин: Александерплац, Рейхстаг, музей современного искусства, кадры с парнем.",
+        "reviews": [],
+        "warmups": [
+          {
+            "type": "expert",
+            "subtype": "personality",
+            "quote": "Contemporary art in BERLIN, GERMANY ... With my bf",
+            "belief": "автор — набор бизнесов и услуг → за ним личная жизнь, поездки и интерес к современному искусству",
+            "strength": "implicit",
+            "doubt": "",
+            "answer": "",
+            "object": ""
+          }
+        ]
+      }
+    ]
+  }
+}

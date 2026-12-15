@@ -1,0 +1,2427 @@
+{
+  "run_id": "thaisenbarna-20261029-203229",
+  "profile_id": "thaisenbarna",
+  "profile_url": "https://www.instagram.com/thaisenbarna/",
+  "snapshot_id": "2026-10-29T19:12:19.379254+00:00",
+  "collected_at": "2026-10-29T19:12:19.379254+00:00",
+  "checklist_version": "1.2",
+  "prompt_version": null,
+  "model_version": "claude-opus-5",
+  "scope": "7 публикаций, 6 актуальных",
+  "passport": {
+    "availability": [
+      {
+        "source_type": "P",
+        "availability_status": "fetched",
+        "discovered_count": 1,
+        "fetched_count": 1,
+        "processed_count": 1,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "C",
+        "availability_status": "fetched",
+        "discovered_count": 7,
+        "fetched_count": 7,
+        "processed_count": 7,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "H",
+        "availability_status": "fetched",
+        "discovered_count": 6,
+        "fetched_count": 6,
+        "processed_count": 6,
+        "truncation_reason": null,
+        "truncation_kind": null
+      },
+      {
+        "source_type": "S",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "Stories не входят в объём первой версии",
+        "truncation_kind": null
+      },
+      {
+        "source_type": "M",
+        "availability_status": "partial",
+        "discovered_count": null,
+        "fetched_count": 4,
+        "processed_count": 4,
+        "truncation_reason": "актор отдаёт до 15 комментариев на публикацию, общее число неизвестно",
+        "truncation_kind": "scope"
+      },
+      {
+        "source_type": "R",
+        "availability_status": "out_of_scope",
+        "discovered_count": null,
+        "fetched_count": null,
+        "processed_count": null,
+        "truncation_reason": "переходы внутри Instagram не выполняются: сообщения, заявки и платежи не отправляются",
+        "truncation_kind": null
+      }
+    ],
+    "units": [
+      {
+        "source_id": "P:profile",
+        "source_type": "P",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/thaisenbarna/",
+        "text": "Thai Massage Barcelona I Masaje Tailandés\n🇹🇭 Authentic Thai Massage\n📍 Barcelona • Eixample\nCarrer de Trafalgar 70,\nVia Augusta 165\nEspañol | English | Russian\n👇 Reserva | Book",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DWxE3LnDFBZ",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2026-04-05T22:30:40.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/DWxE3LnDFBZ/",
+        "text": "🇪🇸 ¡Hola!\n\nSoy Daria, terapeuta certificada en masaje tailandés con más de 10 años de experiencia.\n\nMe formé en masaje tradicional y terapéutico en la escuela Wat Pho de Tailandia, además de realizar formación y prácticas individuales en Wandee Ancient Thai Massage School.\n\nMi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural.\n\nOfrezco tres tipos de masaje:\n• Masaje tradicional tailandés\n• Masaje tailandés con compresas de hierbas\n• Masaje de pies con aceite\n\nTodos los tratamientos se realizan con ropa cómoda.\n\n🇬🇧 Hello!\n\nMy name is Daria, and I am a certified Thai massage therapist with over 10 years of experience.\n\nI trained in traditional and therapeutic Thai massage at the Wat Pho school in Thailand and also completed individual training and practice at Wandee Ancient Thai Massage School.\n\nMy approach combines acupressure, gentle stretching, and traditional techniques to relieve tension, improve mobility, and help restore the body's natural balance.\n\nI offer three types of massage:\n• Traditional Thai Massage\n• Thai Herbal Compress Massage\n• Foot Oil Massage\n\nAll treatments are performed in comfortable clothing.",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DRC633gjHgi",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-14T17:41:19.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/DRC633gjHgi/",
+        "text": "Making herbal balm for massages",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DRC6cfgDFbH",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-14T17:37:35.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/DRC6cfgDFbH/",
+        "text": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai.",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DRC5bmTjGD-",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-14T17:28:43.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/DRC5bmTjGD-/",
+        "text": "photos @agnieszkabua",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:DRC5VkHjKoy",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2025-11-14T17:27:54.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/DRC5VkHjKoy/",
+        "text": "photos @agnieszkabua",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:Bvj5OBZlG9u",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2019-03-28T17:45:11.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/Bvj5OBZlG9u/",
+        "text": "Intercambio de masaje en el parque. \nНа серьезных щах. \nPhoto credit @kney.k",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "C:BvMDwPXFr1I",
+        "source_type": "C",
+        "processing_state": "processed",
+        "published_at": "2019-03-19T11:35:27.000Z",
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/p/BvMDwPXFr1I/",
+        "text": "When someome asks you to massage them on silent retreat.",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18130529893766174",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1791728820,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18130529893766174/",
+        "text": "Certificates",
+        "ocr": "6112100057\nTHE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION\nby\nWAT PO and CHETAWAN schools\nTHAILAND\nhereby confers upon\nDARIA KOTLIAROVA\nthe certificate of Thai Traditional Massage in recognition of the fulfillment of this course with all the honours and privileges thereunto appertaining\nPROFESSIONAL THAI MASSAGE THERAPY I (200 Hrs.)\nGiven on 29 June 2018\nSchool's Administrator\nChairman of the Association\n6112100057\nTHE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION\nby\nWAT PO and CHETAWAN schools\nTHAILAND\nhereby confers upon\nDARIA KOTLIAROVA\nthe certificate of Thai Traditional Massage in recognition of the fulfillment of this course with all the honours and privileges thereunto appertaining\nPROFESSIONAL THAI MASSAGE THERAPY I (200 Hrs.)\nGiven on 29 June 2018\nSchool's Administrator\nChairman of the Association\n6112100057\nTHE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION\nby\nWAT PO and CHETAWAN schools\nTHAILAND\nhereby confers upon\nDARIA KOTLIAROVA\nthe certificate of Thai Traditional Massage in recognition of the fulfillment of this course with all the honours and privileges thereunto appertaining\nPROFESSIONAL THAI MASSAGE FOR HEALTH (165 Hrs.)\nGiven on 9 May 2018\nSchool's Administrator\nChairman of the Association\nWANDEE ANCIENT THAI MASSAGE\nCertificate of training in ancient Thai massage presented to prove that\nDaria Kotliarova\nCompleted the 108 hour training program in ancient Thai massage in 90 days from 03 / 03 / 2014 until 28 / 06 / 2014\nPresented in Chiang Mai on Therapy Massage\nWe wish you success and hope you use this knowledge to support the community and society\nWANDEE BOONTHAI\nCERTIFIED INSTRUCTOR\nWANDEE ANCIENT THAI MASSAGE\nCertificate of training in ancient Thai massage presented to prove that\nDaria Kotliarova\nCompleted the 60 hour training program in ancient Thai massage in 10 days from 31 / 04 / 2014 until 11 / 04 / 2014\nPresented in Chiang Mai on Thai Massage\nWe wish you success and hope you use this knowledge to support the community and society\nWANDEE BOONTHAI\nCERTIFIED INSTRUCTOR\nWANDEE ANCIENT THAI MASSAGE\nCertificate of training in ancient Thai massage presented to prove that\nDaria Kotliarova\nCompleted the 09 hour training program in ancient Thai massage in 03 days from 06 / 04 / 2014 until 08 / 04 / 2014\nPresented in Chiang Mai on Foot Massage\nWe wish you success and hope you use this knowledge to support the community and society\nWANDEE BOONTHAI\nCERTIFIED INSTRUCTOR\nเลขที่ ๖๑๑๒๑๐๐๐๕๗\nโรงเรียนนวดแผนโบราณเชตวัน(เชียงใหม่)\n๗/๑-๒ ถนนประชาอุทิศ ตำบลช้างเผือก อำเภอเมือง จังหวัดเชียงใหม่\n(ในความควบคุมของกระทรวงศึกษาธิการ)\nประกาศนียบัตรฉบับนี้ให้ไว้เพื่อแสดงว่า\nDARIA KOTLIAROVA\nได้ศึกษาสำเร็จ นวดไทยเพื่อสุขภาพ ๑๖๕ ชั่วโมง\nให้ไว้ ณ วันที่ ๙ เดือน พฤษภาคม พ.ศ. ๒๕๖๑\nขอให้มีความสุข ความเจริญ เทอญ\nผู้บริหารโรงเรียน",
+        "transcript": [],
+        "frame_order": [
+          "4005630021417539983",
+          "4005631464367156895",
+          "4005631822636206318",
+          "4005632423436578021",
+          "4005633792356757294",
+          "4005634130811915641"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:17953525752258757",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1791457688,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/17953525752258757/",
+        "text": "Reviews/reseñas",
+        "ocr": "★★★★★\n\nOutstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching. She is intuitive, careful, and deeply effective, drawing on training in both Northern and Southern Thai traditions. Communication in English was effortless. I loved my first session so much that I immediately returned for a second.\nS\nStephanie\nGoogle review\n★★★★★\n\nOutstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching. She is intuitive, careful, and deeply effective, drawing on training in both Northern and Southern Thai traditions. Communication in English was effortless. I loved my first session so much that I immediately returned for a second. Highly recommended!\nV\nValeria\nGoogle review\n★★★★★\n\nI really enjoyed Daria's Thai massage. Very deep yet gentle. I highly recommend her!\nA\nAlexander\nGoogle review\n★★★★★\n\nVery gentle and professional approach. I'm visiting regularly and do thank Daria for recurring relaxing and healing experience.\nP\nPolina\nGoogle review\n★★★★★\n\nDaria is a wonderful Thai massage therapist, which is a real rarity in Spain. My whole body felt reset after the session.\nM\nMarisol\nGoogle review\n★★★★★\n\nEs muy buena terapeuta, muy cercana y su masaje es muy efectivo.\nDespués de nuestra clase de Ashtanga, he recibido 90 minutos de masaje tailandés en Barcelona. QUÉ LOCURA! 🙆‍♀️ Esa mujer tiene manos mágicas @thaisenbarna Tenéis que conocerla.\n\nY ahora, mi merecido desayuno tardío😌 Mañana perfecta😚\n\nПосле нашего утреннего класса Аштанги у меня случился 90 минутный тайский массаж!! Это был КОСМОС! 🔥 У этой женщины @thaisenbarna волшебные руки.\n\nВы должны о ней знать! 😍 А теперь заслуженный поздний завтрак. Идеальное утро! 💚☕",
+        "transcript": [],
+        "frame_order": [
+          "3994971957086253061",
+          "3994973807663382752",
+          "3994973808619833829",
+          "3994973807705379614",
+          "3994973808401682927",
+          "4003359702929519461"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18630801457059824",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1790527140,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18630801457059824/",
+        "text": "Space/Local",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [
+          "3995553734665509810",
+          "3995553734296474200"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:17887739898512841",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1779119436,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/17887739898512841/",
+        "text": "Pindas herbales",
+        "ocr": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo\nHerbal balls",
+        "transcript": [],
+        "frame_order": [
+          "3897879848089827720",
+          "3899858973510322771"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18108055912887010",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1778509857,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18108055912887010/",
+        "text": "Sobre mi",
+        "ocr": "¡Hola!\nSoy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia.\nMe formé en masaje tailandés clásico y terapéutico en la reconocida escuela Wat Pho en Tailandia, y también realicé formación individual y prácticas en Wandee Ancient Thai Massage School.\nTrabajo con puntos de presión, realizo estiramientos suaves y ayudó a restaurar el equilibrio del cuerpo.\nOfrezco tres tipos de masaje:\n• Masaje terapéutico tailandés\n• Masaje con compresas herbales\n• Masaje de pies con aceite\nTodas las sesiones se realizan con ropa cómoda.",
+        "transcript": [],
+        "frame_order": [
+          "3894745481058502699",
+          "3894745481251396743"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "H:18111510134506598",
+        "source_type": "H",
+        "processing_state": "processed",
+        "published_at": 1778507808,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": "https://www.instagram.com/stories/highlights/18111510134506598/",
+        "text": "Masaje Thai",
+        "ocr": "profundo mediante puntos de presión y estiramientos.\n¿Qué es el masaje tailandés y cuál es su diferencia del masaje clásico?\nEl masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos.\n\nAdd text\nAl trabajar sobre los puntos de presión, los músculos se relajan.\nEs similar a la acupuntura, pero se realiza sin agujas, únicamente con las manos.\nEn el masaje tailandés existe todo un conjunto de estiramientos para cada grupo muscular; se llama yoga pasivo.\n.\nEl masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel.",
+        "transcript": [],
+        "frame_order": [
+          "3894725357509283564",
+          "3894725356016123954",
+          "3894725355982605739",
+          "3894728234374039045"
+        ],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DWxE3LnDFBZ:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": null,
+        "text": "❤️❤️❤️ an incredible practitioner!",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DRC633gjHgi:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": null,
+        "text": "Herbal magic in a jar 🌿✨",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:DRC6cfgDFbH:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": null,
+        "text": "Wat Pho memories last a lifetime! 🙌✨",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      },
+      {
+        "source_id": "M:Bvj5OBZlG9u:0",
+        "source_type": "M",
+        "processing_state": "processed",
+        "published_at": null,
+        "fetched_at": "2026-10-29T19:12:19.379254+00:00",
+        "permalink": null,
+        "text": "#thaimassage #thaimassagebarcelona",
+        "ocr": "",
+        "transcript": [],
+        "frame_order": [],
+        "is_reel": false
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "thai_massage_sessions",
+      "name": "Сеансы тайского массажа (традиционный, с травяными компрессами, массаж стоп с маслом)",
+      "niche": "Тайский массаж, телесные практики и восстановление тела (услуги в Барселоне)",
+      "audience": "Взрослые жители и гости Барселоны (испано-, англо- и русскоязычные), которые хотят снять напряжение в теле и записаться на тайский массаж",
+      "benefit": "Снятие напряжения, улучшение подвижности, восстановление естественного баланса тела",
+      "target_action": "Записаться / забронировать сеанс",
+      "inference_notes": null,
+      "criteria": [
+        {
+          "criterion_id": "1.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 1,
+          "title": "Понятно ли, для кого продукт?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Адресат продукта в доступных материалах не обозначен или описан как «для всех».",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "audience",
+            "audience_features"
+          ],
+          "evaluation_method": "Модель выделяет признаки адресата и цитаты; код применяет рубрику к подтверждённым полям.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "1.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 1,
+          "title": "Называет ли блог задачи и проблемы аудитории?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названа конкретная задача аудитории: снять мышечное напряжение, улучшить подвижность, восстановить естественный баланс тела; восстановление равновесия тела через работу с точками давления и растяжки; расслабление мышц на глубоком уровне",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural."
+            },
+            {
+              "source_id": "H:18108055912887010",
+              "quote": "Trabajo con puntos de presión, realizo estiramientos suaves y ayudó a restaurar el equilibrio del cuerpo."
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "Al trabajar sobre los puntos de presión, los músculos se relajan."
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598",
+            "M:DWxE3LnDFBZ:0",
+            "M:DRC633gjHgi:0",
+            "M:DRC6cfgDFbH:0",
+            "M:Bvj5OBZlG9u:0"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "1.2",
+              "metric_name": "Конкретных потребностей из названных",
+              "matched_count": 3,
+              "evaluated_count": 3,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [
+                "снять мышечное напряжение, улучшить подвижность, восстановить естественный баланс тела",
+                "восстановление равновесия тела через работу с точками давления и растяжки",
+                "расслабление мышц на глубоком уровне"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "M"
+          ],
+          "extraction_fields": [
+            "audience_tasks",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель выделяет названные задачи и уровень конкретности; обязательна цитата.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 2,
+          "title": "Сказано ли, чем автор или продукт отличается от других?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названа конкретная особенность: обучение в школе Wat Pho и Wandee Ancient Thai Massage School; три вида массажа на выбор; метод: акупрессура плюс мягкие растяжки",
+          "why": "Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Me formé en masaje tradicional y terapéutico en la escuela Wat Pho de Tailandia, además de realizar formación y prácticas individuales en Wandee Ancient Thai Massage School."
+            },
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite"
+            },
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales"
+            },
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Todos los tratamientos se realizan con ropa cómoda."
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "El masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel."
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "📍 Barcelona • Eixample\nCarrer de Trafalgar 70,\nVia Augusta 165\nEspañol | English | Russian"
+            },
+            {
+              "source_id": "H:17887739898512841",
+              "quote": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo Herbal balls"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.1",
+              "metric_name": "Раскрытых особенностей из названных",
+              "matched_count": 7,
+              "evaluated_count": 7,
+              "unknown_count": 0,
+              "ratio_percent": 100.0,
+              "item_labels": [
+                "обучение в школе Wat Pho и Wandee Ancient Thai Massage School",
+                "три вида массажа на выбор",
+                "метод: акупрессура плюс мягкие растяжки",
+                "сеансы проходят в удобной одежде",
+                "работа на мате на полу или низкой кушетке",
+                "три языка обслуживания, локации в Барселоне",
+                "собственное изготовление травяных компрессов"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "features",
+            "generic_epithets"
+          ],
+          "evaluation_method": "Модель извлекает особенности и отделяет общие эпитеты от раскрытых признаков.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "2.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 2,
+          "title": "Объяснено ли, что эти отличия дают клиенту?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Объяснено, как особенность помогает покупателю: акупрессура, мягкие растяжки и традиционные техники → снятие напряжения, улучшение подвижности, восстановление баланса тела",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural."
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "Al trabajar sobre los puntos de presión, los músculos se relajan. Es similar a la acupuntura, pero se realiza sin agujas, únicamente con las manos."
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "2.2",
+              "metric_name": "Особенностей с объяснённой пользой",
+              "matched_count": 3,
+              "evaluated_count": 7,
+              "unknown_count": 0,
+              "ratio_percent": 42.9,
+              "item_labels": [
+                "акупрессура, мягкие растяжки и традиционные техники",
+                "работа по точкам давления без игл",
+                "массаж на мате на полу или низкой кушетке"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "feature_benefit_pairs"
+          ],
+          "evaluation_method": "Модель находит пары «особенность — польза»; код проверяет зависимость от 2.1.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 3,
+          "title": "Понятно ли по шапке, кто автор и что он продаёт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "По шапке определяются оба элемента: кто представлен и что продаётся.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "Thai Massage Barcelona I Masaje Tailandés"
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "🇹🇭 Authentic Thai Massage"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "who_element",
+            "offer_element"
+          ],
+          "evaluation_method": "Модель извлекает два элемента первого экрана; код считает заполненные элементы.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "3.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 3,
+          "title": "Говорит ли шапка, что человек получит от подписки или покупки?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "promise",
+            "applicability"
+          ],
+          "evaluation_method": "Модель находит в шапке обещание пользы: что получит подписчик или покупатель.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 4,
+          "title": "Ведёт ли ссылка туда, куда обещает подпись?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "link_purpose",
+            "destination_content"
+          ],
+          "evaluation_method": "Модель сравнивает назначение и содержание; код проверяет наличие реального источника перехода.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 4,
+          "title": "Понятен ли следующий шаг после перехода?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "R"
+          ],
+          "extraction_fields": [
+            "next_action",
+            "execution_means"
+          ],
+          "evaluation_method": "Вне объёма автоматической проверки: единственный источник — материалы после перехода. Дополнительный анализ воронки проводится вручную по запросу.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.3",
+          "offer_id": "thai_massage_sessions",
+          "block": 4,
+          "title": "Есть ли понятная ссылка на запись или контакт?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В профиле нет ни одной ссылки. Нужна хотя бы одна — основная, которая ведёт на запись или контакт.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P"
+          ],
+          "extraction_fields": [
+            "link_titles",
+            "link_purposes",
+            "primary_goal"
+          ],
+          "evaluation_method": "Код считает ссылки, модель различает назначения по их названиям в профиле. Страницы перехода не открываются.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "4.4",
+          "offer_id": "thai_massage_sessions",
+          "block": 4,
+          "title": "Можно ли пройти путь до записи без тупиков?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Входит в разбор воронки: требует перехода по ссылке и прохождения маршрута до заявки.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "R"
+          ],
+          "extraction_fields": [
+            "required_steps",
+            "step_availability"
+          ],
+          "evaluation_method": "Код/адаптер фиксирует доступность шагов; модель интерпретирует маршрут. Ошибки сборщика отделены.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 5,
+          "title": "Рассказано ли в профиле, кто автор?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Есть содержательное представление: Дарья — сертифицированный терапевт тайского массажа с опытом более 10 лет, обучение в Wat Pho и Wandee, работает в Барселоне",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18108055912887010",
+              "quote": "¡Hola! Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia. Me formé en masaje tailandés clásico y terapéutico en la reconocida escuela Wat Pho en Tailandia, y también realicé formación individual y prácticas en Wandee Ancient Thai Massage School."
+            }
+          ],
+          "searched_source_ids": [
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598",
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "P",
+            "C"
+          ],
+          "extraction_fields": [
+            "author_presentation",
+            "activity"
+          ],
+          "evaluation_method": "Модель извлекает представление автора/компании и деятельность; название актуального само по себе недостаточно.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 5,
+          "title": "Объяснено ли, как проходит работа или как пользоваться продуктом?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Описана часть этапов (работа с точками давления (акупрессура) без игл, комплекс мягких растяжек для каждой группы мышц — пассивная йога, сеанс проводится в удобной одежде, на мате на полу или низкой кушетке)",
+          "why": "Не объяснён переход: не описана последовательность и длительность сеанса: как проходит приём от начала до конца и чем отличаются три вида массажа по ходу работы",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "El masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos. ... En el masaje tailandés existe todo un conjunto de estiramientos para cada grupo muscular; se llama yoga pasivo."
+            }
+          ],
+          "searched_source_ids": [
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "P:profile"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "H",
+            "C",
+            "P"
+          ],
+          "extraction_fields": [
+            "process_steps",
+            "missing_transitions"
+          ],
+          "evaluation_method": "Модель извлекает содержание работы и фиксирует конкретные пропуски. Призывы и способы получения («напиши слово», «забери», ссылка на бота) этапом не считаются — это доступ, а не продукт.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.3",
+          "offer_id": "thai_massage_sessions",
+          "block": 5,
+          "title": "Есть ли в актуальных отзывы клиентов?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Отзывы клиентов есть в 1 из 5 папок: Reviews/reseñas",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "Outstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching. She is intuitive, careful, and deeply effective, drawing on training "
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "I really enjoyed Daria's Thai massage. Very deep yet gentle. I highly recommend her!"
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "Very gentle and professional approach. I'm visiting regularly and do thank Daria for recurring relaxing and healing experience."
+            }
+          ],
+          "searched_source_ids": [
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "5.3",
+              "metric_name": "Папок с отзывами",
+              "matched_count": 1,
+              "evaluated_count": 5,
+              "unknown_count": 0,
+              "ratio_percent": 20.0,
+              "item_labels": [
+                "Reviews/reseñas"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "reviews"
+          ],
+          "evaluation_method": "Модель читает содержимое папок и отмечает отзывы: слова клиента о работе с автором. Название папки само по себе недостаточно. Истории результата клиента — это кейсы, они разбираются в блоке «Кейсы» (6.2–6.4).",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "5.4",
+          "offer_id": "thai_massage_sessions",
+          "block": 5,
+          "title": "Проводят ли актуальные через все 5 этапов прогрева?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "В актуальных есть 3 из 5 этапов прогрева.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18130529893766174",
+              "quote": "Подборка сканов сертификатов Дарьи Котляровой о прохождении курсов тайского массажа в школах Wat Pho/Chetawan и Wandee (Чиангмай) с указанием часов и дат."
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "Скриншоты пятизвёздочных отзывов клиентов из Google и репост сторис клиентки о 90-минутном тайском массаже в Барселоне."
+            },
+            {
+              "source_id": "H:17887739898512841",
+              "quote": "Короткая заметка о получении травяных компрессов (пинд) из Таиланда и намерении изготавливать их самостоятельно."
+            }
+          ],
+          "searched_source_ids": [
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к нише/проблеме",
+              "covered": false,
+              "folders": [],
+              "found": "",
+              "found_kv": []
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к эксперту",
+              "covered": true,
+              "folders": [
+                "Certificates",
+                "Reviews/reseñas",
+                "Sobre mi"
+              ],
+              "found": "компетентность — Мастер просто называет себя специалистом по тайскому массажу → у неё есть документально подтверждённое профильное обучение в тайских школах с конкретным числом часов",
+              "found_kv": [
+                [
+                  "Аспект",
+                  "компетентность"
+                ],
+                [
+                  "Какое опасение закрывает",
+                  "Мастер просто называет себя специалистом по тайскому массажу"
+                ],
+                [
+                  "Что говорит блог",
+                  "у неё есть документально подтверждённое профильное обучение в тайских школах с конкретным числом часов"
+                ],
+                [
+                  "Подача",
+                  "явно"
+                ]
+              ]
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к личности",
+              "covered": false,
+              "folders": [],
+              "found": "",
+              "found_kv": []
+            },
+            {
+              "check": "warmup_block",
+              "question": "Прогрев к продукту/методу",
+              "covered": true,
+              "folders": [
+                "Masaje Thai",
+                "Sobre mi"
+              ],
+              "found": "конкретный продукт — Непонятно, что именно предлагается и как проходит сеанс → есть три конкретных вида массажа, работа с точками давления и мягкими растяжками, сеансы проходят в удобной одежде",
+              "found_kv": [
+                [
+                  "Аспект",
+                  "конкретный продукт"
+                ],
+                [
+                  "Какое опасение закрывает",
+                  "Непонятно, что именно предлагается и как проходит сеанс"
+                ],
+                [
+                  "Что говорит блог",
+                  "есть три конкретных вида массажа, работа с точками давления и мягкими растяжками, сеансы проходят в удобной одежде"
+                ],
+                [
+                  "Подача",
+                  "явно"
+                ]
+              ]
+            },
+            {
+              "check": "warmup_block",
+              "question": "Работа с возражениями",
+              "covered": true,
+              "folders": [
+                "Masaje Thai",
+                "Reviews/reseñas"
+              ],
+              "found": "Сомнение: Почему массаж делают на полу, а не на обычной массажной кушетке — это неудобно или непрофессионально?. Отработка: Объясняется, что низкий матрас или низкая кушетка — традиционный формат, который даёт мастеру свободу движения вокруг клиента на одном с",
+              "found_kv": [
+                [
+                  "Сомнение",
+                  "Почему массаж делают на полу, а не на обычной массажной кушетке — это неудобно или непрофессионально?"
+                ],
+                [
+                  "Отработка",
+                  "Объясняется, что низкий матрас или низкая кушетка — традиционный формат, который даёт мастеру свободу движения вокруг клиента на одном с ним уровне"
+                ],
+                [
+                  "О чём",
+                  "method"
+                ],
+                [
+                  "Подача",
+                  "косвенно"
+                ]
+              ]
+            }
+          ],
+          "measurements": [
+            {
+              "criterion_id": "5.4",
+              "metric_name": "Блоков архитектуры прогрева в актуальных",
+              "matched_count": 3,
+              "evaluated_count": 5,
+              "unknown_count": 0,
+              "ratio_percent": 60.0,
+              "item_labels": [
+                "Прогрев к нише/проблеме — нет",
+                "Прогрев к эксперту — Certificates, Reviews/reseñas, Sobre mi",
+                "Прогрев к личности — нет",
+                "Прогрев к продукту/методу — Masaje Thai, Sobre mi",
+                "Работа с возражениями — Masaje Thai, Reviews/reseñas"
+              ],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "H"
+          ],
+          "extraction_fields": [
+            "warmup_types"
+          ],
+          "evaluation_method": "Модель размечает содержимое папок по пяти блокам архитектуры прогрева, код сводит, сколько блоков из пяти закрыто.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 6,
+          "title": "Подтверждён ли чем-то опыт автора?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Найдены материалы, подкрепляющие опыт (7): демонстрация, свидетельство опыта, отзыв",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "H:18130529893766174",
+              "quote": "THE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION by WAT PO and CHETAWAN schools THAILAND hereby confers upon DARIA KOTLIAROVA the certificate of Thai Traditional Massage ... PROFESSIONAL THAI MASSAGE THERAPY I (200 Hrs.) Given on 29 June 2018"
+            },
+            {
+              "source_id": "H:18108055912887010",
+              "quote": "Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia."
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "★★★★★ Outstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching."
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "Después de nuestra clase de Ashtanga, he recibido 90 minutos de masaje tailandés en Barcelona. QUÉ LOCURA! 🙆‍♀️ Esa mujer tiene manos mágicas"
+            },
+            {
+              "source_id": "H:17887739898512841",
+              "quote": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo Herbal balls"
+            },
+            {
+              "source_id": "C:DRC6cfgDFbH",
+              "quote": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai."
+            },
+            {
+              "source_id": "C:DRC633gjHgi",
+              "quote": "Making herbal balm for massages"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "trust_materials",
+            "bio_numeric_claims"
+          ],
+          "evaluation_method": "Код извлекает кандидаты чисел из био; модель определяет их смысл и релевантность, а также иные основания доверия; код начисляет 0/2.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 6,
+          "title": "Сказано ли в кейсах, с чем пришёл клиент?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_initial_task"
+          ],
+          "evaluation_method": "Модель объединяет материалы в кейсы и размечает исходную задачу; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.3",
+          "offer_id": "thai_massage_sessions",
+          "block": 6,
+          "title": "Сказано ли в кейсах, что делали?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_actions"
+          ],
+          "evaluation_method": "Модель размечает действия в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "6.4",
+          "offer_id": "thai_massage_sessions",
+          "block": 6,
+          "title": "Можно ли проверить итог в кейсах?",
+          "status": "not_applicable",
+          "score": null,
+          "applicability_reason": "Историй с результатом клиента в разобранных материалах не найдено.",
+          "limitation": null,
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "cases",
+            "case_has_concrete_outcome"
+          ],
+          "evaluation_method": "Модель размечает конкретность итога в тех же кейсах; код считает долю.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 7,
+          "title": "Ведут ли публикации к продукту и задачам покупателей?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Связь с продуктом прослеживается в 2 материалах 2 разных дат.",
+          "why": "Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite"
+            },
+            {
+              "source_id": "C:DRC633gjHgi",
+              "quote": "Making herbal balm for massages"
+            }
+          ],
+          "searched_source_ids": [
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Связанных материалов из разобранных",
+              "matched_count": 2,
+              "evaluated_count": 6,
+              "unknown_count": 0,
+              "ratio_percent": 33.3,
+              "item_labels": [
+                "C:DRC633gjHgi",
+                "C:DWxE3LnDFBZ"
+              ],
+              "sample_scope": ""
+            },
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Функция «объяснение продукта»",
+              "matched_count": 1,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 50.0,
+              "item_labels": [],
+              "sample_scope": ""
+            },
+            {
+              "criterion_id": "7.1",
+              "metric_name": "Функция «демонстрация»",
+              "matched_count": 1,
+              "evaluated_count": 2,
+              "unknown_count": 0,
+              "ratio_percent": 50.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "related_items",
+            "item_dates",
+            "content_functions"
+          ],
+          "evaluation_method": "Модель размечает связь и функции контента; код удаляет дубли, считает даты и доли.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 7,
+          "title": "Есть ли в публикациях ответы на вопросы из комментариев?",
+          "status": "insufficient_data",
+          "score": null,
+          "applicability_reason": null,
+          "limitation": "Вопросов покупателей в разобранных комментариях не найдено.",
+          "observation": "",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598",
+            "M:DWxE3LnDFBZ:0",
+            "M:DRC633gjHgi:0",
+            "M:DRC6cfgDFbH:0",
+            "M:Bvj5OBZlG9u:0"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H",
+            "S",
+            "M"
+          ],
+          "extraction_fields": [
+            "questions",
+            "answer_status"
+          ],
+          "evaluation_method": "Модель формирует и фиксирует вопросы, затем ищет ответы; код применяет рубрику и считает покрытие.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "7.3",
+          "offer_id": "thai_massage_sessions",
+          "block": 7,
+          "title": "Выходят ли Reels хотя бы раз в неделю?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "За последние 8 недель ни одного Reels; в собранных публикациях Reels нет.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I"
+          ],
+          "mandatory_checks": [],
+          "measurements": [
+            {
+              "criterion_id": "7.3",
+              "metric_name": "Reels за последние 8 недель",
+              "matched_count": 0,
+              "evaluated_count": 8,
+              "unknown_count": 0,
+              "ratio_percent": 0.0,
+              "item_labels": [],
+              "sample_scope": ""
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "C"
+          ],
+          "extraction_fields": [
+            "item_dates",
+            "reels"
+          ],
+          "evaluation_method": "Код считает Reels за последние 8 недель до даты сбора; если выборка короче, — за период, который она покрывает.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.1",
+          "offer_id": "thai_massage_sessions",
+          "block": 10,
+          "title": "Понятно ли, что даст продукт?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Названо конкретное изменение или задача: Снятие напряжения, улучшение подвижности и восстановление естественного баланса тела через акупрессуру и мягкие растяжки; глубокая проработка мускулатуры",
+          "why": "Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Mi enfoque combina acupresión, estiramientos suaves y técnicas tradicionales para aliviar tensiones, mejorar la movilidad y ayudar al cuerpo a recuperar su equilibrio natural."
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "benefit",
+            "specificity_level"
+          ],
+          "evaluation_method": "Модель извлекает пользу и уровень конкретности.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.2",
+          "offer_id": "thai_massage_sessions",
+          "block": 10,
+          "title": "Понятно ли, что входит в продукт?",
+          "status": "partial",
+          "score": 1,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Общее описание есть, раскрыто 4 из 6 элементов состава.",
+          "why": "Не раскрыто существенное: состав и отличия сеансов с травяными компрессами и массажа стоп с маслом, варианты продолжительности сеансов или их примеры от автора",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Ofrezco tres tipos de masaje: • Masaje tradicional tailandés • Masaje tailandés con compresas de hierbas • Masaje de pies con aceite"
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "El masaje terapéutico tailandés consiste, ante todo, en trabajar la musculatura a un nivel profundo mediante puntos de presión y estiramientos."
+            },
+            {
+              "source_id": "H:18111510134506598",
+              "quote": "El masaje tailandés se realiza tradicionalmente en el suelo, sobre un colchón, o en una camilla médica baja, para que el masajista pueda moverse cómodamente alrededor del cliente estando al mismo nivel."
+            },
+            {
+              "source_id": "C:DWxE3LnDFBZ",
+              "quote": "Todos los tratamientos se realizan con ropa cómoda."
+            },
+            {
+              "source_id": "P:profile",
+              "quote": "📍 Barcelona • Eixample\nCarrer de Trafalgar 70,\nVia Augusta 165"
+            },
+            {
+              "source_id": "H:17953525752258757",
+              "quote": "he recibido 90 minutos de masaje tailandés en Barcelona"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "composition_requirement",
+              "element": "Виды/варианты массажа, которые можно выбрать",
+              "reason": "Клиент покупает конкретную процедуру, нужно понимать ассортимент сеансов"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Техники и содержание сеанса (что именно делают)",
+              "reason": "Для услуги массажа важно понимать, из каких действий состоит процедура"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Продолжительность сеанса или пример длительности",
+              "reason": "Массаж продаётся сеансами, длительность определяет объём услуги"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Формат и условия проведения (где, на чём, в какой одежде)",
+              "reason": "Тайский массаж отличается форматом: на мате/низкой кушетке, в одежде — это влияет на подготовку клиента"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Место проведения / адрес студии",
+              "reason": "Очная услуга: клиенту нужно знать, куда приходить"
+            },
+            {
+              "check": "composition_requirement",
+              "element": "Что входит в каждый тип сеанса (например, травяные компрессы, масло)",
+              "reason": "Заявлено три вида массажа, различающихся используемыми материалами и составом процедуры"
+            }
+          ],
+          "measurements": [
+            {
+              "criterion_id": "10.2",
+              "metric_name": "Элементов состава раскрыто",
+              "matched_count": 4,
+              "evaluated_count": 6,
+              "unknown_count": 0,
+              "ratio_percent": 66.7,
+              "item_labels": [
+                "Виды/варианты массажа, которые можно выбрать",
+                "Техники и содержание сеанса (что именно делают)",
+                "Продолжительность сеанса или пример длительности",
+                "Формат и условия проведения (где, на чём, в какой одежде)",
+                "Место проведения / адрес студии",
+                "Что входит в каждый тип сеанса (например, травяные компрессы, масло)"
+              ],
+              "sample_scope": "перечень по типу продукта"
+            }
+          ],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "composition_checklist",
+            "found_elements"
+          ],
+          "evaluation_method": "Модель фиксирует нужные элементы состава, затем ищет их; код проверяет заполненность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.3",
+          "offer_id": "thai_massage_sessions",
+          "block": 10,
+          "title": "Указана ли цена или как её узнать?",
+          "status": "failed",
+          "score": 0,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Ни цены, ни пояснения, как её узнать, в доступных материалах нет.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "price",
+            "price_request_instruction"
+          ],
+          "evaluation_method": "Модель извлекает цену или инструкцию расчёта; код применяет рубрику.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        },
+        {
+          "criterion_id": "10.4",
+          "offer_id": "thai_massage_sessions",
+          "block": 10,
+          "title": "Понятно ли, как купить или записаться?",
+          "status": "passed",
+          "score": 2,
+          "applicability_reason": null,
+          "limitation": null,
+          "observation": "Есть коммерческий призыв с конкретным каналом обращения.",
+          "why": "",
+          "action": "",
+          "evidence_refs": [
+            {
+              "source_id": "P:profile",
+              "quote": "👇 Reserva | Book"
+            }
+          ],
+          "searched_source_ids": [
+            "P:profile",
+            "C:DWxE3LnDFBZ",
+            "C:DRC633gjHgi",
+            "C:DRC6cfgDFbH",
+            "C:DRC5bmTjGD-",
+            "C:DRC5VkHjKoy",
+            "C:Bvj5OBZlG9u",
+            "C:BvMDwPXFr1I",
+            "H:18130529893766174",
+            "H:17953525752258757",
+            "H:18630801457059824",
+            "H:17887739898512841",
+            "H:18108055912887010",
+            "H:18111510134506598"
+          ],
+          "mandatory_checks": [
+            {
+              "check": "cta_classification",
+              "quote": "👇 Reserva | Book",
+              "action": "Забронировать / записаться на сеанс",
+              "channel": "не указан (стрелка вниз, ссылок в профиле нет)",
+              "types": [
+                "покупка или запись"
+              ]
+            }
+          ],
+          "measurements": [],
+          "recommendation_id": null,
+          "required_sources": [
+            "P",
+            "C",
+            "H"
+          ],
+          "extraction_fields": [
+            "target_action",
+            "channel",
+            "cta_types"
+          ],
+          "evaluation_method": "Модель извлекает действие и канал с типом CTA; код проверяет комплектность.",
+          "rule_version": "1.2",
+          "implementation_status": "implemented"
+        }
+      ],
+      "totals": {
+        "full_count": 10,
+        "partial_count": 3,
+        "failed_count": 5,
+        "unknown_count": 1,
+        "not_applicable_count": 6,
+        "evaluated_count": 18,
+        "earned_points": 23,
+        "available_points": 36,
+        "score_percent": 63.9,
+        "fully_met_percent": 55.6,
+        "coverage_percent": 94.7,
+        "captions": {
+          "score": "Набрано 63,9% доступных баллов: 23 из 36",
+          "fully_met": "Полностью выполнено 55,6% требований: 10 из 18",
+          "coverage": "Проверено 18 из 19 пунктов, требующих проверки: 94,7%"
+        },
+        "diagnosis": "По проверенным пунктам: полностью выполнено 10 из 18, частично — 3, не выполнено — 5. Ещё 1 пункт проверить не удалось, вывода о них нет. Неприменимо к этому предложению: 6."
+      },
+      "block_totals": {
+        "1": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "2": {
+          "full_count": 2,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 4,
+          "available_points": 4,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 4 из 4",
+            "fully_met": "Полностью выполнено 100% требований: 2 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "3": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 2 пунктов, требующих проверки: 100%"
+          }
+        },
+        "4": {
+          "full_count": 0,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 0,
+          "available_points": 2,
+          "score_percent": 0.0,
+          "fully_met_percent": 0.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 0% доступных баллов: 0 из 2",
+            "fully_met": "Полностью выполнено 0% требований: 0 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "5": {
+          "full_count": 2,
+          "partial_count": 2,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 6,
+          "available_points": 8,
+          "score_percent": 75.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 75% доступных баллов: 6 из 8",
+            "fully_met": "Полностью выполнено 50% требований: 2 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        },
+        "6": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 0,
+          "unknown_count": 0,
+          "not_applicable_count": 3,
+          "evaluated_count": 1,
+          "earned_points": 2,
+          "available_points": 2,
+          "score_percent": 100.0,
+          "fully_met_percent": 100.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 100% доступных баллов: 2 из 2",
+            "fully_met": "Полностью выполнено 100% требований: 1 из 1",
+            "coverage": "Проверено 1 из 1 пункта, требующих проверки: 100%"
+          }
+        },
+        "7": {
+          "full_count": 1,
+          "partial_count": 0,
+          "failed_count": 1,
+          "unknown_count": 1,
+          "not_applicable_count": 0,
+          "evaluated_count": 2,
+          "earned_points": 2,
+          "available_points": 4,
+          "score_percent": 50.0,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 66.7,
+          "captions": {
+            "score": "Набрано 50% доступных баллов: 2 из 4",
+            "fully_met": "Полностью выполнено 50% требований: 1 из 2",
+            "coverage": "Проверено 2 из 3 пунктов, требующих проверки: 66,7%"
+          }
+        },
+        "10": {
+          "full_count": 2,
+          "partial_count": 1,
+          "failed_count": 1,
+          "unknown_count": 0,
+          "not_applicable_count": 0,
+          "evaluated_count": 4,
+          "earned_points": 5,
+          "available_points": 8,
+          "score_percent": 62.5,
+          "fully_met_percent": 50.0,
+          "coverage_percent": 100.0,
+          "captions": {
+            "score": "Набрано 62,5% доступных баллов: 5 из 8",
+            "fully_met": "Полностью выполнено 50% требований: 2 из 4",
+            "coverage": "Проверено 4 из 4 пунктов, требующих проверки: 100%"
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": {
+    "warmups": {
+      "available": true,
+      "intro": "Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.",
+      "paid_note": "",
+      "types": [
+        {
+          "id": "niche",
+          "name": "на нишу",
+          "question": "Мне это вообще зачем?",
+          "cover": "Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.",
+          "gap": "Аудитория не признала проблему — продукт воспринимается как навязывание.",
+          "in_highlights": false,
+          "folders": [],
+          "in_feed": 0,
+          "feed_share": 0.0
+        },
+        {
+          "id": "expert",
+          "name": "на эксперта",
+          "question": "Почему именно он?",
+          "cover": "Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.",
+          "gap": "Продукт может быть нужен, но доверия к автору нет.",
+          "in_highlights": true,
+          "folders": [
+            "Certificates",
+            "Reviews/reseñas",
+            "Sobre mi"
+          ],
+          "in_feed": 4,
+          "feed_share": 66.7
+        },
+        {
+          "id": "product",
+          "name": "на продукт",
+          "question": "Что я получу и как это работает?",
+          "cover": "Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.",
+          "gap": "Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.",
+          "in_highlights": true,
+          "folders": [
+            "Sobre mi",
+            "Masaje Thai"
+          ],
+          "in_feed": 2,
+          "feed_share": 33.3
+        },
+        {
+          "id": "objection",
+          "name": "на возражения",
+          "question": "Дорого, не сработает, нет времени",
+          "cover": "Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.",
+          "gap": "Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.",
+          "in_highlights": true,
+          "folders": [
+            "Reviews/reseñas",
+            "Masaje Thai"
+          ],
+          "in_feed": 0,
+          "feed_share": 0.0
+        }
+      ],
+      "folders_total": 5,
+      "feed_total": 6,
+      "pinned_known": false,
+      "pinned_note": "Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.",
+      "summary": "В актуальных (5 папок) найдены материалы по 3 из 4 типов: на эксперта, на продукт, на возражения. Нигде не найдено: на нишу.",
+      "scope": ""
+    },
+    "cases": {
+      "available": true,
+      "intro": "Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.",
+      "total": 0,
+      "client": 0,
+      "author": 0,
+      "unknown": 0,
+      "parts_client": [
+        {
+          "id": "point_a",
+          "name": "Исходная задача",
+          "what": "с чем пришёл клиент, что не получалось",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "path",
+          "name": "Что делали",
+          "what": "шаги и решения, а не «мы помогли»",
+          "n": 0,
+          "total": 0
+        },
+        {
+          "id": "point_b",
+          "name": "Конкретный итог",
+          "what": "проверяемый результат: число с единицами и периодом либо наблюдаемое изменение",
+          "n": 0,
+          "total": 0
+        }
+      ],
+      "rows": [],
+      "trust": [
+        {
+          "kind": "experience_evidence",
+          "text": "сертификаты школ Wat Pho и Wandee",
+          "quote": "THE WATPO THAI TRADITIONAL MEDICAL AND AYURAVATE ASSOCIATION by WAT PO and CHETAWAN schools THAILAND hereby confers upon DARIA KOTLIAROVA the certificate of Thai Traditional Massage ... PROFESSIONAL THAI MASSAGE THERAPY "
+        },
+        {
+          "kind": "experience_evidence",
+          "text": "более 10 лет практики тайского массажа",
+          "quote": "Soy Daria, masajista certificada de masaje tailandés con más de diez años de experiencia."
+        },
+        {
+          "kind": "review",
+          "text": "отзывы клиентов Google о сеансах",
+          "quote": "★★★★★ Outstanding Thai massage! She worked on both my husband and me, tailoring her technique to our very different preferences for pressure and stretching."
+        },
+        {
+          "kind": "review",
+          "text": "отзыв после 90-минутного сеанса",
+          "quote": "Después de nuestra clase de Ashtanga, he recibido 90 minutos de masaje tailandés en Barcelona. QUÉ LOCURA! 🙆‍♀️ Esa mujer tiene manos mágicas"
+        },
+        {
+          "kind": "demonstration",
+          "text": "изготовление травяных компрессов",
+          "quote": "He recibido las pindas herbales de Tailandia, las siguientes las haré yo Herbal balls"
+        },
+        {
+          "kind": "experience_evidence",
+          "text": "фото с сертификатами школы Wat Pho",
+          "quote": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai."
+        },
+        {
+          "kind": "demonstration",
+          "text": "приготовление травяного бальзама для массажа",
+          "quote": "Making herbal balm for massages"
+        }
+      ],
+      "summary": "Историй с результатом в разобранных материалах не найдено. Основания доверия есть (7), но это свидетельства опыта автора, а не результаты клиентов.",
+      "scope": ""
+    },
+    "lines": {
+      "available": true,
+      "total": 6,
+      "unassigned": 0,
+      "collected": 7,
+      "dropped": 1,
+      "dropped_why": "1 исключено как повтор или часть другой публикации",
+      "period": "с 19 марта 2019 по 5 апреля 2026",
+      "sample": 7,
+      "scope": "",
+      "rows": [
+        {
+          "name": "Личное и практика вне кабинета",
+          "description": "Неформальные зарисовки из жизни мастера: обмен массажем в парке, ретриты",
+          "count": 2,
+          "share": 33.3,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [
+            {
+              "name": "Личность",
+              "count": 2,
+              "share": 100.0
+            }
+          ],
+          "first": "2019-03-19",
+          "last": "2019-03-28",
+          "items": [
+            {
+              "id": "C:Bvj5OBZlG9u",
+              "date": "2019-03-28",
+              "url": "https://www.instagram.com/p/Bvj5OBZlG9u/",
+              "text": "Intercambio de masaje en el parque. На серьезных щах. Photo credit @kney.k",
+              "lm": false,
+              "warm": [
+                "Личность"
+              ],
+              "linked": false,
+              "er": 24.19
+            },
+            {
+              "id": "C:BvMDwPXFr1I",
+              "date": "2019-03-19",
+              "url": "https://www.instagram.com/p/BvMDwPXFr1I/",
+              "text": "When someome asks you to massage them on silent retreat.",
+              "lm": false,
+              "warm": [
+                "Личность"
+              ],
+              "linked": false,
+              "er": 17.74
+            }
+          ],
+          "er": {
+            "min": 17.74,
+            "max": 24.19,
+            "med": 20.96,
+            "avg": 20.96,
+            "n": 2
+          },
+          "likes": {
+            "avg": 12,
+            "med": 12,
+            "n": 2
+          },
+          "comments": {
+            "avg": 0,
+            "med": 0,
+            "n": 2
+          },
+          "views": null
+        },
+        {
+          "name": "Знакомство с мастером и услугами",
+          "description": "Автор рассказывает о себе, своём подходе и видах массажа, которые предлагает",
+          "count": 1,
+          "share": 16.7,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 1,
+          "warmups": [
+            {
+              "name": "Эксперт",
+              "count": 1,
+              "share": 100.0
+            },
+            {
+              "name": "Продукт",
+              "count": 1,
+              "share": 100.0
+            }
+          ],
+          "first": "2026-04-05",
+          "last": "2026-04-05",
+          "items": [
+            {
+              "id": "C:DWxE3LnDFBZ",
+              "date": "2026-04-05",
+              "url": "https://www.instagram.com/p/DWxE3LnDFBZ/",
+              "text": "🇪🇸 ¡Hola! Soy Daria, terapeuta certificada en masaje tailandés con más de 10 años de experiencia. Me formé en masaje tradicional y terapéutico en la escuela Wat Pho de Tailandia, además de realizar formación y prácticas ",
+              "lm": false,
+              "warm": [
+                "Эксперт",
+                "Продукт"
+              ],
+              "linked": true,
+              "er": 24.19
+            }
+          ],
+          "er": {
+            "min": 24.19,
+            "max": 24.19,
+            "med": 24.19,
+            "avg": 24.19,
+            "n": 1
+          },
+          "likes": {
+            "avg": 14,
+            "med": 14,
+            "n": 1
+          },
+          "comments": {
+            "avg": 1,
+            "med": 1,
+            "n": 1
+          },
+          "views": null
+        },
+        {
+          "name": "Закулисье работы",
+          "description": "Процесс подготовки к сеансам — например, изготовление травяного бальзама и компрессов",
+          "count": 1,
+          "share": 16.7,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 1,
+          "warmups": [
+            {
+              "name": "Продукт",
+              "count": 1,
+              "share": 100.0
+            }
+          ],
+          "first": "2025-11-14",
+          "last": "2025-11-14",
+          "items": [
+            {
+              "id": "C:DRC633gjHgi",
+              "date": "2025-11-14",
+              "url": "https://www.instagram.com/p/DRC633gjHgi/",
+              "text": "Making herbal balm for massages",
+              "lm": false,
+              "warm": [
+                "Продукт"
+              ],
+              "linked": true,
+              "er": 17.74
+            }
+          ],
+          "er": {
+            "min": 17.74,
+            "max": 17.74,
+            "med": 17.74,
+            "avg": 17.74,
+            "n": 1
+          },
+          "likes": {
+            "avg": 10,
+            "med": 10,
+            "n": 1
+          },
+          "comments": {
+            "avg": 1,
+            "med": 1,
+            "n": 1
+          },
+          "views": null
+        },
+        {
+          "name": "Обучение и сертификация",
+          "description": "Истории о школах тайского массажа и полученных сертификатах как подтверждение квалификации",
+          "count": 1,
+          "share": 16.7,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [
+            {
+              "name": "Эксперт",
+              "count": 1,
+              "share": 100.0
+            }
+          ],
+          "first": "2025-11-14",
+          "last": "2025-11-14",
+          "items": [
+            {
+              "id": "C:DRC6cfgDFbH",
+              "date": "2025-11-14",
+              "url": "https://www.instagram.com/p/DRC6cfgDFbH/",
+              "text": "Me and two other students with Wat Pho school certificates in 2018, Chiang Mai.",
+              "lm": false,
+              "warm": [
+                "Эксперт"
+              ],
+              "linked": false,
+              "er": 22.58
+            }
+          ],
+          "er": {
+            "min": 22.58,
+            "max": 22.58,
+            "med": 22.58,
+            "avg": 22.58,
+            "n": 1
+          },
+          "likes": {
+            "avg": 12,
+            "med": 12,
+            "n": 1
+          },
+          "comments": {
+            "avg": 2,
+            "med": 2,
+            "n": 1
+          },
+          "views": null
+        },
+        {
+          "name": "Пространство и атмосфера кабинета",
+          "description": "Съёмки места приёма и визуальная подача обстановки",
+          "count": 1,
+          "share": 16.7,
+          "lead_magnet": 0,
+          "lead_magnet_share": 0.0,
+          "linked": 0,
+          "warmups": [],
+          "first": "2025-11-14",
+          "last": "2025-11-14",
+          "items": [
+            {
+              "id": "C:DRC5bmTjGD-",
+              "date": "2025-11-14",
+              "url": "https://www.instagram.com/p/DRC5bmTjGD-/",
+              "text": "photos @agnieszkabua",
+              "lm": false,
+              "warm": [],
+              "linked": false,
+              "er": 17.74
+            }
+          ],
+          "er": {
+            "min": 17.74,
+            "max": 17.74,
+            "med": 17.74,
+            "avg": 17.74,
+            "n": 1
+          },
+          "likes": {
+            "avg": 11,
+            "med": 11,
+            "n": 1
+          },
+          "comments": {
+            "avg": 0,
+            "med": 0,
+            "n": 1
+          },
+          "views": null
+        }
+      ],
+      "summary": "6 материалов распределились по 5 линиям. Лид-магнит есть в 0.0% материалов.",
+      "intro": "Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.",
+      "note": "Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."
+    },
+    "feed_warmups": {
+      "available": true,
+      "total": 6,
+      "rows": [
+        {
+          "key": "niche",
+          "name": "Ниша и проблема",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "key": "expert",
+          "name": "Эксперт",
+          "count": 2,
+          "share": 33.3
+        },
+        {
+          "key": "personality",
+          "name": "Личность",
+          "count": 2,
+          "share": 33.3
+        },
+        {
+          "key": "product",
+          "name": "Продукт",
+          "count": 2,
+          "share": 33.3
+        },
+        {
+          "key": "objection",
+          "name": "Возражения",
+          "count": 0,
+          "share": 0.0
+        }
+      ],
+      "none": 1,
+      "lm_only": 0,
+      "summary": "Из 6 публикаций ленты: ниша и проблема — 0, эксперт — 2, личность — 2, продукт — 2, возражения — 0. Не прогревают ни одну строку: 1. Без единой публикации: ниша и проблема, возражения.",
+      "note": "Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается."
+    }
+  }
+}

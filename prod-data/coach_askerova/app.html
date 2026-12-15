@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Без viewport телефон рисует страницу шириной 980 px и сжимает её:
+     в Telegram и мобильном браузере отчёт выглядел мелким (28.10.2026). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Отчёт по блогу</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: одна колонка, три вкладки, нижняя панель навигации.
+   Экран «Проверки» уходит в карточку элемента и возвращается назад. */
+:root{
+  /* Палитра Instagram: нейтральные поверхности приложения плюс фирменный
+     градиент. Градиент — только акцент: кольцо аватара, активная вкладка,
+     карточка первого шага. На тексте он не используется, иначе читать
+     отчёт на несколько экранов невозможно. */
+  --bg:#fafafa; --card:#fff; --soft:#f7f7f7;
+  /* У Instagram вторичный серый #8e8e8e — на белом это 3,3 к 1, ниже нормы
+     читаемости. Отчёт читают, а не листают, поэтому затемнён до 5,3. */
+  --ink:#262626; --body:#3c3c43; --muted:#6e6e6e; --faint:#b0b0b0;
+  --line:#dbdbdb; --line-soft:#efefef;
+  --brand:#c13584; --brand-soft:#fdeef5;
+  --grad:linear-gradient(135deg,#405de6 0%,#833ab4 28%,#c13584 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  /* Оранжевый взят из самого градиента: внимание и бренд говорят одним
+     языком. Зелёный подобран к пурпурному, у Instagram своего нет. */
+  --warn:#c2410c; --warn-bg:#fff1e8; --ok:#00795c; --ok-bg:#e2f4ef;
+  --unk:#8e8e8e; --unk-bg:#f0f0f0;
+  --f:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{
+  --bg:#000; --card:#121212; --soft:#1c1c1c;
+  --ink:#fafafa; --body:#d8d8d8; --muted:#a8a8a8; --faint:#5c5c5c;
+  --line:#2a2a2a; --line-soft:#212121;
+  --brand:#e1306c; --brand-soft:#2a1620;
+  --grad:linear-gradient(135deg,#5b73ee 0%,#9b4fd0 28%,#dc4b9c 52%,
+         #e1306c 68%,#f77737 86%,#fcaf45 100%);
+  --warn:#f77737; --warn-bg:#2b1a0f; --ok:#3ec49b; --ok-bg:#0f2620;
+  --unk:#a8a8a8; --unk-bg:#1f1f1f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+/* Базовый размер иконки. Без него инлайновый svg без width/height
+   растягивается до размера контейнера — стрелка «первого шага» занимала
+   пол-экрана. */
+svg{width:18px;height:18px;flex:0 0 auto}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.5 var(--f);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:0 16px 92px;min-height:100%}
+
+h1{font:700 25px/1.2 var(--f);color:var(--ink);margin:0;letter-spacing:-.02em}
+h2{font:700 19px/1.25 var(--f);color:var(--ink);margin:0 0 12px;
+  letter-spacing:-.01em}
+h3{font:600 15.5px/1.3 var(--f);color:var(--ink);margin:0}
+
+/* ── шапка ── */
+.top{display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 16px;gap:12px}
+.acct{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+/* Кольцо вокруг аватара — как у истории в Instagram. */
+.ava{width:52px;height:52px;border-radius:50%;flex:0 0 52px;display:grid;
+  place-items:center;background:var(--grad);padding:2.5px;
+  font:700 16px/1 var(--f);letter-spacing:.02em;color:var(--brand)}
+.ava > span{width:100%;height:100%;border-radius:50%;background:var(--card);
+  display:grid;place-items:center}
+.acct .u{font:600 16px/1.3 var(--f);color:var(--ink)}
+.acct .c{font:400 13px/1.4 var(--f);color:var(--muted);margin-top:2px}
+
+/* ── вкладки ── */
+.tabs{display:flex;gap:6px;background:var(--line-soft);border-radius:12px;
+  padding:4px;margin-bottom:18px}
+.tabs button{flex:1 1 0;min-width:0;border:0;background:transparent;
+  cursor:pointer;font:600 13.5px/1 var(--f);color:var(--muted);padding:10px 8px;
+  border-radius:9px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.tabs button[aria-selected=true]::after{content:"";display:block;height:2.5px;
+  border-radius:2px;background:var(--grad);margin:7px 10px -3px}
+.tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ── карточки ── */
+.card{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:5px 10px;font:600 11.5px/1 var(--f)}
+.pill svg{width:13px;height:13px;flex:0 0 13px}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.unknown,.pill.muted{background:var(--unk-bg);color:var(--unk)}
+.pill.soft{background:var(--brand-soft);color:var(--brand)}
+.pill.file{background:var(--brand-soft);color:var(--brand)}
+
+.lead{font:700 18px/1.35 var(--f);color:var(--ink);margin:12px 0 0;
+  letter-spacing:-.01em}
+.sub{font:400 14px/1.5 var(--f);color:var(--muted);margin:7px 0 0}
+
+/* ── сетка элементов ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:14px;cursor:pointer;text-align:left;width:100%;
+  font:inherit;color:inherit;display:flex;flex-direction:column;
+  gap:9px;min-width:0}
+.tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tile .th{display:flex;align-items:center;gap:8px;min-width:0}
+.tile .th svg{width:17px;height:17px;flex:0 0 17px;color:var(--muted)}
+/* Название переносится, а не обрезается: «Доказательс…» не читается. */
+.tile .th b{font:600 14.5px/1.3 var(--f);color:var(--ink);min-width:0;
+  overflow-wrap:anywhere}
+.tile .th{align-items:flex-start}
+.tile .th svg,.tile .th .ch{margin-top:1px}
+.tile .th .ch{margin-left:auto;color:var(--faint);flex:0 0 auto}
+
+
+/* ── список проверок ── */
+.row{display:flex;align-items:center;gap:12px;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:14px;padding:15px 16px;
+  margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;
+  color:inherit}
+.row .num{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:grid;
+  place-items:center;background:var(--brand-soft);color:var(--brand);
+  font:700 12.5px/1 var(--f)}
+.row .tx{min-width:0;flex:1 1 auto}
+.row .tx b{display:block;font:600 15px/1.3 var(--f);color:var(--ink)}
+.row .tx span{display:block;font:400 13px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.row .ch{color:var(--faint);flex:0 0 auto}
+
+/* ── детальный экран ── */
+.back{display:inline-flex;align-items:center;gap:7px;border:0;background:0;
+  cursor:pointer;color:var(--muted);font:600 13.5px/1 var(--f);padding:6px 0;
+  margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.info{display:flex;gap:11px;background:var(--brand-soft);border-radius:14px;
+  padding:14px 15px;margin-bottom:16px}
+.info svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.info b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink)}
+.info span{display:block;font:400 13.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px}
+
+.crit{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:15px 16px;margin-bottom:10px}
+.crit .ch{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.crit p{margin:9px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.crit p.why{color:var(--muted);font-size:13.5px}
+.crit details{margin-top:11px}
+.crit summary{font:600 12.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.crit summary::-webkit-details-marker{display:none}
+.crit summary::after{content:"+"}
+.crit details[open] summary::after{content:"–"}
+.crit .inner{margin-top:9px;padding:12px;background:var(--soft);
+  border-radius:10px}
+.crit .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em}
+.crit .inner p{margin:5px 0 0;font-size:13.5px}
+.crit .sep{height:1px;background:var(--line);margin:11px 0}
+.offers{margin:10px 0 0;padding:0;list-style:none}
+.offers li{padding:8px 0;border-top:1px solid var(--line-soft)}
+/* ── Архитектура прогрева: раскрывашка с инфографикой ──
+   Слева шкала «температуры» от холодного к горячему, справа пять аспектов
+   по порядку и в конце целевое действие. Без картинки: вёрстка
+   перестраивается под ширину телефона и тему. */
+.arch{margin:11px 0 0;border:1px solid var(--line-soft);border-radius:14px;
+  background:var(--card)}
+.arch > summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+  gap:9px;padding:13px 14px;font:600 14px/1.3 var(--f);color:var(--ink)}
+.arch > summary::-webkit-details-marker{display:none}
+.arch > summary svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.arch > summary::after{margin-left:auto;color:var(--brand);font-weight:600}
+.arch .ab{padding:0 14px 14px}
+.arch .def{margin:0;font:400 13.5px/1.55 var(--f);color:var(--body)}
+.ag{display:grid;grid-template-columns:30px 1fr;column-gap:12px;margin-top:14px}
+.ag .therm{grid-row:1 / span 7;width:8px;margin:0 auto;border-radius:6px;
+  background:linear-gradient(180deg,#5b8def 0%,#8f6be8 30%,#c13584 62%,#f77737 100%)}
+.ag .end{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;padding:2px 0 8px}
+.ag .st{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;
+  margin-bottom:7px;border-radius:11px;background:var(--soft)}
+.ag .st .n{flex:0 0 22px;height:22px;border-radius:50%;display:grid;
+  place-items:center;background:var(--grad);color:#fff;font:700 11px/1 var(--f)}
+.ag .st b{display:block;font:650 13.5px/1.3 var(--f);color:var(--ink)}
+.ag .st .t{font:600 10.5px/1 var(--f);color:var(--muted);text-transform:uppercase;
+  letter-spacing:.05em;margin-left:6px}
+.ag .st span.s{display:block;margin-top:3px;font:400 12.5px/1.45 var(--f);
+  color:var(--muted)}
+.ag .goal{display:flex;gap:10px;align-items:center;padding:11px 12px;
+  border-radius:11px;background:var(--grad);color:#fff}
+.ag .goal svg{flex:0 0 18px;width:18px;height:18px}
+.ag .goal b{display:block;font:700 13.5px/1.3 var(--f)}
+.ag .goal span{display:block;font:400 12px/1.35 var(--f);opacity:.9}
+.searched{display:flex;gap:6px;align-items:flex-start;margin:9px 0 0;
+  font:400 12.5px/1.45 var(--f);color:var(--faint)}
+.searched svg{flex:none;margin-top:1px;color:var(--faint)}
+/* Откуда вывод: цитата и ссылка на материал под каждым пунктом. */
+.src{margin-top:11px}
+.src ul{list-style:none;margin:0;padding:0}
+.src li{padding:9px 0;border-top:1px solid var(--line)}
+.src li:first-child{border-top:0;padding-top:4px}
+.src q{display:block;font:400 13px/1.5 var(--f);color:var(--body);
+  quotes:"«" "»"}
+.src a,.src .nolink{display:inline-block;margin-top:5px;
+  font:500 11.5px/1 var(--f);color:var(--brand);text-decoration:none}
+.src a:hover{text-decoration:underline}
+.src .nolink{color:var(--faint)}
+.qlist{list-style:none;margin:11px 0 0;padding:0}
+.qlist li{display:flex;gap:10px;padding:9px 0;
+  border-top:1px solid var(--line-soft)}
+.qmark{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:grid;
+  place-items:center;font:700 10px/1 var(--f);margin-top:1px}
+.qmark.on{background:var(--ok-bg);color:var(--ok)}
+.qmark.off{background:var(--warn-bg);color:var(--warn)}
+.qtx{min-width:0}
+.qtx b{display:block;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.where2 a{color:var(--brand);text-decoration:none}
+.where2 a:hover{text-decoration:underline}
+.where2{display:block;font:500 11.5px/1.4 var(--f);color:var(--muted);
+  margin-top:3px}
+.ev{display:block;font:400 12.5px/1.45 var(--f);color:var(--body);
+  margin-top:4px;padding-left:9px;border-left:2px solid var(--line-soft)}
+.bio{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  padding:15px 16px;margin-bottom:16px}
+.bio .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:12px}
+.bio .bh{display:flex;align-items:center;gap:12px}
+.bio .bh b{display:block;font:600 14.5px/1.3 var(--f);color:var(--ink)}
+.ava.sm{width:48px;height:48px;flex:0 0 48px;font-size:14px}
+.bio .bs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;
+  font:400 12.5px/1.3 var(--f);color:var(--muted)}
+.bio .bs i{font-style:normal;font-weight:600;color:var(--ink)}
+.bio .bn{margin-top:12px;font:600 14px/1.4 var(--f);color:var(--ink)}
+.bio .bt{margin-top:2px;font:400 14px/1.45 var(--f);color:var(--body);
+  white-space:pre-line;overflow-wrap:anywhere}
+.bio .bl{display:flex;gap:6px;align-items:flex-start;margin-top:7px;
+  font:600 13.5px/1.35 var(--f);color:#00376b;text-decoration:none;overflow-wrap:anywhere}
+.bio .bl svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+.bio .bl em{font-style:normal;font-weight:400;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bio .bl{color:#e0f1ff}}
+:root[data-theme=dark] .bio .bl{color:#e0f1ff}
+/* ── карточка продукта в «Продуктах» ── */
+.prod{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;
+  margin-bottom:12px}
+.prod > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;
+  gap:10px;padding:15px 16px}
+.prod > summary::-webkit-details-marker{display:none}
+.prod > summary .pn{flex:1;min-width:0;font:600 15px/1.35 var(--f);color:var(--ink)}
+.prod > summary::after{content:"+";font:600 16px/1 var(--f);color:var(--brand);
+  margin-top:2px}
+.prod[open] > summary::after{content:"–"}
+.prod .pb{padding:0 16px 14px}
+.prod .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:0 0 4px}
+.prod .kv{margin-bottom:12px}
+.prod .crit{border-radius:12px;background:var(--soft);border-color:transparent}
+.kv{width:100%;border-collapse:collapse;margin-top:6px;
+  font:400 12.5px/1.45 var(--f);border-left:2px solid var(--line-soft)}
+.kv th{width:1%;white-space:nowrap;text-align:left;vertical-align:top;
+  font-weight:600;color:var(--muted);padding:3px 10px 3px 9px}
+.kv td{color:var(--body);padding:3px 0;overflow-wrap:anywhere}
+.kv tr+tr th,.kv tr+tr td{border-top:1px solid var(--line-soft)}
+.miss{display:block;font:500 12px/1.4 var(--f);color:var(--warn);margin-top:3px}
+.num2{font:600 12.5px/1.3 var(--f);color:var(--muted);flex:0 0 auto;
+  font-variant-numeric:tabular-nums}
+.track{height:5px;border-radius:3px;background:var(--line-soft);margin-top:9px;
+  overflow:hidden}
+.track i{display:block;height:100%;background:var(--grad)}
+.mt{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px}
+.mt span{font:400 12px/1.4 var(--f);color:var(--muted)}
+.mt b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.posts{margin-top:11px}
+.posts > summary{font:600 12px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;display:flex;align-items:center;gap:5px}
+.posts > summary::-webkit-details-marker{display:none}
+.posts > summary::after{content:"+"}
+.posts[open] > summary::after{content:"–"}
+.ic{display:inline-flex;align-items:center;gap:3px}
+.ic svg{width:12px;height:12px;flex:0 0 12px;color:var(--brand)}
+.pm a{display:inline-flex;align-items:center;gap:3px}
+.pm a svg{width:11px;height:11px;flex:0 0 11px}
+.wl{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;align-items:center}
+.wl .wh{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.05em;margin-right:2px}
+.wl .wt{font:500 11.5px/1 var(--f);background:var(--brand-soft);color:var(--brand);
+  border-radius:6px;padding:5px 7px}
+.wl .wt b{font-weight:700}
+.wl .wn{font:400 11.5px/1.3 var(--f);color:var(--faint)}
+.wl.sm{margin-top:6px}
+.wl.sm .wt{font-size:11px;padding:4px 6px}
+.fw{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:10px;
+  align-items:center;padding:6px 0}
+.fw .fn{font:600 13px/1.3 var(--f);color:var(--ink)}
+.fw .track{margin:0}
+.aud .ch{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.aud .lb{font:600 11px/1 var(--f);color:var(--faint);text-transform:uppercase;
+  letter-spacing:.06em;margin:14px 0 6px}
+.aud p{margin:0;font:400 14px/1.5 var(--f);color:var(--body)}
+.needs{list-style:none;margin:0;padding:0}
+.needs li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;
+  border-top:1px solid var(--line-soft);font:400 13.5px/1.45 var(--f);color:var(--body)}
+.needs li:first-child{border-top:0}
+.needs .tx{flex:1;min-width:0}
+.needs .gen{font:500 11px/1 var(--f);color:var(--warn);white-space:nowrap}
+.needs a{flex:0 0 auto;color:var(--brand);margin-top:2px}
+.needs a svg{width:14px;height:14px}
+.scale{margin-top:11px}
+.scale .sv{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;
+  font:400 13px/1.4 var(--f);color:var(--muted)}
+.scale .sv b{font:700 18px/1 var(--f);color:var(--ink)}
+.scale .sv span{margin-left:auto;font-weight:600;color:var(--ink)}
+.scale .track{margin-top:7px;height:7px}
+.prow{padding:12px 0;border-top:1px solid var(--line-soft);margin-top:10px}
+.prow .chd{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prow .pm{font:500 12px/1.3 var(--f);color:var(--brand);text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px}
+.prow .pm svg{width:11px;height:11px}
+.kv td.ok{color:var(--ok)}
+.kv td.no{color:var(--warn)}
+.crit details:not([open]) > summary::after{content:"+"}
+.crit details[open] > summary::after{content:"–"}
+.trust{margin-top:8px}
+.cchecks{margin-top:12px;border-top:1px solid var(--line-soft)}
+.cc{border-bottom:1px solid var(--line-soft)}
+.cc > summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;
+  padding:11px 0}
+.cc > summary::-webkit-details-marker{display:none}
+.cc > summary .ct{flex:1;min-width:0;font:600 13.5px/1.35 var(--f);color:var(--ink)}
+.cc > summary::after{content:"+";font:600 15px/1 var(--f);color:var(--brand)}
+.cc[open] > summary::after{content:"–"}
+.cc .cb .crit{margin:0 0 11px;background:var(--soft);border-color:transparent}
+.cc .cb .crit > .ch{display:none}
+/* ── Главное: лид → две группы → примечание ──
+   Иерархия: надпечатка, лид обычного веса, группы на тонированных
+   подложках, текст пунктов во всю ширину, ссылка на раздел — под текстом. */
+.hero{padding:18px 18px 16px}
+.eyebrow{font:700 11.5px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--brand)}
+.hlead{margin:10px 0 0;font:600 17px/1.45 var(--f);color:var(--ink);
+  letter-spacing:-.005em;text-wrap:pretty}
+.hsum{margin:10px 0 0;padding:0;list-style:none}
+.hsum > li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:6px 0;
+  font:600 16px/1.4 var(--f);color:var(--ink);text-wrap:pretty}
+.hsum .mk svg{width:18px;height:18px;display:block;margin-top:2px}
+.hsum .ok .mk{color:var(--ok)} .hsum .warn .mk{color:var(--warn)}
+.hsum ul{margin:6px 0 0;padding-left:18px;font:400 14.5px/1.45 var(--f);color:var(--body)}
+.hsum ul li{margin:3px 0}
+.hl{margin-top:14px;border-radius:12px;padding:12px 14px 4px}
+.hl.ok{background:var(--ok-bg)}
+.hl.warn{background:var(--warn-bg)}
+.hl .hh{margin:0 0 4px;font:700 12px/1.2 var(--f);letter-spacing:.05em;
+  text-transform:uppercase}
+.hl.ok .hh{color:var(--ok)}
+.hl.warn .hh{color:var(--warn)}
+.hl ul{list-style:none;margin:0;padding:0}
+.hl li{display:grid;grid-template-columns:20px 1fr;gap:10px;padding:9px 0;
+  border-top:1px solid color-mix(in srgb, currentColor 10%, transparent)}
+.hl li:first-child{border-top:0}
+.hl.ok li{color:var(--ok)} .hl.warn li{color:var(--warn)}
+.hl .mk svg{width:18px;height:18px;display:block;margin-top:1px}
+.hl .tx{min-width:0;font:400 14.5px/1.45 var(--f);color:var(--ink);text-wrap:pretty}
+.hl .go{display:block;margin-top:3px;border:0;background:0;padding:0;cursor:pointer;
+  font:600 12.5px/1.3 var(--f);color:var(--brand);text-align:left}
+.hl .go:hover{text-decoration:underline}
+.wa{display:inline-flex;align-items:center;gap:7px;margin-top:11px;
+  background:#25d366;color:#fff;border-radius:10px;padding:10px 14px;
+  font:600 13.5px/1 var(--f);text-decoration:none}
+.wa svg{width:17px;height:17px;flex:0 0 17px}
+.wa:hover{filter:brightness(.95)}
+.aud .ask{align-items:flex-start}
+.aud .ask .cdl{display:block;margin-top:9px;font:600 13px/1.4 var(--f);color:var(--ink)}
+.aud .ask ul.cd{margin:5px 0 0;padding-left:17px;font:400 13px/1.45 var(--f);color:var(--body)}
+.aud .ask ul.cd li{margin:3px 0}
+.aud .ask ul.cd b{display:inline;margin:0;font:600 13px/1.45 var(--f);color:var(--ink)}
+.cta{margin-top:16px;border-radius:16px;padding:18px;background:var(--grad);color:#fff}
+.cta b{display:block;font:700 17px/1.3 var(--f)}
+.cta span{display:block;margin-top:6px;font:400 14px/1.45 var(--f);opacity:.95}
+.cta .wa{margin-top:13px;background:#fff;color:#128c4b}
+.fhd{display:flex;align-items:center;gap:8px}
+.fhd .fn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--card);font:700 11.5px/1 var(--f)}
+.fix.first{border:1.5px solid var(--brand)}
+.start{font:600 11.5px/1 var(--f);color:var(--brand);background:var(--brand-soft);
+  border-radius:999px;padding:5px 9px}
+.fadd{margin-top:12px;padding:12px 13px;background:var(--soft);border-radius:12px}
+.fadd .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fadd p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--body)}
+.chips b.main{background:var(--ink);color:var(--card)}
+.tofix{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin-top:14px;border:0;border-radius:14px;padding:15px 16px;
+  cursor:pointer;background:var(--grad);color:#fff;font:700 15px/1.3 var(--f);
+  text-align:left}
+.tofix svg{width:18px;height:18px;flex:0 0 18px}
+.recheck{margin-top:16px;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.recheck a{color:var(--brand)}
+.ffound{margin:6px 0 0;font:400 14px/1.5 var(--f);color:var(--body)}
+.fmore{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+.fmore > summary{list-style:none;cursor:pointer;font:600 13px/1.3 var(--f);
+  color:var(--brand);padding:2px 0}
+.fmore > summary::-webkit-details-marker{display:none}
+.fmore > summary::after{content:" +"}
+.fmore[open] > summary::after{content:" –"}
+.pgh{margin:16px 0 10px;font:700 13px/1.2 var(--f);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em}
+.feed{list-style:none;margin:2px 0 12px;padding:0;border-left:2px solid var(--line-soft)}
+.feed li{padding:5px 0 5px 10px;font:400 13px/1.45 var(--f);color:var(--body)}
+.feed b{display:block;font-weight:600;color:var(--ink)}
+.feed span{display:block;color:var(--muted)}
+.feed em{display:block;font-style:normal;font-size:12px;color:var(--warn)}
+.plist{list-style:none;margin:10px 0 0;padding:0}
+.plist li{display:flex;gap:11px;padding:8px 0;
+  border-top:1px solid var(--line-soft)}
+.pm{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;
+  font:500 11px/1.4 var(--f);color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.pm a{color:var(--brand);text-decoration:none}
+.pm a:hover{text-decoration:underline}
+.pe{font-weight:600;color:var(--ink)}
+.pt{min-width:0;font:400 13px/1.5 var(--f);color:var(--body)}
+.where{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pl{flex:1 1 140px;min-width:0;border:1px solid var(--line-soft);
+  border-radius:9px;padding:8px 10px;background:var(--soft)}
+.pl b{display:block;font:600 9.5px/1 var(--f);text-transform:uppercase;
+  letter-spacing:.07em;color:var(--faint)}
+.pl i{display:block;font:500 12px/1.4 var(--f);font-style:normal;
+  color:var(--ink);margin-top:4px;overflow-wrap:anywhere}
+.pl.yes{border-color:var(--ok);background:var(--ok-bg)}
+.pl.yes b,.pl.yes i{color:var(--ok)}
+.pl.no i{color:var(--warn)}
+.chd{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.chips b.on{background:var(--ok-bg);color:var(--ok)}
+.chips b{color:var(--warn);background:var(--warn-bg)}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{padding:10px 0;border-bottom:1px solid var(--line-soft);
+  display:flex;flex-direction:column;gap:4px}
+.tlist li:last-child{border-bottom:0}
+.tlist .tx{font:400 14px/1.45 var(--f);color:var(--body);
+  padding-left:15px;position:relative}
+.tlist .tx::before{content:"";position:absolute;left:0;top:8px;width:5px;
+  height:5px;border-radius:50%;background:var(--brand)}
+.tlist summary{font:500 11.5px/1 var(--f);color:var(--brand);cursor:pointer;
+  list-style:none;margin-left:15px}
+.tlist summary::-webkit-details-marker{display:none}
+.q{margin:8px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.offers b{display:block;font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.offers span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:2px}
+
+/* ── доработки ── */
+.fix{background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:17px;margin-bottom:12px}
+.fix h3{margin:11px 0 0}
+.fix .for{font:400 13.5px/1.4 var(--f);color:var(--muted);margin-top:4px}
+.fline{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.fline:last-of-type{border-bottom:0}
+.fline svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand);margin-top:1px}
+.fline .tx{min-width:0}
+.fline .lb{font:600 12.5px/1.3 var(--f);color:var(--ink)}
+.fline p{margin:4px 0 0;font:400 13.5px/1.5 var(--f);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chips b{font:500 12px/1 var(--f);background:var(--soft);color:var(--body);
+  border-radius:7px;padding:6px 9px}
+.fix .q{margin:7px 0 0;padding-left:11px;border-left:2px solid var(--line);
+  font:400 13px/1.45 var(--f);color:var(--muted);font-style:italic}
+.ask{display:flex;align-items:center;gap:11px;background:var(--brand-soft);
+  border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.ask svg{flex:0 0 18px;width:18px;height:18px;color:var(--brand)}
+.ask .lb{font:600 11.5px/1 var(--f);color:var(--brand);
+  text-transform:uppercase;letter-spacing:.06em}
+.ask b{display:block;font:600 14.5px/1.35 var(--f);color:var(--ink);margin-top:5px}
+.ask span{display:block;font:400 13px/1.45 var(--f);color:var(--muted);
+  margin-top:4px}
+
+.note{font:400 12.5px/1.5 var(--f);color:var(--faint);margin:12px 0 0;
+  display:flex;gap:7px}
+.note svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+
+/* ── нижняя панель ── */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);
+  border-top:1px solid var(--line);display:flex;
+  padding:0 0 env(safe-area-inset-bottom,0px);z-index:20}
+.nav button{flex:1 1 0;border:0;background:0;cursor:pointer;padding:9px 4px 11px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font:600 11px/1 var(--f);color:var(--faint)}
+.nav button[aria-selected=true]{color:var(--brand)}
+.nav button[aria-selected=true]::before{content:"";position:absolute;top:0;
+  left:22%;right:22%;height:2.5px;border-radius:0 0 2px 2px;
+  background:var(--grad)}
+.nav button{position:relative}
+.nav button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.nav svg{width:21px;height:21px}
+footer{font:400 12px/1.6 var(--f);color:var(--faint);margin-top:22px;
+  padding-top:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <a id="home" href="/" hidden style="display:inline-block;margin-top:16px;
+    font:600 13.5px/1 var(--f);color:var(--muted);text-decoration:none">← Мои проверки</a>
+  <div class="top"><h1 id="title">Отчёт по блогу</h1></div>
+  <div class="acct">
+    <div class="ava" id="ava"></div>
+    <div><div class="u" id="user"></div><div class="c" id="counts"></div></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="view"></div>
+  <footer id="foot"></footer>
+</div>
+<nav class="nav" id="nav"></nav>
+
+<script>
+const D = {"profile":{"u":"coach_askerova","name":"Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова","initials":"КК","posts":30,"highlights":6},"headline":{"text":"Блог понятно говорит, кому он и о чём, и показывает опыт автора. Но к покупке не ведёт: отзывов клиентов нет, цены нет, в шапке не сказано, зачем подписываться или покупать, публикации выходят реже раза в неделю.","parts":{"strong":"Блог понятно говорит, кому он и о чём, и показывает опыт автора.","problem":"К покупке не ведёт","reasons":["Отзывов клиентов нет","Цены нет","В шапке не сказано, зачем подписываться или покупать","Публикации выходят реже раза в неделю"]},"good":[{"text":"По шапке сразу ясно, кто автор и что предлагает.","where":"Шапка","el":"bio"},{"text":"Опыт подкреплён цифрами: 1 место в конкурсе, сложные проекты.","where":"Актуальные","el":"highlights"},{"text":"9 из 27 публикаций связаны с продуктом.","where":"Лента","el":"content"}],"bad":[{"text":"Нет отзывов клиентов.","where":"Актуальные","el":"highlights"},{"text":"У 5 из 5 продуктов не указана цена или как её узнать.","where":"Что продаёт блог","el":"offer"},{"text":"В шапке не сказано, зачем подписываться или покупать.","where":"Шапка","el":"bio"},{"text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели. Пока блог молчит, он выпадает из ленты подписчиков.","where":"Лента","el":"content"}]},"audience":{"who":"Наёмные специалисты и руководители, ищущие работу или рост дохода, а также HR-специалисты и работодатели, нанимающие и удерживающие сотрудников (предположение)","tasks":[{"text":"найти вакансии не только на HH, через телеграм-каналы","generic":false,"quote":"Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее.","url":"https://www.instagram.com/p/De9gBSSsuaG/"},{"text":"понять, почему резюме не приводит к приглашениям","generic":false,"quote":"Почему ваше резюме НЕ РАБОТАЕТ? 5 типичных ошибок, из-за которых HR пролистывают кандидатов","url":"https://www.instagram.com/stories/highlights/18106646443658513/"},{"text":"не попадаться на фейковые вакансии","generic":false,"quote":"Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».","url":"https://www.instagram.com/p/DcyHWV9MvCx/"},{"text":"выйти на зарплату от 200 тысяч и подготовиться к трудоустройству","generic":false,"quote":"Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.","url":"https://www.instagram.com/p/Dc-_7rpMGHy/"},{"text":"получать больше откликов при поиске работы","generic":false,"quote":"Можно отправить сотни откликов и остаться без ответа. А можно правильно выстроить поиск и быстро выйти на контакт с нужным работодателем.","url":"https://www.instagram.com/p/DcsvThOMBaq/"},{"text":"распознать выгорание на ранних признаках","generic":false,"quote":"Как понять, что выгорание уже наступило? Первые сигналы часто маскируются под «обычную усталость»","url":"https://www.instagram.com/stories/highlights/18105514360645662/"},{"text":"остановить текучку персонала в компании","generic":false,"quote":"ТЕКУЧКА ПЕРСОНАЛА как остановить и кто в ней виноват?","url":"https://www.instagram.com/stories/highlights/18071622020057247/"},{"text":"карьерный и профессиональный рост","generic":true,"quote":"Сопровождаю в мир карьерного и профессионального роста свободно и легко.","url":"https://www.instagram.com/coach_askerova/"}],"status":"passed","label":"В порядке","tone":"ok","searched":""},"custdev":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20CustDev%20%E2%80%94%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B8.%20%D0%9C%D0%BE%D0%B9%20%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%3A%20%40coach_askerova"},"consult":{"url":"https://wa.me/79257094511?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D1%8E%D1%89%D1%83%D1%8E%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D1%8E%D1%89%D0%B8%D0%B9%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82%20%D0%BF%D0%BE%20%D0%B8%D1%82%D0%BE%D0%B3%D0%B0%D0%BC%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8%20%40coach_askerova"},"elements":[{"id":"bio","name":"Шапка","icon":"user","about":"Что видит человек в первые секунды","criteria":[{"id":"3.1","title":"Понятно ли по шапке, кто автор и что он продаёт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"По шапке определяются оба элемента: кто представлен и что продаётся.","why":"","ideal":"Имя и описание вместе дают оба ответа: кто это и чем занимается. Без перехода в публикации.","value":"Первые секунды. Шапка — единственное, что видит человек из рекомендаций; если она не отвечает на два вопроса, он не идёт в контент.","evidence":[{"quote":"Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"},{"quote":"Сопровождаю в мир карьерного и профессионального роста свободно и легко.","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"3.2","title":"Говорит ли шапка, что человек получит от подписки или покупки?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.","why":"","ideal":"В описании сказано, что человек получит — подписчик или покупатель: «подборка вакансий каждую пятницу», «шаблоны ответов на вопросы рекрутёра», «разборы резюме подписчиков». Обещание конкретной пользы, а не призыв.","value":"Превращение случайного визита в действие. «Подписывайтесь» и «ссылка в шапке» — просьбы; названная польза — сделка, которую читатель может принять или отклонить.","evidence":[],"searched":"1 шапка профиля","checks":[],"cases":[]},{"id":"4.3","title":"Есть ли понятная ссылка на запись или контакт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Ссылка одна, назначение понятно: «Сайт».","why":"","ideal":"Есть хотя бы одна ссылка с понятной подписью, которая ведёт к записи. У каждой ссылки своя подпись, и по названиям видно, какая главная. Второстепенные не конкурируют с основной целью.","value":"Управление выбором. Несколько равных ссылок дробят переходы: часть уходит туда, где продажи нет, и выглядит как низкая конверсия.","evidence":[{"quote":"«Сайт»","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"}],"searched":"1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[],"preview":{"u":"coach_askerova","name":"Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова","bio":"Сопровождаю в мир карьерного и профессионального роста свободно и легко. \n Карьерный коуч, консультант. \nБольше про карьерный потенциал на  сайте ↓","followers":2864,"follows":5,"posts":90,"links":[{"url":"https://coachaskerova.ru/","title":"Сайт"}]}},{"id":"highlights","name":"Актуальные","icon":"circle","about":"Постоянная витрина: её видит каждый новый посетитель","criteria":[{"id":"5.1","title":"Рассказано ли в профиле, кто автор?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Есть содержательное представление: Татьяна Аскерова — карьерный коуч и консультант, HR с психологическим образованием, прошла путь от руководителя отдела подбора до HRD и HRBP, управляла консалтинговой компанией","why":"","ideal":"Содержательное представление: кто ты, чем занимаешься, какое отношение имеешь к продукту. Имени и логотипа недостаточно.","value":"Ответ на вопрос «кто это вообще». Покупатель решает не только про продукт, но и про человека за ним; без ответа решение откладывается.","evidence":[{"quote":"Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD, и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией. Пройдя и этот путь, я решила делиться своим опытом здесь.","url":"https://www.instagram.com/p/DWWy7MgDHNa/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.2","title":"Объяснено ли, как проходит работа или как пользоваться продуктом?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Порядок взаимодействия или способ использования продукта не описан.","why":"","ideal":"Описано, из чего состоит работа: в каком формате, в какой последовательности, что делает клиент и что автор, сколько это длится. Для товара — как выбрать, применять, ухаживать («как выбрать нужный тариф»). Способ получить лид-магнит этапом работы не считается.","value":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"5.4","title":"Проводят ли актуальные через все 5 этапов прогрева?","intro":"","arch":{"title":"Что такое прогрев","definition":"Прежде чем купить, человек проходит пять шагов доверия: понимает, что тема про него, верит, что автор в ней разбирается, узнаёт автора как человека, понимает, как устроен продукт, и снимает свои сомнения. Прогрев — это материалы, которые проводят по каждому шагу.","start":"Холодное знакомство","finish":"Целевое действие","finish_sub":"покупка, регистрация или подписка","rows":[{"n":"1","temp":"Холодный","name":"Ниша и проблема","shift":"«меня это не касается» → «это про меня, и это чего-то стоит»"},{"n":"2","temp":"Холодный","name":"Эксперт","shift":"«ещё один из интернета» → «он правда это умеет»"},{"n":"3","temp":"Тёплый","name":"Личность","shift":"«незнакомый человек» → «я его немного знаю»"},{"n":"4","temp":"Тёплый","name":"Продукт и метод","shift":"«непонятно, что я куплю» → «понятно, как это устроено»"},{"n":"5","temp":"Горячий","name":"Возражения","shift":"«да, но…» → «понятно, это не мой случай»"}]},"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"В актуальных есть 4 из 5 этапов прогрева.","why":"","ideal":"В актуальных есть материалы на все 5 этапов прогрева: прогрев к нише/проблеме, к эксперту, к личности, к продукту/методу и работа с возражениями.","value":"Готовность человека к разговору. Убеждение, которое никто не изменил в постоянной витрине, остаётся прежним — и чаще всего это «не сейчас».","evidence":[{"quote":"Рассуждение о том, какие компании выдерживают кризис: что экономия на людях, ожидание «героев» и отсутствие управления подсвечиваются кризисом, а выстоят те, у кого есть система и ясные правила.","url":"https://www.instagram.com/stories/highlights/17918651709099098/","where":"актуальное"},{"quote":"О токсичном руководителе как факторе выгорания, ошибок и увольнений, с переводом в Telegram-канал, где разобраны признаки токсичного начальника.","url":"https://www.instagram.com/stories/highlights/17910885159146956/","where":"актуальное"},{"quote":"Разбор пяти типичных ошибок в резюме (общие фразы, отсутствие структуры, лишняя информация, копирование должностных инструкций, безликость) с рекомендациями, как их исправить.","url":"https://www.instagram.com/stories/highlights/18106646443658513/","where":"актуальное"}],"searched":"6 актуальных","checks":[{"check":"warmup_block","question":"Прогрев к нише/проблеме","covered":true,"folders":["Выгорание","Кризис для HR","Резюме","Руководитель","Страхи","Текучка кадров"],"found":"осознание проблемы — Было: я не уверен в себе, потому что реально недостаточно хорош → Стало: страх «быть недостаточным» сформирован опытом оценки и критики, а не реальной некомпетентностью","found_kv":[["Аспект","осознание проблемы"],["Какое опасение закрывает","Было: я не уверен в себе, потому что реально недостаточно хорош"],["Что говорит блог","Стало: страх «быть недостаточным» сформирован опытом оценки и критики, а не реальной некомпетентностью"],["Подача","явно"]],"folder_links":[{"name":"Выгорание","url":"https://www.instagram.com/stories/highlights/18105514360645662/"},{"name":"Кризис для HR","url":"https://www.instagram.com/stories/highlights/17918651709099098/"},{"name":"Резюме","url":"https://www.instagram.com/stories/highlights/18106646443658513/"},{"name":"Руководитель","url":"https://www.instagram.com/stories/highlights/17910885159146956/"},{"name":"Страхи","url":"https://www.instagram.com/stories/highlights/18112045159580323/"},{"name":"Текучка кадров","url":"https://www.instagram.com/stories/highlights/18071622020057247/"}]},{"check":"warmup_block","question":"Прогрев к эксперту","covered":true,"folders":["Кризис для HR"],"found":"компетентность — Было: это просто чьё-то мнение о кризисе → Стало: это позиция HR с опытом управленческого консалтинга (косвенно)","found_kv":[["Аспект","компетентность"],["Какое опасение закрывает","Было: это просто чьё-то мнение о кризисе"],["Что говорит блог","Стало: это позиция HR с опытом управленческого консалтинга"],["Подача","косвенно"]],"trust":[{"kind":"case","text":"клиентка нашла работу через ТГ-каналы","quote":"Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы."},{"kind":"experience_evidence","text":"опыт разбора резюме приходящих клиентов","quote":"Что я вижу? У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию."},{"kind":"experience_evidence","text":"руководитель подбора, HRD, HRBP, управляющая консалтингом","quote":"Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD,  и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией."},{"kind":"experience_evidence","text":"второе высшее по общей психологии","quote":"Получить второе высшее образование в университете по специальности «Общая психология».  И вот я выпускница. Диплом на руках."},{"kind":"experience_evidence","text":"1 место в конкурсе, сложные проекты","quote":"Первые успехи: 1место в конкурсе, проект с супер-сложными вводными. И еще проект. И еще."},{"kind":"experience_evidence","text":"HR с опытом управленческого консалтинга","quote":"Мнение HR с опытом управленческого консалтинга @HR_PONIMAET"}],"folder_links":[{"name":"Кризис для HR","url":"https://www.instagram.com/stories/highlights/17918651709099098/"}]},{"check":"warmup_block","question":"Прогрев к личности","covered":false,"folders":[],"found":"","found_kv":[]},{"check":"warmup_block","question":"Прогрев к продукту/методу","covered":true,"folders":["Резюме","Руководитель"],"found":"конкретный продукт — Было: непонятно, что делать с токсичным начальником → Стало: есть разбор признаков и критерий, когда работать, а когда уходить — он в канале автора (косвенно)","found_kv":[["Аспект","конкретный продукт"],["Какое опасение закрывает","Было: непонятно, что делать с токсичным начальником"],["Что говорит блог","Стало: есть разбор признаков и критерий, когда работать, а когда уходить — он в канале автора"],["Подача","косвенно"]],"folder_links":[{"name":"Резюме","url":"https://www.instagram.com/stories/highlights/18106646443658513/"},{"name":"Руководитель","url":"https://www.instagram.com/stories/highlights/17910885159146956/"}]},{"check":"warmup_block","question":"Работа с возражениями","covered":true,"folders":["Выгорание","Кризис для HR","Руководитель","Текучка кадров"],"found":"Сомнение: Может, это не токсичность, а просто строгий руководитель, и терпеть нормально. Отработка: Текст разводит строгость и токсичность: последняя не мотивирует, а подавляет — люди перестают предлагать идеи и говорить честно, растут выгорание и увольнения.","found_kv":[["Сомнение","Может, это не токсичность, а просто строгий руководитель, и терпеть нормально"],["Отработка","Текст разводит строгость и токсичность: последняя не мотивирует, а подавляет — люди перестают предлагать идеи и говорить честно, растут выгорание и увольнения"],["О чём","problem"],["Подача","явно"]],"folder_links":[{"name":"Выгорание","url":"https://www.instagram.com/stories/highlights/18105514360645662/"},{"name":"Кризис для HR","url":"https://www.instagram.com/stories/highlights/17918651709099098/"},{"name":"Руководитель","url":"https://www.instagram.com/stories/highlights/17910885159146956/"},{"name":"Текучка кадров","url":"https://www.instagram.com/stories/highlights/18071622020057247/"}]}],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[],"groups":[{"title":"Доказательства","shows":["cases"],"criteria":[{"id":"5.3","title":"Есть ли в актуальных отзывы клиентов?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено.","why":"","ideal":"Есть папка или кадры с отзывами клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","value":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","evidence":[],"searched":"6 актуальных","checks":[],"cases":[]}],"case_checks":[{"id":"6.2","title":"Сказано ли в кейсах, с чем пришёл клиент?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни в одном из 1 разобранных кейсов признак не описан.","why":"","ideal":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","value":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","evidence":[],"searched":"30 публикаций, 6 актуальных","checks":[],"cases":[]},{"id":"6.3","title":"Сказано ли в кейсах, что делали?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни в одном из 1 разобранных кейсов признак не описан.","why":"","ideal":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","value":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","evidence":[],"searched":"30 публикаций, 6 актуальных","checks":[],"cases":[]},{"id":"6.4","title":"Можно ли проверить итог в кейсах?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни в одном из 1 разобранных кейсов признак не описан.","why":"","ideal":"Итог можно проверить: число с единицами, периодом и базой сравнения («оффер за 6 недель вместо полугода поисков», «зарплата выросла с 120 до 180 тысяч», «приглашений на интервью +30% за месяц») либо наблюдаемое изменение.","value":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","evidence":[],"searched":"30 публикаций, 6 актуальных","checks":[],"cases":[]}],"after":[{"id":"6.1","title":"Подтверждён ли чем-то опыт автора?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Найдены материалы, подкрепляющие опыт (6): кейс, свидетельство опыта","why":"","ideal":"Есть хотя бы одно основание доверять: пример работы, кейс, отзыв, демонстрация или конкретная цифра опыта в био («10 лет в HR», «300 разобранных резюме», «90 клиентов на коучинге»). Одного достаточно.","value":"Переход от «интересно» к «похоже, правда». Заявления о себе без подтверждения читаются как реклама, и цена кажется завышенной.","evidence":[{"quote":"Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"Что я вижу? У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию.","url":"https://www.instagram.com/p/DeZY8XaslL5/","where":"публикация"},{"quote":"Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD, и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.","url":"https://www.instagram.com/p/DWWy7MgDHNa/","where":"публикация"},{"quote":"Получить второе высшее образование в университете по специальности «Общая психология». И вот я выпускница. Диплом на руках.","url":"https://www.instagram.com/p/DWWy7MgDHNa/","where":"публикация"},{"quote":"Первые успехи: 1место в конкурсе, проект с супер-сложными вводными. И еще проект. И еще.","url":"https://www.instagram.com/p/DWWy7MgDHNa/","where":"публикация"},{"quote":"Мнение HR с опытом управленческого консалтинга @HR_PONIMAET","url":"https://www.instagram.com/stories/highlights/17918651709099098/","where":"актуальное"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}]}]},{"id":"content","name":"Лента","icon":"image","about":"О чём лента и ведёт ли она к продуктам","criteria":[{"id":"1.1","title":"Понятно ли, для кого продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Адресат определён через задачу или ситуацию, а не только через категорию: А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.","why":"","ideal":"Названа не только категория («руководителям среднего звена», «HR-менеджерам в найме», «IT-специалистам в поиске работы»), но и ситуация — что у человека сейчас происходит и чего он хочет. Читатель узнаёт себя в одной фразе.","value":"Самоотбор. Пока человек не понял, что это про него, он не читает дальше — остальная упаковка работает в пустоту.","evidence":[{"quote":"А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.","url":"https://www.instagram.com/p/DemeekTsPu5/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"7.1","title":"Ведут ли публикации к продукту и задачам покупателей?","intro":"","arch":null,"scale":{"n":9,"total":27,"share":33,"label":"публикаций связаны с продуктом или услугой"},"status":"passed","label":"В порядке","tone":"ok","text":"Связь с продуктом прослеживается в 9 материалах 9 разных дат.","why":"Максимум означает обнаруженную повторяемость, а не оптимальную контентную стратегию.","ideal":"Минимум два самостоятельных материала разных дат разбирают задачу покупателя, объясняют продукт или показывают его применение. Повторяемость, а не один удачный пост.","value":"Чтобы лента готовила к покупке. Контент, не связанный с продуктом, собирает аудиторию, которая не покупает: подписчики растут, продаж нет.","evidence":[{"quote":"Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы. Поэтому уловите 4 телеграм-канала, которые стоит мониторить.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"Почему одних зовут на собеседования, а других игнорируют?","url":"https://www.instagram.com/p/DeuFcvOtAUe/","where":"публикация"},{"quote":"Я сама решаю, когда работать. Заработок 180 тысяч... Вот что значит вовремя посетить карьерного консультанта.","url":"https://www.instagram.com/p/DerhudcsEsv/","where":"публикация"},{"quote":"А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.","url":"https://www.instagram.com/p/DemeekTsPu5/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.3","title":"Выходят ли публикации хотя бы раз в неделю?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели.","why":"","ideal":"За последние 8 недель — публикации в каждой неделе, пропущено не больше двух.","value":"Блог, который молчит неделями, выпадает из ленты подписчиков, а новый человек, зайдя в профиль, видит давние даты и сомневается, что автор ещё работает.","evidence":[{"quote":"Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее. Напиши «КАНАЛ» в коммента","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"А сколько стоит твоя судьба ?","url":"https://www.instagram.com/p/DezI5mlsTB0/","where":"публикация"},{"quote":"Какой ты сотрудник на самом деле?🤫","url":"https://www.instagram.com/p/Dew0YI5MrhO/","where":"публикация"},{"quote":"Почему одних зовут на собеседования, а других игнорируют?","url":"https://www.instagram.com/p/DeuFcvOtAUe/","where":"публикация"}],"searched":"30 публикаций","checks":[],"cases":[]},{"id":"7.2","title":"Есть ли в публикациях ответы на вопросы из комментариев?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5.","why":"Не хватает: Нет обоснования оценки площадок, по каким критериям и для каких профессий Авито лучше HH; Нет прямого ответа про опыт подбора конкретных позиций и источники оценки площадок","ideal":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","value":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","evidence":[{"quote":"Хэхэру Очень плохо ... Авита Достойный вариант","url":"https://www.instagram.com/p/DemeekTsPu5/","where":"публикация"},{"quote":"Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD, и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией.","url":"https://www.instagram.com/p/DWWy7MgDHNa/","where":"публикация"},{"quote":"Линкендин Хорошо для айтишников Хаббр Достойный вариант","url":"https://www.instagram.com/p/DdEY5xLMX5m/","where":"публикация"},{"quote":"Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».","url":"https://www.instagram.com/p/DcyHWV9MvCx/","where":"публикация"},{"quote":"раньше в СССР отпуск длился 28 календарных дней. И его, как правило, не дробили на несколько частей. Почему? Потому что организму действительно нужно время для того, чтобы переключиться с рабочего режима на отдых.","url":"https://www.instagram.com/p/Dc8caqwsP_r/","where":"публикация"}],"searched":"91 комментарий, 30 публикаций, 6 актуальных, 1 шапка профиля","checks":[{"check":"buyer_question","text":"Где платят 150 тысяч?","status":"не раскрыт","asked":"Где платят 150???","missing":""},{"check":"buyer_question","text":"Это где такие зарплаты?","status":"не раскрыт","asked":"Это где такие зарплаты?","missing":""},{"check":"buyer_question","text":"Авито лучше HH.ru?","status":"раскрыт частично","asked":"Авито лучше ХХру??? 🤣🤣🤣🤣","missing":"Нет обоснования оценки площадок, по каким критериям и для каких профессий Авито лучше HH"},{"check":"buyer_question","text":"Откуда такая экспертиза? Вы искали дворников?","status":"раскрыт частично","asked":"Дворника не надо на хх искать , это слишком дорого 😂  Откуда такая экспертиза ? Вы искали дворников ?","missing":"Нет прямого ответа про опыт подбора конкретных позиций и источники оценки площадок"},{"check":"buyer_question","text":"Где размещать резюме?","status":"раскрыт частично","asked":"Ок, тогда с обратная сторона… где размещать резюме ?","missing":"Нет ответа именно про размещение резюме (а не поиск вакансий) и про выбор площадки под конкретную профессию/регион"},{"check":"buyer_question","text":"В каком году снимали ролик?","status":"не раскрыт","asked":"В каком году снимали ролик. Вы не профессионал это факт","missing":""},{"check":"buyer_question","text":"Какого числа будет ответ по прошлому посту?","status":"не раскрыт","asked":"Добрый вечер, скажите какого числа будет ответ по прошлому посту?","missing":""},{"check":"buyer_question","text":"Можно гайд?","status":"раскрыт частично","asked":"Добрый день! а можно гайд, пожалуйста","missing":"Не сказано, что именно внутри гайда и как его получить в этом посте"},{"check":"buyer_question","text":"А сейчас говорят: а работать кто будет?","status":"раскрыт частично","asked":"А сейчас говорят а работать кто будет ? В МТС делили один отпуск 14  дней, и два по 7 дней","missing":"Нет ответа, как договориться с работодателем о длинном недробленом отпуске"}],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":["lines","feedwarm"],"products":[],"groups":[]},{"id":"offer","name":"Что продаёт блог","icon":"tag","about":"Что продаётся и как это купить","criteria":[{"id":"2.1","title":"Сказано ли, чем автор или продукт отличается от других?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названа конкретная особенность: сочетание HR-экспертизы и психологии; карьерный коуч, консультант, бизнес-коуч; взгляд со стороны HR/нанимателя на резюме","why":"Уникальность относительно конкурентов не проверялась — проверено наличие конкретики.","ideal":"Проверяемые признаки: метод, формат, специализация, ограничение («работаю только с руководителями», «консультирую по записи», «беру клиентов с опытом от 3 лет»). Не эпитеты, а то, что можно подтвердить или опровергнуть.","value":"Различимость. «Индивидуальный подход» пишут все, поэтому он не помогает выбрать именно тебя.","evidence":[{"quote":"Соединяю людей и бизнес через понимание. HR, который говорит языком психологии и результата","url":"https://www.instagram.com/stories/highlights/17910885159146956/","where":"актуальное"},{"quote":"Карьерный коуч| консультант| бизнес-коуч| Татьяна Аскерова","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"},{"quote":"5 типичных ошибок, из-за которых HR пролистывают кандидатов","url":"https://www.instagram.com/stories/highlights/18106646443658513/","where":"актуальное"},{"quote":"Но есть нюанс, рассматривать будем только подписчиков.","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"2.2","title":"Объяснено ли, что эти отличия дают клиенту?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Объяснено, как особенность помогает покупателю: подборка 4 телеграм-каналов по нишам → находить вакансии интереснее, чем на HH","why":"","ideal":"Для каждой особенности сказано, что она меняет для покупателя: «разбираю резюме по методу X, поэтому первые приглашения приходят на второй неделе, а не через три месяца».","value":"Перевод твоего языка в язык покупателя. Особенность без последствия для него — факт о тебе, а не причина купить.","evidence":[{"quote":"Поэтому уловите 4 телеграм-канала, которые стоит мониторить. Первый. Вакансии SMM и Digital. Много предложений для маркетологов, SMM-специалистов и других диджитал-профессий, в том числе и удаленка.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"status":"partial","label":"Частично","tone":"warn","note":"","alert":"","shows":[],"products":[{"id":"career_consulting","name":"Карьерный коучинг и консультирование (Татьяна Аскерова)","kind":"paid_product","facts":[["Что это","Услуга: карьерный коучинг / консультация / бизнес-коучинг"],["Вид","Платный продукт"],["Польза","Сопровождение в карьерном и профессиональном росте, раскрытие карьерного потенциала, помощь в поиске работы и росте дохода"],["Как получить","ссылка на сайт в шапке профиля"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Польза названа общими словами: Карьерный и профессиональный рост, помощь в карьерных вопросах; в ролике — клиент работает по своему графику и зарабатывает 180 тысяч","why":"Не названа конкретная решаемая задача и итог консультирования: только метафоры «сопровождаю в мир роста» и «я наконец зажила»; нет описания, с каким запросом приходят и что меняется","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Сопровождаю в мир карьерного и профессионального роста свободно и легко.","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 1 из 5 элементов состава.","why":"Не раскрыто существенное: формат и длительность встреч, число сессий или пример, перечень запросов и этапов работы, сроки или примеры сроков","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"Карьерный коуч, консультант.","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Есть коммерческий призыв с конкретным каналом обращения.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово РЕЗЮМЕ».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Больше про карьерный потенциал на сайте ↓","url":"https://www.instagram.com/coach_askerova/","where":"шапка профиля"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[{"name":"Подборка Telegram-каналов с вакансиями","entry":"слово «КАНАЛ» в комментариях","guess":true},{"name":"Разбор резюме","entry":"слово «РЕЗЮМЕ» в комментариях; «Резюме разберу» в комментариях; прислать резюме в комментариях","guess":true},{"name":"Гайд о фейковых вакансиях","entry":"слово «гайд» в комментариях","guess":true},{"name":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","entry":"комментарий с текущей должностью и зарплатой; подписка на профиль","guess":true}]},{"id":"job_200k_program","name":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","kind":"unknown","facts":[["Что это","Сопровождение/отбор кандидатов на работу с коучем"],["Вид","Не обозначено"],["Польза","Найти работу с зарплатой от 200 000 рублей и грамотно подготовиться к трудоустройству"],["Как получить","комментарий с текущей должностью и зарплатой; подписка на профиль"],["Ведёт к","Карьерный коучинг и консультирование (Татьяна Аскерова) (предположение)"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Найти работу с зарплатой от 200 тысяч рублей и подготовиться к трудоустройству","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству.","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 2 из 5 элементов состава.","why":"Не раскрыто существенное: формат работы (созвоны или переписка), число встреч или пример, этапы подготовки к трудоустройству, сроки или примеры сроков","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","where":"публикация"},{"quote":"Но есть нюанс, рассматривать будем только подписчиков.","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово РЕЗЮМЕ».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"пишите в комментариях, кем вы работаете сейчас, какая у вас зарплата и сколько хотите получать","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"tg_channels_list","name":"Подборка Telegram-каналов с вакансиями","kind":"lead_magnet","facts":[["Что это","Подборка ссылок/список каналов"],["Вид","Лид-магнит"],["Польза","Доступ к 4 телеграм-каналам с вакансиями (маркетинг/SMM, IT, продажи, юристы), где можно найти варианты интереснее, чем на HH.ru"],["Формат","Ссылки, отправляемые в личные сообщения"],["Как получить","слово «КАНАЛ» в комментариях"],["Ведёт к","Карьерный коучинг и консультирование (Татьяна Аскерова) (предположение)"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Найти вакансии вне HH.ru — через 4 телеграм-канала по направлениям (SMM/Digital, IT, продажи, юристы), в том числе удалёнку","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 3 из 4 элементов состава.","why":"Не раскрыто существенное: критерии отбора каналов, характер и объём вакансий внутри каналов (пример наполнения)","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"уловите 4 телеграм-канала, которые стоит мониторить","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"Первый. Вакансии SMM и Digital... Второй. Jobs to be loved. Для тех, кто в IT... Работа в продажах... Канал для юристов.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"Если вам актуальны эти ссылки, пишите в комментариях слово «канал», отправлю в личное сообщение.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Напиши «КАНАЛ» в комментариях — пришлю.» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово РЕЗЮМЕ».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Напиши «КАНАЛ» в комментариях — пришлю.","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"},{"quote":"пишите в комментариях слово «канал», отправлю в личное сообщение","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"resume_review","name":"Разбор резюме","kind":"lead_magnet","facts":[["Что это","Персональный разбор/диагностика резюме"],["Вид","Лид-магнит"],["Польза","Понять, что не так с резюме и что именно отталкивает работодателя, чтобы получать больше откликов и приглашений"],["Формат","Разбор по переписке после комментария (формат явно не описан) (предположение)"],["Как получить","слово «РЕЗЮМЕ» в комментариях; «Резюме разберу» в комментариях; прислать резюме в комментариях"],["Ведёт к","Карьерный коучинг и консультирование (Татьяна Аскерова) (предположение)"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Понять, что именно в резюме не так и что отталкивает работодателя, чтобы получать больше откликов и приглашений","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Хочешь понять, что именно в твоём резюме отталкивает работодателя — напиши «РЕЗЮМЕ» в комментариях.","url":"https://www.instagram.com/p/DcvdNS4M94H/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 2 из 5 элементов состава.","why":"Не раскрыто существенное: формат разбора (переписка, созвон или видео), что клиент получает на выходе (рекомендации, правки или готовое резюме), сроки или примеры сроков","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию. Нет ни одной цифры, ни результата.","url":"https://www.instagram.com/p/DeZY8XaslL5/","where":"публикация"},{"quote":"А если не получается найти работу, пиши в комментариях резюме, посмотрим в чем проблема.","url":"https://www.instagram.com/p/DemeekTsPu5/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «Если хотите узнать, что не так с вашим резюме именно сейчас, напишите в комментариях «Резюме разберу».» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово РЕЗЮМЕ».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"Если хотите узнать, что не так с вашим резюме именно сейчас, напишите в комментариях «Резюме разберу».","url":"https://www.instagram.com/p/DeZY8XaslL5/","where":"публикация"},{"quote":"напиши в комментариях резюме, посмотрим в чем проблема","url":"https://www.instagram.com/p/DemeekTsPu5/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]},{"id":"fake_vacancy_guide","name":"Гайд о фейковых вакансиях","kind":"lead_magnet","facts":[["Что это","Гайд"],["Вид","Лид-магнит"],["Польза","Научиться не попадаться на фейковые вакансии и мошеннические предложения"],["Формат","Гайд (текстовый материал), отправляемый после комментария (предположение)"],["Как получить","слово «гайд» в комментариях"],["Ведёт к","Карьерный коучинг и консультирование (Татьяна Аскерова) (предположение)"]],"status":"failed","label":"Нужно доработать","tone":"warn","checks":[{"id":"10.1","title":"Понятно ли, что даст продукт?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Названо конкретное изменение или задача: Не попадаться на фейковые и мошеннические вакансии, распознавать красные флаги","why":"Заявленная польза подтверждает, что обещание сформулировано, и не является гарантией результата.","ideal":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","value":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","evidence":[{"quote":"Хочешь не попадаться на такие вакансии, пиши в комментариях слово «гайд».","url":"https://www.instagram.com/p/DcyHWV9MvCx/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.2","title":"Понятно ли, что входит в продукт?","intro":"","arch":null,"scale":null,"status":"partial","label":"Частично","tone":"warn","text":"Общее описание есть, раскрыто 1 из 3 элементов состава.","why":"Не раскрыто существенное: формат гайда (файл, PDF или сообщение), объём или пример объёма, перечень разделов, способ и место получения","ideal":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","value":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","evidence":[{"quote":"огромная зарплата, мутные обязанности и просьба перейти в сторонний мессенджер – это красные флаги","url":"https://www.instagram.com/p/DcyHWV9MvCx/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.3","title":"Указана ли цена или как её узнать?","intro":"","arch":null,"scale":null,"status":"failed","label":"Нет","tone":"warn","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","why":"","ideal":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","value":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","evidence":[],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]},{"id":"10.4","title":"Понятно ли, как купить или записаться?","intro":"","arch":null,"scale":null,"status":"passed","label":"В порядке","tone":"ok","text":"Указаны целевое действие «пиши в комментариях слово «гайд»» и конкретный канал.","why":"","ideal":"Указаны целевое действие и конкретный канал вместе: «для записи напишите в директ слово РЕЗЮМЕ».","value":"Последний шаг. Готовый покупатель, не нашедший куда писать, не ищет — он закрывает приложение.","evidence":[{"quote":"пиши в комментариях слово «гайд»","url":"https://www.instagram.com/p/DcyHWV9MvCx/","where":"публикация"}],"searched":"30 публикаций, 6 актуальных, 1 шапка профиля","checks":[],"cases":[]}],"feeders":[]}],"groups":[]}],"fixes":[{"id":"5.3","title":"Добавь отзывы клиентов в актуальные","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"В разобранных актуальных (6 папок) отзывов клиентов не найдено.","add":"Есть папка или кадры с отзывами клиентов: скриншот переписки, видеоотзыв, пересказанный отзыв — слова клиента о том, что изменилось после работы с автором.","why":"Доказательство на виду у каждого, кто зашёл впервые. Отзыв в ленте находят единицы: он уходит вниз и из рекомендаций не возвращается.","where":["Актуальные"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено."},{"offer":"Разбор резюме","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено."},{"offer":"Гайд о фейковых вакансиях","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"В разобранных актуальных (6 папок) отзывов клиентов не найдено."}]},{"id":"10.3","title":"Укажи цену или как её узнать","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет.","add":"Либо цена названа, либо есть конкретная инструкция её получить: «пришлите резюме в директ, назову стоимость разбора». «Цена по запросу» без способа запроса не работает.","why":"Самоотсев по бюджету. Без ориентира по цене пишут не те, а платёжеспособные не пишут, опасаясь показаться неплатёжеспособными.","where":["Шапка","Публикации","Актуальные"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"Разбор резюме","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"Гайд о фейковых вакансиях","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Ни цены, ни пояснения, как её узнать, в доступных материалах нет."}]},{"id":"3.2","title":"Скажи в шапке, что человек получит","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель.","add":"В описании сказано, что человек получит — подписчик или покупатель: «подборка вакансий каждую пятницу», «шаблоны ответов на вопросы рекрутёра», «разборы резюме подписчиков». Обещание конкретной пользы, а не призыв.","why":"Превращение случайного визита в действие. «Подписывайтесь» и «ссылка в шапке» — просьбы; названная польза — сделка, которую читатель может принять или отклонить.","where":["Шапка"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Разбор резюме","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Гайд о фейковых вакансиях","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Шапка зовёт подписаться или перейти, но не говорит, что человек получит — ни как подписчик, ни как покупатель."}]},{"id":"7.3","title":"Публикуй хотя бы раз в неделю","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели.","add":"За последние 8 недель — публикации в каждой неделе, пропущено не больше двух.","why":"Блог, который молчит неделями, выпадает из ленты подписчиков, а новый человек, зайдя в профиль, видит давние даты и сомневается, что автор ещё работает.","where":["Публикации"],"evidence":"Хватит искать работу только на HH.ru 👀 Есть каналы, которые помогут найти варианты интереснее. Напиши «КАНАЛ» в коммента","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели."},{"offer":"Разбор резюме","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели."},{"offer":"Гайд о фейковых вакансиях","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"За последние 8 недель — 14 публикаций, недель с публикациями — 4 из 8; без публикаций — 4 недели."}]},{"id":"5.2","title":"Объясни, как проходит работа","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Порядок взаимодействия или способ использования продукта не описан.","add":"Описано, из чего состоит работа: в каком формате, в какой последовательности, что делает клиент и что автор, сколько это длится. Для товара — как выбрать, применять, ухаживать («как выбрать нужный тариф»). Способ получить лид-магнит этапом работы не считается.","why":"Снятие страха неизвестности. Непонятный процесс читается как риск, и человек предпочитает ничего не менять.","where":["Актуальные","Публикации","Шапка"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Порядок взаимодействия или способ использования продукта не описан."},{"offer":"Разбор резюме","text":"Порядок взаимодействия или способ использования продукта не описан."},{"offer":"Гайд о фейковых вакансиях","text":"Порядок взаимодействия или способ использования продукта не описан."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Порядок взаимодействия или способ использования продукта не описан."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Порядок взаимодействия или способ использования продукта не описан."}]},{"id":"6.2","title":"В кейсах скажи, с чем пришёл клиент","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Ни в одном из 1 разобранных кейсов признак не описан.","add":"В каждом кейсе сказано, с чем пришёл клиент: ситуация, запрос, что не получалось.","why":"Узнавание себя в кейсе. Результат без исходной точки впечатляет, но не относится к читателю.","where":["Публикации","Актуальные"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Разбор резюме","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Гайд о фейковых вакансиях","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Ни в одном из 1 разобранных кейсов признак не описан."}]},{"id":"6.3","title":"В кейсах покажи, что делали","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Ни в одном из 1 разобранных кейсов признак не описан.","add":"Видно, что именно делали: этапы, решения, что меняли. Не «мы помогли», а чем помогли.","why":"Понимание, за что платят. Результат без действий выглядит везением, а работа — непонятной по объёму.","where":["Публикации","Актуальные"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Разбор резюме","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Гайд о фейковых вакансиях","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Ни в одном из 1 разобранных кейсов признак не описан."}]},{"id":"6.4","title":"В кейсах дай итог, который можно проверить","priority":"Важно","tone":"warn","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Ни в одном из 1 разобранных кейсов признак не описан.","add":"Итог можно проверить: число с единицами, периодом и базой сравнения («оффер за 6 недель вместо полугода поисков», «зарплата выросла с 120 до 180 тысяч», «приглашений на интервью +30% за месяц») либо наблюдаемое изменение.","why":"Весомость доказательства. «Клиент доволен» не измеряется; конкретный итог задаёт ожидание, с которым покупатель сравнивает цену.","where":["Публикации","Актуальные"],"evidence":"","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Разбор резюме","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Гайд о фейковых вакансиях","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Ни в одном из 1 разобранных кейсов признак не описан."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Ни в одном из 1 разобранных кейсов признак не описан."}]},{"id":"10.1","title":"Объясни, что даст продукт","priority":"Желательно","tone":"soft","offers":["Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":false,"found":"Польза названа общими словами: Карьерный и профессиональный рост, помощь в карьерных вопросах; в ролике — клиент работает по своему графику и зарабатывает 180 тысяч","add":"Для платного продукта названо изменение: что человек сможет после, чего перестанет — в деньгах, времени, навыке, здоровье, внешности, отношениях. Для бесплатного материала достаточно сказать, что человек получит. Не «станет лучше».","why":"Основание сравнить цену с пользой. Абстрактная польза не взвешивается, и решение откладывается на «подумаю».","where":["Шапка","Публикации","Актуальные"],"evidence":"Сопровождаю в мир карьерного и профессионального роста свободно и легко.","cases":[]},{"id":"10.2","title":"Распиши, что входит в продукт","priority":"Желательно","tone":"soft","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Общее описание есть, раскрыто 3 из 4 элементов состава. Не раскрыто существенное: критерии отбора каналов, характер и объём вакансий внутри каналов (пример наполнения).","add":"Перечислено, что входит: формат, объём, длительность, что покупатель получает на руки; для товара — комплектация, размер, материал. Состав, а не обещание результата.","why":"Понимание, что покупают. Нераскрытый состав человек достраивает сам и обычно в меньшую сторону — отсюда «дорого» при адекватной цене.","where":["Шапка","Публикации","Актуальные"],"evidence":"уловите 4 телеграм-канала, которые стоит мониторить","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Общее описание есть, раскрыто 3 из 4 элементов состава."},{"offer":"Разбор резюме","text":"Общее описание есть, раскрыто 2 из 5 элементов состава."},{"offer":"Гайд о фейковых вакансиях","text":"Общее описание есть, раскрыто 1 из 3 элементов состава."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Общее описание есть, раскрыто 2 из 5 элементов состава."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Общее описание есть, раскрыто 1 из 5 элементов состава."}]},{"id":"5.4","title":"Проведи через все 5 этапов прогрева в актуальных","priority":"Желательно","tone":"soft","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"В актуальных есть 4 из 5 этапов прогрева.","add":"В актуальных есть материалы на все 5 этапов прогрева: прогрев к нише/проблеме, к эксперту, к личности, к продукту/методу и работа с возражениями.","why":"Готовность человека к разговору. Убеждение, которое никто не изменил в постоянной витрине, остаётся прежним — и чаще всего это «не сейчас».","where":["Актуальные"],"evidence":"Рассуждение о том, какие компании выдерживают кризис: что экономия на людях, ожидание «героев» и отсутствие управления подсвечиваются кризисом, а выстоят те, у кого есть система и ясные правила.","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"В актуальных есть 4 из 5 этапов прогрева."},{"offer":"Разбор резюме","text":"В актуальных есть 4 из 5 этапов прогрева."},{"offer":"Гайд о фейковых вакансиях","text":"В актуальных есть 4 из 5 этапов прогрева."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"В актуальных есть 4 из 5 этапов прогрева."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"В актуальных есть 4 из 5 этапов прогрева."}]},{"id":"7.2","title":"Ответь в публикациях на вопросы из комментариев","priority":"Желательно","tone":"soft","offers":["Подборка Telegram-каналов с вакансиями","Разбор резюме","Гайд о фейковых вакансиях","Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","Карьерный коучинг и консультирование (Татьяна Аскерова)"],"all_offers":true,"found":"Полностью раскрыто 0 из 9 вопросов, частично — 5.","add":"Вопросы, уже заданные в комментариях, получают развёрнутый ответ в контенте, а не только в переписке.","why":"Снятие сомнений до разговора. Один заданный вопрос означает, что он есть у многих молчащих; ответ в контенте работает на всех сразу.","where":["Шапка","Публикации","Актуальные"],"evidence":"Хэхэру Очень плохо ... Авита Достойный вариант","cases":[{"offer":"Подборка Telegram-каналов с вакансиями","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5."},{"offer":"Разбор резюме","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5."},{"offer":"Гайд о фейковых вакансиях","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5."},{"offer":"Помощь в поиске работы с зарплатой от 200 тысяч и подготовке к трудоустройству","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5."},{"offer":"Карьерный коучинг и консультирование (Татьяна Аскерова)","text":"Полностью раскрыто 0 из 9 вопросов, частично — 5."}]}],"diag":{"warmups":{"available":true,"intro":"Прогрев — материалы, которые отвечают на вопросы покупателя до того, как он их задаст. Важно не только, есть ли тип, но и где он лежит: ленту новый посетитель не листает, он смотрит закреплённые и актуальные.","paid_note":"","types":[{"id":"niche","name":"на нишу","question":"Мне это вообще зачем?","cover":"Почему задача вообще стоит внимания, во что обходится бездействие и почему привычные способы её не решают.","gap":"Аудитория не признала проблему — продукт воспринимается как навязывание.","in_highlights":true,"folders":["Кризис для HR","Руководитель","Резюме","Выгорание","Страхи","Текучка кадров"],"in_feed":15,"feed_share":55.6},{"id":"expert","name":"на эксперта","question":"Почему именно он?","cover":"Опыт и путь автора, его принципы и подход, собственные результаты и закулисье работы.","gap":"Продукт может быть нужен, но доверия к автору нет.","in_highlights":true,"folders":["Кризис для HR"],"in_feed":8,"feed_share":29.6},{"id":"product","name":"на продукт","question":"Что я получу и как это работает?","cover":"Что за продукт, из чего состоит, как устроен процесс, что человек получит на руки и что от него потребуется.","gap":"Интерес есть, но покупка кажется рискованной: непонятно, что именно получишь.","in_highlights":true,"folders":["Руководитель","Резюме"],"in_feed":3,"feed_share":11.1},{"id":"objection","name":"на возражения","question":"Дорого, не сработает, нет времени","cover":"Прямой ответ на сомнение: дорого, долго, не сработает, нет времени, уже пробовал, не для меня.","gap":"Сомнение остаётся невысказанным и проявляется как молчание на продающем посте.","in_highlights":true,"folders":["Кризис для HR","Руководитель","Выгорание","Текучка кадров"],"in_feed":0,"feed_share":0.0}],"folders_total":6,"feed_total":27,"pinned_known":false,"pinned_note":"Закреплённые публикации в этом разборе не определяются: Instagram не отдаёт признак закрепа через сбор. Что в них — не проверено.","summary":"В актуальных (6 папок) найдены материалы по 4 из 4 типов: на нишу, на эксперта, на продукт, на возражения.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 90."},"cases":{"available":true,"intro":"Кейс — история результата клиента в работе с автором: с чем пришёл, что делали, чем закончилось. Отвечает на вопрос «а другим это помогло?». Важно не только есть ли история, но и раскрыты ли в ней исходная задача, действия и проверяемый итог — без них читатель не поймёт, относится ли результат к нему.","total":1,"client":1,"author":0,"unknown":0,"parts_client":[{"id":"point_a","name":"Исходная задача","what":"с чем пришёл клиент, что не получалось","n":0,"total":1},{"id":"path","name":"Что делали","what":"шаги и решения, а не «мы помогли»","n":0,"total":1},{"id":"point_b","name":"Конкретный итог","what":"проверяемый результат: число с единицами и периодом либо наблюдаемое изменение","n":0,"total":1}],"rows":[{"date":"2026-10-26","url":"https://www.instagram.com/p/De9gBSSsuaG/","where":"Публикация","kind":"Кейс","whose":"клиента","is_client":true,"quote":"Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы.","parts":{"point_a":false,"path":false,"point_b":false},"vague":true}],"trust":[{"kind":"case","text":"клиентка нашла работу через ТГ-каналы","quote":"Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы."},{"kind":"experience_evidence","text":"опыт разбора резюме приходящих клиентов","quote":"Что я вижу? У 90% клиентов, которые приходят ко мне сейчас, резюме написано для себя, а не под вакансию."},{"kind":"experience_evidence","text":"руководитель подбора, HRD, HRBP, управляющая консалтингом","quote":"Здесь я стала сначала руководителем отдела по подбору персонала. Потом HRD,  и совершенно случайно HRBP по совместительству управляющей консалтинговой компанией."},{"kind":"experience_evidence","text":"второе высшее по общей психологии","quote":"Получить второе высшее образование в университете по специальности «Общая психология».  И вот я выпускница. Диплом на руках."},{"kind":"experience_evidence","text":"1 место в конкурсе, сложные проекты","quote":"Первые успехи: 1место в конкурсе, проект с супер-сложными вводными. И еще проект. И еще."},{"kind":"experience_evidence","text":"HR с опытом управленческого консалтинга","quote":"Мнение HR с опытом управленческого консалтинга @HR_PONIMAET"}],"summary":"Найдено: историй с результатом клиента — 1.","scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 90."},"lines":{"available":true,"total":27,"unassigned":0,"collected":30,"dropped":3,"dropped_why":"3 исключено как повтор или часть другой публикации","period":"с 13 марта 2026 по 26 октября 2026","sample":30,"scope":"Вывод ограничен разобранной выборкой: публикации, Reels и закреплённые: разобрано 30 из 90.","rows":[{"name":"Поиск работы и площадки с вакансиями","description":"Разборы, где и как искать вакансии: сайты, телеграм-каналы, фейковые вакансии, ошибки соискателей.","count":6,"share":22.2,"lead_magnet":4,"lead_magnet_share":66.7,"linked":4,"warmups":[{"name":"Ниша и проблема","count":6,"share":100.0}],"first":"2026-08-31","last":"2026-10-26","items":[{"id":"C:De9gBSSsuaG","date":"2026-10-26","url":"https://www.instagram.com/p/De9gBSSsuaG/","text":"Где сейчас искать вакансии с зарплатой выше рынка? Если вы ищете работу только на Хэхэру, у меня для вас плохие новости. Недавно я помогла клиентке найти работу не через Хэхэру, а через ТГ-каналы. Поэтому уловите 4 телег","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":3.81},{"id":"C:DemeekTsPu5","date":"2026-10-17","url":"https://www.instagram.com/p/DemeekTsPu5/","text":"Хэхэру Очень плохо Суперджоп Среднее можно что-нибудь найти Яндекс.Работа Плохо-мало вакансий Профиру Среднее попадаются хорошие вакансии Линкедин Хорошо для айтишников Авита Достойный вариант А если не получается найти ","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":65.89},{"id":"C:Deb7UoysTup","date":"2026-10-13","url":"https://www.instagram.com/p/Deb7UoysTup/","text":"Авито. Менеджер по продажам. Хабар. Коммерческий директор. Линкедин. Айтишники. Профи. Творческие профессии. Хэхэру. Там даже дворника не найдешь.","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":8.28},{"id":"C:DeQ1sipsV5j","date":"2026-10-09","url":"https://www.instagram.com/p/DeQ1sipsV5j/","text":"Что у вас? Не могу найти работу. Не там ищешь. Что у вас? Постоянно получаю отказы. Переделай резюме. Что у вас? Хочу больше денег. Повышай квалификацию. Что у вас? Меня уволили, не хотят брать на работу. Что мне делать?","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":1.47},{"id":"C:DcyHWV9MvCx","date":"2026-09-02","url":"https://www.instagram.com/p/DcyHWV9MvCx/","text":"Почему ХРУ публикует фейковые вакансии? Ну не каждая такая вакансия мошенничество. Иногда компания формирует кадровый резерв, тестирует рынок или уже закрыли вакансию, но просто не сняли ее с публикации. А вот мошенники ","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":0.63},{"id":"C:DcsvThOMBaq","date":"2026-08-31","url":"https://www.instagram.com/p/DcsvThOMBaq/","text":"Авито или Зарклата.ру? Авито. Авито или Суперджок? Авито. Авито или Профи.ру? Профи.ру. Профи.ру или ТГ каналы? ТГ каналы. ТГ каналы или Хабр? Хабр. Хабр или ХХРУ? Хабр. ХХРУ – полная фигня.","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":2.69}],"er":{"min":0.63,"max":65.89,"med":3.25,"avg":13.79,"n":6},"likes":{"avg":327,"med":59,"n":6},"comments":{"avg":68,"med":12,"n":6},"views":{"avg":37935,"med":5450,"n":6}},{"name":"Деньги, мотивация и цена работы","description":"Сопоставление зарплаты с условиями, свободой и смыслом, типы мотивации сотрудников и выбор «работы мечты».","count":6,"share":22.2,"lead_magnet":0,"lead_magnet_share":0.0,"linked":2,"warmups":[{"name":"Ниша и проблема","count":4,"share":66.7},{"name":"Продукт","count":2,"share":33.3}],"first":"2026-09-03","last":"2026-10-22","items":[{"id":"C:DezI5mlsTB0","date":"2026-10-22","url":"https://www.instagram.com/p/DezI5mlsTB0/","text":"300 тысяч на работе, которую ненавидишь, или 150 тысяч на работе мечты? 150 тысяч на работе мечты. 200 тысяч в неизвестной компании или 120 тысяч в Яндексе? 200 тысяч в неизвестной компании. 150 тысяч специалистам или 11","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":22.56},{"id":"C:Dew0YI5MrhO","date":"2026-10-21","url":"https://www.instagram.com/p/Dew0YI5MrhO/","text":"За 30 секунд угадаю, что вас мотивирует на работе. Если для вас главное, сколько вы зарабатываете, понятная система оплаты, бонусы и возможности расти в доходе, вы денежник. Если для вас важно признание, влияние, должнос","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":0.42},{"id":"C:DerhudcsEsv","date":"2026-10-19","url":"https://www.instagram.com/p/DerhudcsEsv/","text":"Что у вас? Звоню, продаю, выбиваю заказчиков оплату, по итогу получаю 50 тысяч, потому что не выполнил план. Менеджер по продажам. У вас что? Веду 5 проектов, снимаю релсы, получаю 40 тысяч рублей, а клиенты всегда говор","lm":false,"warm":["Ниша и проблема","Продукт"],"linked":true,"er":0.38},{"id":"C:DdHCmvDswhO","date":"2026-09-10","url":"https://www.instagram.com/p/DdHCmvDswhO/","text":"Яндекс. 5 из 10. МТС. 7 из 10. ВБ. 3 из 10. Тебанк. 6 из 10. ВК. 5 из 10. Озон. 4 из 10. На удаленке под пледом. 100 из 10.","lm":false,"warm":[],"linked":false,"er":1.29},{"id":"C:Dc-_7rpMGHy","date":"2026-09-07","url":"https://www.instagram.com/p/Dc-_7rpMGHy/","text":"Срочно ищу человека, который хочет зарабатывать 200 тысяч плюс в месяц. Я готова помочь вам найти работу с зарплатой от 200 тысяч рублей и грамотно подготовиться к трудоустройству. Если эта возможность вам интересна, пиш","lm":false,"warm":["Продукт"],"linked":true,"er":13.02},{"id":"C:Dc0axPxsn8Z","date":"2026-09-03","url":"https://www.instagram.com/p/Dc0axPxsn8Z/","text":"То есть я буду работать у вас полный день? Да. Наравне со всеми остальными сотрудниками? Да, конечно. А зарплата будет? Нет, это стажировка. То есть я работаю полный день, выполняю реальные задачи, но бесплатно? Зато пол","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":1.75}],"er":{"min":0.38,"max":22.56,"med":1.52,"avg":6.57,"n":6},"likes":{"avg":139,"med":42,"n":6},"comments":{"avg":49,"med":2,"n":6},"views":{"avg":13142,"med":3614,"n":6}},{"name":"Личный путь автора в профессию","description":"Автобиографические истории о смене профессии, поиске себя, учёбе на психолога и карьере в HR, плюс личные зарисовки.","count":6,"share":22.2,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Эксперт","count":1,"share":16.7},{"name":"Личность","count":5,"share":83.3}],"first":"2026-03-13","last":"2026-04-30","items":[{"id":"C:DXwN5sSDAEu","date":"2026-04-30","url":"https://www.instagram.com/p/DXwN5sSDAEu/","text":"Горы и общение с их обитателями дарят состояние единения и счастья. Все, что было в далёком мегаполисе,- стало не важно. Вся суета, тревога, шум, забег на дистанции- все померкло перед величавыми вершинами гор. Теперь то","lm":false,"warm":["Личность"],"linked":false,"er":0.1},{"id":"C:DXMQDPRjAZv","date":"2026-04-16","url":"https://www.instagram.com/p/DXMQDPRjAZv/","text":"Thank you.","lm":false,"warm":["Личность"],"linked":false,"er":0.14},{"id":"C:DXJorZFjJl1","date":"2026-04-15","url":"https://www.instagram.com/p/DXJorZFjJl1/","text":"Разбавлю Московские виды зарисовками из отпуска. #отпуск #отпускhr #сочи","lm":false,"warm":["Личность"],"linked":false,"er":0.07},{"id":"C:DWWy7MgDHNa","date":"2026-03-26","url":"https://www.instagram.com/p/DWWy7MgDHNa/","text":"Запоздала я с финальной историей своего пути в HR-практику. Жизнь вносит свои коррективы. Итак, запаситесь попкорном. Самая интересная часть сериала) После долгих поисков я обнаружила у себя особый интерес к психологии л","lm":false,"warm":["Эксперт"],"linked":false,"er":0.14},{"id":"C:DWD2_7sjLpx","date":"2026-03-19","url":"https://www.instagram.com/p/DWD2_7sjLpx/","text":"Я вот тут инсайт словила: как все всегда происходит вовремя… в нужное время и нужном месте. И зачем-то это всем нам нужно. Сначала инстаграмм, теперь телеграмм… Мы, конечно, что-нибудь придумаем. И будем на связи! Однако","lm":false,"warm":["Личность"],"linked":false,"er":0.1},{"id":"C:DV06B_uDJKt","date":"2026-03-13","url":"https://www.instagram.com/p/DV06B_uDJKt/","text":"Спустя год я потеряла квалификацию бухгалтера. Еще через год - связи и знакомства в этой среде. Все мои однокурсники ушли вперед. А я стояла на льдинке посреди океана и ощущала всю хрупкость своего положения. Шли месяцы,","lm":false,"warm":["Личность"],"linked":false,"er":0.21}],"er":{"min":0.07,"max":0.21,"med":0.12,"avg":0.13,"n":6},"likes":{"avg":4,"med":4,"n":6},"comments":{"avg":0,"med":0,"n":6},"views":{"avg":315,"med":315,"n":1}},{"name":"Взгляд HR и руководителя на сотрудников","description":"Найм, увольнения, типы «токсичных» сотрудников, работа с командой и текучкой — часто в ироничном ключе.","count":4,"share":14.8,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Эксперт","count":1,"share":25.0}],"first":"2026-08-29","last":"2026-10-18","items":[{"id":"C:Deovbg-MTnx","date":"2026-10-18","url":"https://www.instagram.com/p/Deovbg-MTnx/","text":"Как понять, что сотрудник плохо работает? 1. Ежедневно ходит на обед. 2. Вечером уходит домой отдыхать. 3. Ходит в туалет, не согласовывая с графиком туалетного режима. 4. Работает за деньги, а не за еду. Проверьте, если","lm":false,"warm":[],"linked":false,"er":61.49},{"id":"C:DeOXiadsfqh","date":"2026-10-08","url":"https://www.instagram.com/p/DeOXiadsfqh/","text":"Я директор, мы выполним план по продажам меньше, чем за неделю. Я менеджер по продажам и план мы выполним за три недели. Я Роб и думаю, за четыре недели мы успеем. Я коммерческий директор и вообще-то в этом месяце я хоте","lm":false,"warm":[],"linked":false,"er":0.45},{"id":"C:Dc2-hl6sSK6","date":"2026-09-04","url":"https://www.instagram.com/p/Dc2-hl6sSK6/","text":"Сотрудник встает и уходит в 18.00, даже если не доделал свои задачи. Простить, главное, чтобы доделывал их. Сотрудник проспал. Уволить. Сотрудник явно выгорел энтузиазма ноль. Простить, видать отдохнуть. Сотрудник пришел","lm":false,"warm":[],"linked":false,"er":0.98},{"id":"C:DcoJfueMM0L","date":"2026-08-29","url":"https://www.instagram.com/p/DcoJfueMM0L/","text":"Три типа людей, которых нельзя брать на работу. Первый тип – жертва. Жертва будет много брать на себя задач, сверхответственности и очень быстро выгорит. Второй тип – всегда прав. При постановке задач будет слишком много","lm":false,"warm":["Эксперт"],"linked":false,"er":0.35}],"er":{"min":0.35,"max":61.49,"med":0.71,"avg":15.82,"n":4},"likes":{"avg":417,"med":18,"n":4},"comments":{"avg":36,"med":2,"n":4},"views":{"avg":28183,"med":2206,"n":4}},{"name":"Резюме и прохождение отбора","description":"Что не так с резюме и поведением на собеседовании, как выглядеть сильнее конкурентов на сжимающемся рынке.","count":3,"share":11.1,"lead_magnet":2,"lead_magnet_share":66.7,"linked":3,"warmups":[{"name":"Ниша и проблема","count":3,"share":100.0},{"name":"Эксперт","count":1,"share":33.3}],"first":"2026-09-01","last":"2026-10-20","items":[{"id":"C:DeuFcvOtAUe","date":"2026-10-20","url":"https://www.instagram.com/p/DeuFcvOtAUe/","text":"Я пришла на собеседование и рассказываю все, что умею. А я говорю только о том опыте, который нужен компании. Я боюсь спросить про зарплату. А я заранее уточняю вилку и условия. Мне отказали, значит, я им не подошла. А я","lm":false,"warm":["Ниша и проблема"],"linked":true,"er":0.73},{"id":"C:DeZY8XaslL5","date":"2026-10-12","url":"https://www.instagram.com/p/DeZY8XaslL5/","text":"Рынок труда обвалился на 18% в год. Суперджоп только что подтвердил, вакансий стало на 18% меньше. Это не просто стало чуть сложнее, это обвал. Хуже всего стройке, туризму и общепиту. Спрос падает почти везде, кроме торг","lm":true,"warm":["Ниша и проблема","Эксперт"],"linked":true,"er":0.7},{"id":"C:DcvdNS4M94H","date":"2026-09-01","url":"https://www.instagram.com/p/DcvdNS4M94H/","text":"Работодатель не обязан верить, что ты «ответственный и целеустремлённый». Покажи ему цифры, результаты и реальные задачи. ❌ «Ответственный, коммуникабельный, умею работать в команде» ☑ «Вёл 5 проектов одновременно и сокр","lm":true,"warm":["Ниша и проблема"],"linked":true,"er":0.31}],"er":{"min":0.31,"max":0.73,"med":0.7,"avg":0.58,"n":3},"likes":{"avg":16,"med":20,"n":3},"comments":{"avg":1,"med":0,"n":3},"views":{"avg":1739,"med":1839,"n":3}},{"name":"Выгорание, отдых и психология личности","description":"Про усталость, отпуск, вину, внутреннего ребёнка и бережное отношение к себе в работе.","count":2,"share":7.4,"lead_magnet":0,"lead_magnet_share":0.0,"linked":0,"warmups":[{"name":"Ниша и проблема","count":2,"share":100.0}],"first":"2026-07-02","last":"2026-09-06","items":[{"id":"C:Dc8caqwsP_r","date":"2026-09-06","url":"https://www.instagram.com/p/Dc8caqwsP_r/","text":"Сейчас меня захитят все работодатели, но я скажу. Если вы хотите действительно восстановиться, а не просто не видеть рабочий чат пару дней, то отпуск должен длиться 3-4 недели. И вот что интересно, раньше в СССР отпуск д","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":1.19},{"id":"C:DaS9o6gDAwM","date":"2026-07-02","url":"https://www.instagram.com/p/DaS9o6gDAwM/","text":"Наш внутренний ребенок требует внимания. Так мы себе говорим, когда испытываем усталость, упадок сил, выгорание. И стремимся как можно скорее ему это внимание дать. «Побаловать». Только после такого «баловства» легче лиш","lm":false,"warm":["Ниша и проблема"],"linked":false,"er":0.14}],"er":{"min":0.14,"max":1.19,"med":0.67,"avg":0.67,"n":2},"likes":{"avg":18,"med":18,"n":2},"comments":{"avg":0,"med":0,"n":2},"views":{"avg":2072,"med":2072,"n":1}}],"summary":"27 материалов распределились по 6 линиям. Лид-магнит есть в 22.2% материалов.","intro":"Линия блога — повторяющаяся тема, к которой автор возвращается раз за разом. Линии показывают, о чём блог на самом деле, а не о чём он заявлен, и какие темы зовут читателя к действию.","note":"Доли считаются по разобранной выборке, а не по всей истории аккаунта. Не каждая линия обязана вести к продукту: часть тем держит внимание, а не продаёт."},"feed_warmups":{"available":true,"total":27,"rows":[{"key":"niche","name":"Ниша и проблема","count":15,"share":55.6},{"key":"expert","name":"Эксперт","count":3,"share":11.1},{"key":"personality","name":"Личность","count":5,"share":18.5},{"key":"product","name":"Продукт","count":2,"share":7.4},{"key":"objection","name":"Возражения","count":0,"share":0.0}],"none":4,"lm_only":1,"summary":"Из 27 публикаций ленты: ниша и проблема — 15, эксперт — 3, личность — 5, продукт — 2, возражения — 0. Не прогревают ни одну строку: 4. Без единой публикации: возражения.","note":"Одна публикация может прогревать несколько строк, поэтому сумма больше числа публикаций. Описание бесплатного материала прогревом на продукт не считается — таких публикаций 1."}},"collected":"2026-11-02","scope":"30 публикаций, 6 актуальных"};
+/* Числа не разрываются переносом: «10 000+», «16 из 29», «1 млрд ₽». */
+const nb = s => esc(s)
+  .replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0")
+  .replace(/(\d) (из|млрд|млн|тыс\.?|₽|\$|%) /g, "$1\u00a0$2\u00a0")
+  .replace(/(\d) (из|млрд|млн|₽)/g, "$1\u00a0$2");
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?b:c);
+
+/* Иконки нарисованы здесь, а не подключены библиотекой: их восемь,
+   и внешний шрифт ради восьми глифов — лишняя зависимость. */
+const I = {
+  user:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 1116 0"/>',
+  pin:'<path d="M12 21s7-6.4 7-11a7 7 0 10-14 0c0 4.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  circle:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 5 4 2-2 4 3"/>',
+  tag:'<path d="M3.5 11.5V5a1.5 1.5 0 011.5-1.5h6.5L20.5 12 12 20.5 3.5 11.5z"/><circle cx="8" cy="8" r="1.3"/>',
+  shield:'<path d="M12 3.5l7 3v5c0 4.3-3 8-7 9-4-1-7-4.7-7-9v-5l7-3z"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  home:'<path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
+  doc:'<path d="M6 3.5h7l5 5V20a.5.5 0 01-.5.5h-11A.5.5 0 016 20V4a.5.5 0 010-.5z"/><path d="M13 3.5V9h5"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  right:'<path d="M9 5l7 7-7 7"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.2v.1"/>',
+  found:'<path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5"/><path d="M5 18h14"/>',
+  add:'<path d="M15.5 5.5l3 3L9 18H6v-3z"/>',
+  where:'<path d="M10.5 13.5a4 4 0 005.7 0l2.3-2.3a4 4 0 10-5.7-5.7L11.5 6.8"/><path d="M13.5 10.5a4 4 0 00-5.7 0l-2.3 2.3a4 4 0 105.7 5.7l1.3-1.3"/>',
+  ask:'<path d="M20 14a2 2 0 01-2 2H8l-4 4V6a2 2 0 012-2h12a2 2 0 012 2v8z"/>',
+  warn:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16v.1"/>',
+  heart:'<path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0112 7.6a3.9 3.9 0 017 2.5c0 5.1-7 9.4-7 9.4z"/>',
+  ext:'<path d="M14 5h5v5M19 5l-8 8M17 13.5V18a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4.5"/>',
+  wa:'<path d="M4.5 19.5l1.2-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9.2 8.6c.3-.6.6-.6.9-.6h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .4-.1.6l-.4.5c-.1.1-.1.3 0 .5a5.6 5.6 0 002.4 2.3c.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3 0 .6-.6.9-.6.4-1.7.6-3.5-.4a8.6 8.6 0 01-3.3-3.3c-1-1.8-.8-2.9-.4-3.5z"/>',
+  link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+  ok:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5"/>',
+  q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 114.2 1.3c-.7.9-1.8 1.1-1.8 2.3M12 16.4v.1"/>',
+};
+const svg = (n, w=1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true">${I[n]||""}</svg>`;
+
+const PILL = {warn:"warn", ok:"ok", unknown:"unknown", muted:"muted", soft:"soft"};
+const pill = (tone, text) => `<span class="pill ${PILL[tone]||"unknown"}">${
+  svg(tone==="ok"?"ok":tone==="warn"?"warn":"q", 2)}${esc(text)}</span>`;
+
+const TABS = [["overview","Обзор","home"],["elements","Элементы профиля","grid"],
+              ["fixes","Что доработать","doc"]];
+let tab = "overview", openEl = null;
+
+/* ── экран 1: обзор ── */
+function overview(){
+  const h = D.headline;
+  return `<div class="card hero">
+      <div class="eyebrow">Главное</div>
+      ${h.parts && (h.parts.strong || h.parts.problem) ? `<ul class="hsum">
+        ${h.parts.strong?`<li class="ok"><span class="mk">${svg("ok",2)}</span>
+          <span>${nb(h.parts.strong)}</span></li>`:""}
+        ${h.parts.problem?`<li class="warn"><span class="mk">${svg("warn",2)}</span>
+          <span>${nb(h.parts.problem)}:<ul>${h.parts.reasons.map(r=>
+            `<li>${nb(r)}</li>`).join("")}</ul></span></li>`:""}
+      </ul>` : `<p class="hlead">${nb(h.text)}</p>`}
+      ${[["Что работает", h.good, "ok", "ok"], ["Что мешает продажам", h.bad, "warn", "warn"]]
+        .filter(([,l])=>l.length).map(([t,l,tone,ic])=>`<section class="hl ${tone}">
+        <h3 class="hh">${t}</h3><ul>${l.map(x=>`<li>
+          <span class="mk">${svg(ic,2)}</span>
+          <span class="tx">${nb(x.text)}${x.el
+            ?`<button class="go" data-el="${esc(x.el)}">${esc(x.where)} →</button>`
+            :(x.where?`<span class="go">${esc(x.where)}</span>`:"")}</span></li>`).join("")}</ul></section>`).join("")}
+      ${D.fixes.length?`<button class="tofix" data-fix>Что исправить — ${D.fixes.length} ${
+        plural(D.fixes.length,"шаг","шага","шагов")}${svg("right",2)}</button>`:""}
+    </div>
+    ${D.audience?audCard(D.audience):""}
+`;
+}
+
+/* следующий шаг — сразу после списка доработок (Лана, 28.10.2026);
+   в «Элементах профиля» его нет */
+function consultCta(){
+  if(!D.consult) return "";
+  return `<div class="cta">
+    <b>Следующий шаг — упаковать недостающую информацию в продающий контент</b>
+    <span>Возьмём доработки из этого отчёта и превратим их в контент,
+      который ведёт к покупке.</span>
+    <a class="wa" href="${esc(D.consult.url)}" target="_blank"
+      rel="noopener noreferrer">${svg("wa",1.8)}Оставить заявку</a>
+  </div>`;
+}
+
+/* ── экран «Элементы профиля»: плитки, каждая открывает свой разбор ── */
+function elementsTab(){
+  return `<div class="grid">${D.elements.map(e=>`
+      <button class="tile" data-el="${esc(e.id)}">
+        <span class="th">${svg(e.icon)}<b>${esc(e.name)}</b>
+          <span class="ch">${svg("right",2)}</span></span>
+        ${e.label?pill(e.tone, e.label):""}
+      </button>`).join("")}</div>`;
+}
+
+/* шапка профиля так, как её видит посетитель */
+function bioCard(b){
+  const n = v => v==null ? "" : Number(v).toLocaleString("ru-RU");
+  const stats = [[b.posts,"публикаций"],[b.followers,"подписчиков"],
+                 [b.follows,"подписок"]].filter(x=>x[0]!=null);
+  return `<div class="bio">
+    <div class="lb">Как выглядит шапка</div>
+    <div class="bh"><span class="ava sm"><span>${esc(D.profile.initials)}</span></span>
+      <span><b>@${esc(b.u)}</b>
+      ${stats.length?`<span class="bs">${stats.map(([v,t])=>
+        `<span><i>${n(v)}</i> ${t}</span>`).join("")}</span>`:""}</span></div>
+    ${b.name?`<div class="bn">${esc(b.name)}</div>`:""}
+    ${b.bio?`<div class="bt">${esc(b.bio)}</div>`:""}
+    ${b.links.map(l=>`<a class="bl" href="${esc(l.url)}" target="_blank"
+       rel="noopener">${svg("link",2)}<span>${esc(l.title||l.url.replace(/^https?:\/\/(www\.)?/,""))}${
+       l.title?` <em>${esc(l.url.replace(/^https?:\/\/(www\.)?/,""))}</em>`:""}</span></a>`).join("")}
+  </div>`;
+}
+
+/* аудитория и её потребности — вывод обо всём блоге */
+function audCard(A){
+  return `<div class="card aud">
+    <h3>Аудитория и её потребности</h3>
+    <p class="sub" style="margin-top:5px">Это вывод по тому, что транслирует блог:
+      кому он адресован и о каких задачах говорит. Это не исследование самой аудитории.</p>
+    ${A.who?`<div class="lb">Кому адресован блог</div><p>${esc(A.who)}</p>`:""}
+    ${A.tasks.length?`<div class="lb">Как транслируются потребности аудитории</div>
+      <ul class="needs">${A.tasks.map(t=>`<li>
+        <span class="tx">${esc(t.text)}${t.generic
+          ?` <span class="gen">обобщённо</span>`:""}</span>
+        ${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener"
+          title="${esc(t.quote)}">${svg("ext",2)}</a>`:""}</li>`).join("")}</ul>`
+      : (A.searched?`<p class="searched">${svg("info")}Не найдено. Искали в: ${
+          esc(A.searched)}</p>`:"")}
+  </div>`;
+}
+
+/* предложение интервью с аудиторией — в конце «Доработок», после плана:
+   на обзоре оно перебивало диагноз (28.10.2026) */
+function custdevCard(){
+  // custdev пуст — баннер скрыт для этого пользователя (server.py, HIDE_CONSULT)
+  if(!D.audience || !D.custdev) return "";
+  return `<div class="card">
+    <div class="ask" style="margin:0">${svg("ask")}<span>
+      <b>Как давно у тебя был разговор со своей аудиторией?</b>
+      <span>Блог говорит о задачах аудитории так, как их видит автор. Интервью
+        с подписчиками и клиентами показывает, как их видят сами люди.</span>
+      <span class="cdl">Что ты получишь:</span>
+      <ul class="cd">
+        <li><b>Слова аудитории</b> — готовые формулировки для заголовков, хуков и прогрева.</li>
+        <li><b>Настоящие причины покупки и отказа</b> — темы для работы с возражениями.</li>
+        <li><b>Задачи, о которых блог молчит</b>, — новые линии и идеи контента.</li>
+        <li><b>Истории клиентов</b> — материал для кейсов и отзывов.</li>
+        <li><b>Понимание, что и за сколько готовы купить</b>, — основа для линейки продуктов.</li>
+      </ul>
+      ${D.custdev?`<a class="wa" href="${esc(D.custdev.url)}" target="_blank"
+        rel="noopener noreferrer">${svg("wa",1.8)}Оставить заявку на интервью</a>`:""}
+      </span></div>
+  </div>`;
+}
+
+/* ── экран 2: карточка элемента (открывается с обзора) ── */
+function element(){
+    const e = D.elements.find(x=>x.id===openEl);
+    return `<button class="back" data-back>${svg("back",2)}Элементы профиля</button>
+      <h2>${esc(e.name)}</h2>
+      ${e.label?`<div style="margin-bottom:16px">${pill(e.tone, e.label)}</div>`:""}
+      ${e.alert?`<div class="info" style="margin-bottom:16px">${svg("warn")}<span>
+        <span>${esc(e.alert)}</span></span></div>`:""}
+      ${e.scope_note?`<div class="info" style="margin-bottom:16px">${svg("info")}<span>
+        <span>${esc(e.scope_note)}</span></span></div>`:""}
+      ${e.preview?bioCard(e.preview):""}
+      ${e.note?`<div class="info">${svg("info")}<span>
+        <b>Нужны ссылки на закреплённые посты</b>
+        <span>${esc(e.note)}</span></span></div>`:""}
+      ${e.functions?`<h2>Что проверяем</h2>${e.functions.map(f=>`
+        <div class="row"><span class="num">${f.n}</span>
+          <span class="tx"><b>${esc(f.title)}</b><span>${esc(f.about)}</span></span>
+        </div>`).join("")}
+        <p class="note">${svg("info")}Один пост может выполнять несколько функций</p>`:""}
+      ${(e.shows||[]).map(k=>SHOW[k] ? SHOW[k]() : "").join("")}
+      ${(e.products||[]).length?(()=>{
+        // «Что продаёт блог» — только платное. Бесплатное — «Входы
+        // в воронку», неясное — отдельным блоком (решение Ланы, 01.11.2026).
+        const paid = e.products.filter(p=>p.kind==="paid_product");
+        const free = e.products.filter(p=>p.kind==="lead_magnet");
+        const unclear = e.products.filter(p=>p.kind!=="paid_product"&&p.kind!=="lead_magnet");
+        let first = true;
+        const card = p=>{ const h = prodCard(p, first?0:-1); first = false; return h; };
+        const block = (t, about, l)=>l.length?`<h2 style="margin-top:22px">${t}</h2>
+            <p class="note">${svg("info")}${about}</p>`+l.map(card).join(""):"";
+        return (paid.length?paid.map(card).join("")
+            :`<p class="note">${svg("info")}Платных продуктов в профиле не нашли</p>`)
+          + block("Входы в воронку", "Бесплатное, что автор раздаёт за действие. Не продукт, а путь к нему", free)
+          + block("Не ясно, платное ли", "Из профиля не понять, платно это или бесплатно. Стоит прямо написать", unclear);
+      })():""}
+      ${e.criteria.length?`<h2 style="margin-top:22px">${(e.products||[]).length
+        ?"Общее для всех продуктов":"Что проверяли"}</h2>`:""}
+      ${e.criteria.map(critCard).join("")}
+      ${(e.groups||[]).map(g=>`<h2 style="margin-top:26px">${esc(g.title)}</h2>
+        ${g.criteria.map(critCard).join("")}
+        ${(g.shows||[]).map(k=>SHOW[k] ? SHOW[k](g) : "").join("")}
+        ${(g.after||[]).map(critCard).join("")}`).join("")}`;
+}
+
+/* карточка одной проверки */
+function critCard(c){
+  return `<div class="crit">
+        <div class="ch"><h3>${esc(c.title)}</h3>${pill(c.tone, c.label)}</div>
+        ${c.text?`<p>${esc(c.text)}</p>`:""}
+        ${c.why?`<p class="why">${esc(c.why)}</p>`:""}
+        ${c.intro?`<div class="info">${svg("info")}<span>
+          <span>${esc(c.intro)}</span></span></div>`:""}
+        ${c.arch?arch(c.arch):""}
+        ${c.scale?`<div class="scale">
+          <div class="sv"><b>${c.scale.n}</b> из ${c.scale.total} ${esc(c.scale.label)}
+            <span>${c.scale.share}%</span></div>
+          <div class="track"><i style="width:${c.scale.share}%"></i></div></div>`:""}
+        ${(c.checks||[]).length?`<ul class="qlist">${c.checks.map(x=>`<li>
+          <span class="qmark ${x.covered?"on":"off"}">${x.covered?"✓":"—"}</span>
+          <span class="qtx"><b>${esc(x.question||x.text)}</b>
+            ${x.covered
+              ? `<span class="where2">${(x.folder_links
+                   ? x.folder_links.map(f=>f.url
+                       ? `<a href="${esc(f.url)}" target="_blank"
+                            rel="noopener">${esc(f.name)}</a>`
+                       : esc(f.name)).join(", ")
+                   : esc((x.folders||[]).join(", ")))}</span>
+                 ${(x.found_kv||[]).length
+                   ? `<table class="kv">${x.found_kv.map(([k,v])=>`<tr>
+                        <th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`
+                   : x.found?`<span class="ev">${esc(x.found)}</span>`:""}`
+              : `<span class="miss">не закрыт</span>`}
+            ${(x.trust||[]).length?`<details class="posts trust"><summary>Основания доверия · ${
+              x.trust.length}</summary><ul class="tlist">${x.trust.map(t=>
+              `<li><span class="tx">${esc(t.text)}</span>
+                ${t.quote?`<details><summary>цитата</summary>
+                  <p class="q">${esc(t.quote)}</p></details>`:""}</li>`).join("")}
+              </ul></details>`:""}
+          </span></li>`).join("")}</ul>`:""}
+        ${c.cases.length?`<ul class="offers">${c.cases.map(x=>`<li>
+          <b>${esc(x.offer)}</b><span>${esc(x.text)}</span></li>`).join("")}</ul>`:""}
+        ${(!(c.evidence||[]).length && c.searched)
+          ? `<p class="searched">${svg("info")}Искали в: ${esc(c.searched)}</p>`:""}
+        ${(c.evidence||[]).length?`<details class="src">
+          <summary>Откуда вывод · ${c.evidence.length}</summary>
+          <div class="inner"><ul>${c.evidence.map(e=>`<li>
+            ${e.quote?`<q>${esc(e.quote)}</q>`:""}
+            ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener"
+              >Открыть ${esc(e.where)} ↗</a>`
+             :`<span class="nolink">${esc(e.where)}</span>`}
+          </li>`).join("")}</ul></div></details>`:""}
+        ${(c.status!=="passed" && (c.ideal||c.value))?`<details>
+          <summary>Что влияет на продажи</summary>
+          <div class="inner">
+            ${c.ideal?`<div class="lb">Эталон</div><p>${esc(c.ideal)}</p>`:""}
+            ${(c.ideal&&c.value)?`<div class="sep"></div>`:""}
+            ${c.value?`<div class="lb">За что отвечает</div><p>${esc(c.value)}</p>`:""}
+          </div></details>`:""}
+      </div>`;
+}
+
+/* карточка продукта: что о нём нашли и его проверки */
+function prodCard(p, i){
+  return `<details class="prod"${i===0?" open":""}>
+    <summary><span class="pn">${esc(p.name)}</span>${pill(p.tone, p.label)}</summary>
+    <div class="pb">
+      ${p.facts.length?`<div class="lb">Что нашли</div><table class="kv">${
+        p.facts.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")
+      }</table>`:""}
+      ${(p.feeders||[]).length?`<div class="lb">Как к нему приводят</div>
+        <ul class="feed">${p.feeders.map(f=>`<li><b>${esc(f.name)}</b>${
+          f.entry?`<span>${esc(f.entry)}</span>`:""}${
+          f.guess?`<em>связь — предположение</em>`:""}</li>`).join("")}</ul>`:""}
+      ${p.checks.map(critCard).join("")}
+    </div></details>`;
+}
+
+/* ── разделы без баллов внутри элементов ── */
+const er = v => v==null ? "—"
+  : (Math.round(v*100)/100).toString().replace(".",",")+"%";
+
+const SHOW = {
+  lines(){
+    const l = D.diag && D.diag.lines;
+    if(!l || !l.available) return "";
+    const top = Math.max(...l.rows.map(r=>r.share), 1);
+    return `<h2>Линии блога</h2>
+      <p class="sub" style="margin:0 0 12px">${esc(l.intro)}</p>
+      <p class="sub" style="margin:0 0 12px">Разобрано ${l.total} ${
+        plural(l.total,"материал","материала","материалов")}${
+        l.period?` ${esc(l.period)}`:""}${
+        l.dropped?`, из ${l.collected} собранных — ${esc(l.dropped_why)}`:""}.
+        Вовлечённость — лайки и комментарии к публикации в процентах от числа
+        подписчиков: по ней удобно сравнивать линии между собой.</p>
+      ${l.rows.map(r=>`<div class="card" style="padding:15px 16px">
+        <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+          <h3>${esc(r.name)}</h3>
+          <span class="num2">${r.share}% · ${r.count}</span></div>
+        ${r.description?`<p class="sub" style="margin-top:5px">${esc(r.description)}</p>`:""}
+        <div class="track"><i style="width:${Math.round(r.share/top*100)}%"></i></div>
+        <div class="mt">
+          <span>бесплатный материал <b>${r.lead_magnet} из ${r.count}</b></span>
+          ${r.er?`<span class="ic">${svg("heart",2)}вовлечённость <b>${er(r.er.min)}–${er(r.er.max)}</b></span>`:""}
+          <span>связан с продуктом <b>${r.linked} из ${r.count}</b></span>
+        </div>
+        ${(r.warmups||[]).length?`<div class="wl"><span class="wh">Этапы прогрева</span>${
+          r.warmups.map(w=>`<span class="wt">${esc(w.name)} <b>${w.share}%</b></span>`).join("")
+        }</div>`:`<div class="wl"><span class="wh">Этапы прогрева</span><span class="wn">ни одного</span></div>`}
+        ${(r.items||[]).length?`<details class="posts"><summary>Материалы · ${
+          r.items.length}</summary><ul class="plist">${r.items.map(it=>`<li>
+            <span class="pm">${it.url
+              ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+                  title="Открыть публикацию">${esc(it.date)}${svg("ext",2)}</a>` : esc(it.date)}
+              ${it.er!=null?`<span class="pe ic">${svg("heart",2)}${er(it.er)}</span>`:""}</span>
+            <span class="pt">${esc(it.text)}
+              <span class="wl sm">${(it.warm||[]).length
+                ? it.warm.map(w=>`<span class="wt">${esc(w)}</span>`).join("")
+                : `<span class="wn">не прогревает</span>`}</span></span></li>`).join("")}</ul></details>`:""}
+      </div>`).join("")}
+      <p class="note">${svg("info")}${esc(l.note)}</p>`;
+  },
+  feedwarm(){
+    const w = D.diag && D.diag.feed_warmups;
+    if(!w || !w.available) return "";
+    const top = Math.max(...w.rows.map(r=>r.count), 1);
+    return `<h2 style="margin-top:22px">Сводка по прогревам</h2>
+      <p class="sub" style="margin:0 0 12px">Сколько публикаций ленты работают
+        на каждый из пяти этапов прогрева. Актуальные здесь не учитываются.</p>
+      <div class="card" style="padding:15px 16px">
+        ${w.rows.map(r=>`<div class="fw">
+          <span class="fn">${esc(r.name)}</span>
+          <span class="track"><i style="width:${Math.round(r.count/top*100)}%"></i></span>
+          <span class="num2">${r.count} · ${r.share}%</span></div>`).join("")}
+        ${w.none?`<p class="sub" style="margin-top:10px">Не работают ни на один
+          этап: ${w.none} ${plural(w.none,"публикация","публикации","публикаций")}
+          из ${w.total}.</p>`:""}
+      </div>
+      <p class="note">${svg("info")}${esc(w.note)}</p>`;
+  },
+  cases(g){
+    const c = D.diag && D.diag.cases;
+    const inner = (g && g.case_checks) || [];
+    if(!c) return "";
+    if(!c.available)
+      return `<p class="sub">${esc(c.reason)}</p>`;
+    const part = (r,k,label) => [label, r.parts[k] ? "раскрыто"
+      : (k==="point_b" && r.vague ? "назван, но не проверяемый" : "нет")];
+    return `<div class="card" style="padding:15px 16px">
+      <div class="ch" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+        <h3>Кейсы</h3>${(()=>{
+          // Нет кейсов клиентов — «Не выполнено»; есть, но не все части
+          // раскрыты — «Выполнено частично»; всё раскрыто — «В порядке».
+          if(!c.client) return pill("warn","Нет");
+          const st = inner.map(x=>x.status);
+          return st.length && st.every(x=>x==="passed")
+            ? pill("ok","В порядке") : pill("warn","Частично");
+        })()}</div>
+      <details class="posts" style="margin-top:6px"><summary>Что такое кейс</summary>
+        <p class="sub" style="margin-top:6px">${esc(c.intro)}</p></details>
+      ${c.rows.length ? c.rows.map(r=>`<div class="prow">
+        <div class="chd">${r.url
+          ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"
+               class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}${
+               svg("ext",2)}</a>`
+          : `<span class="pm">${esc(r.where||"Материал")}${r.date?` · ${esc(r.date)}`:""}</span>`}
+          ${pill(r.is_client?"ok":"warn", esc(r.kind) + " · " + esc(r.whose))}</div>
+        ${r.quote?`<p class="q">${esc(r.quote)}</p>`:""}
+        <table class="kv">${[part(r,"point_a","Исходная задача"),
+            part(r,"path","Что делали"), part(r,"point_b","Итог")].map(([k,v])=>
+          `<tr><th>${esc(k)}</th><td class="${v==="раскрыто"?"ok":"no"}">${esc(v)}</td></tr>`
+        ).join("")}</table></div>`).join("")
+      : `<p class="searched">${svg("info")}Кейсов не найдено. ${esc(c.scope||"")}</p>`}
+      ${/* 6.2–6.4 отдельной оценкой не показываются: каждая часть уже видна
+           в таблице своего кейса (Лана, 29.10.2026). Статусы 6.2–6.4 по-прежнему
+           задают плашку «Кейсы» выше и доработки. */""}
+      </div>
+`;
+  },
+};
+
+/* ── экран 3: доработки ── */
+function fixes(){
+  if(!D.fixes.length)
+    return `<div class="card"><p class="lead">Пробелов в проверенных
+      элементах не найдено.</p></div>` + custdevCard() + consultCta();
+  // Что добавить — сразу на виду: это и есть доработка. Остальное
+  // (куда, на чём основано, зачем) — в «Подробнее» (28.10.2026).
+  return D.fixes.map((f,i)=>`<div class="fix${i===0?" first":""}">
+      <div class="fhd"><span class="fn">${i+1}</span>
+        ${pill(f.tone==="warn"?"warn":"soft", f.priority)}
+        ${i===0?`<span class="start">Начни с этого</span>`:""}</div>
+      <h3>${esc(f.title)}</h3>
+      ${f.offers.length&&!f.all_offers
+        ?`<div class="for">${esc(f.offers.join(", "))}</div>`:""}
+      <p class="ffound">${esc(f.found)}</p>
+      <div class="fadd"><span class="lb">Что добавить</span><p>${esc(f.add)}</p></div>
+      <details class="fmore"><summary>Подробнее</summary>
+        <div class="fline">${svg("where")}<span class="tx">
+          <span class="lb">Куда добавить</span>
+          <span class="chips">${f.where.map((w,j)=>`<b${j===0?' class="main"':""}>${
+            esc(w)}</b>`).join("")}</span>
+        </span></div>
+        ${f.evidence?`<div class="fline">${svg("found")}<span class="tx">
+          <span class="lb">Из материалов</span><p class="q">${esc(f.evidence)}</p></span></div>`:""}
+        ${f.why?`<div class="fline">${svg("info")}<span class="tx">
+          <span class="lb">За что отвечает</span><p>${esc(f.why)}</p></span></div>`:""}
+      </details>
+    </div>`).join("") + consultCta() + recheck() + custdevCard();
+}
+
+/* как проверить себя после правок: повторный запрос — новая проверка */
+function recheck(){
+  const home = location.protocol.startsWith("http");
+  return `<p class="recheck">Внёс правки? Запусти новую проверку${
+    home?` <a href="/">на главной</a>`:""} и сравни с этим отчётом.</p>`;
+}
+
+
+/* ── архитектура прогрева ── */
+function arch(A){
+  return `<details class="arch"><summary>${svg("info")}${esc(A.title)}</summary>
+    <div class="ab"><p class="def">${esc(A.definition)}</p>
+      <div class="ag"><span class="therm" aria-hidden="true"></span>
+        <div class="end">${esc(A.start)}</div>
+        ${A.rows.map(r=>`<div class="st"><span class="n">${esc(r.n)}</span>
+          <span><b>${esc(r.name)}<span class="t">${esc(r.temp)}</span></b>
+          <span class="s">${esc(r.shift)}</span></span></div>`).join("")}
+        <div class="goal">${svg("ok",2)}<span><b>${esc(A.finish)}</b>
+          <span>${esc(A.finish_sub)}</span></span></div>
+      </div></div></details>`;
+}
+
+/* ── отрисовка ── */
+function render(){
+  const open = openEl && D.elements.find(x=>x.id===openEl);
+  document.getElementById("view").innerHTML =
+    open ? element() : {overview, elements: elementsTab, fixes}[tab]();
+  document.getElementById("title").textContent =
+    open ? open.name : {overview: "Отчёт по блогу", elements: "Элементы профиля",
+                        fixes: "Что доработать"}[tab];
+  for(const el of [document.getElementById("tabs"), document.getElementById("nav")]){
+    el.querySelectorAll("button").forEach(b=>
+      b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  }
+}
+
+document.getElementById("tabs").innerHTML = TABS.map(([id,name])=>
+  `<button role="tab" data-tab="${id}">${name}</button>`).join("");
+document.getElementById("nav").innerHTML = TABS.map(([id,name,icon])=>
+  `<button data-tab="${id}" aria-label="${name}">${svg(icon)}${name}</button>`).join("");
+
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-tab]");
+  if(t){ tab = t.dataset.tab; openEl = null; render();
+         window.scrollTo(0,0); return; }
+  const el = e.target.closest("[data-el]");
+  if(el){ openEl = el.dataset.el; tab = "elements"; render();
+          window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-back]")){ openEl = null; render(); window.scrollTo(0,0); return; }
+  if(e.target.closest("[data-fix]")){ tab = "fixes"; openEl = null; render();
+                                      window.scrollTo(0,0); }
+});
+
+const p = D.profile;
+document.getElementById("ava").innerHTML = `<span>${esc(p.initials)}</span>`;
+document.getElementById("user").textContent = "@" + p.u;
+/* Дата и объём — сверху: без них «отзывов не найдено» читается как
+   «отзывов нет вообще» (28.10.2026). */
+const day = D.collected ? new Date(D.collected+"T12:00:00")
+  .toLocaleDateString("ru-RU",{day:"numeric",month:"long"}) : "";
+document.getElementById("counts").textContent =
+  (day ? `Проверено ${day} · ` : "") + (D.scope || (`${p.posts} ${
+    plural(p.posts,"публикация","публикации","публикаций")}`));
+document.getElementById("foot").textContent =
+  `Проверено: ${D.scope}${day?`, данные на ${day}`:""}. Отчёт показывает наличие `
+  + `и содержание информации в проверенных материалах; он не измеряет `
+  + `продажи и не прогнозирует их.`;
+// Ссылка «Мои проверки» — только когда отчёт открыт с сайта сервиса.
+if(location.protocol.startsWith("http")) document.getElementById("home").hidden = false;
+render();
+</script>

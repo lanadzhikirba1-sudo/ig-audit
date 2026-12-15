@@ -1,0 +1,9 @@
+[1 сбор]       есть, пропускаю
+[2 озвучка]    есть, пропускаю
+[3–4 разметка] линии и продукты, признаки
+               · 2 мин 8 с
+[5 актуальные] прогревы и отзывы
+               ⚠ актуальные не разобраны: {'type': 'error', 'error': {'details': None, 'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CgT7roKpPQVruVjYLVeQD'}
+[6 отчёт]
+приложение: /app/data/avavasilik/app.html
+последняя:  /app/ui/app.html
